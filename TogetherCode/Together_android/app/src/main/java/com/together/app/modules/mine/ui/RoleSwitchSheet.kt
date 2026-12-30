@@ -12,10 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -26,12 +22,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 
 /**
  * 「切换身份」底部弹窗（对齐 iOS RoleSwitchSheet）
@@ -125,13 +121,13 @@ private data class RoleRow(
     val role: Int,
     val title: String,
     val subtitle: String,
-    val icon: ImageVector
+    val icon: String
 ) {
     companion object {
         val all = listOf(
-            RoleRow(1, "家长", "报名课程·看孩子成长", Icons.Filled.Person),
-            RoleRow(2, "老师", "消课·发作品·带学生", Icons.Filled.School),
-            RoleRow(3, "工作室", "经营数据·课程管理", Icons.Filled.Storefront)
+            RoleRow(1, "家长", "报名课程·看孩子成长", "user"),
+            RoleRow(2, "老师", "消课·发作品·带学生", "school"),
+            RoleRow(3, "工作室", "经营数据·课程管理", "store")
         )
     }
 }
@@ -140,7 +136,7 @@ private data class RoleRow(
 
 @Composable
 private fun RoleRowItem(
-    icon: ImageVector,
+    icon: String,
     title: String,
     subtitle: String,
     statusText: String,
@@ -160,7 +156,7 @@ private fun RoleRowItem(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            icon,
+            KubaiIcons.painter(icon),
             contentDescription = title,
             tint = AppColors.Brand,
             modifier = Modifier.size(24.dp)

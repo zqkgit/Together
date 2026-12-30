@@ -21,11 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -44,6 +39,7 @@ import coil.compose.AsyncImage
 import com.together.app.core.component.TogetherTag
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import kotlinx.serialization.json.JsonObject
 import java.io.File
 
@@ -87,7 +83,7 @@ fun AuthPendingView(
     ) {
         Spacer(Modifier.height(96.dp))
         Icon(
-            imageVector = Icons.Filled.Schedule,
+            painter = KubaiIcons.painter("clock"),
             contentDescription = null,
             tint = AppColors.Brand,
             modifier = Modifier.size(64.dp)
@@ -163,7 +159,7 @@ fun AuthRejectBar(reason: String) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            imageVector = Icons.Filled.Warning,
+            painter = KubaiIcons.painter("triangle-alert"),
             contentDescription = null,
             tint = Color(0xFFF59E0B),
             modifier = Modifier.size(18.dp)
@@ -181,7 +177,7 @@ fun AuthRejectBar(reason: String) {
 // MARK: - 说明卡
 
 @Composable
-fun AuthHeroCard(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, desc: String) {
+fun AuthHeroCard(icon: String, title: String, desc: String) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -192,7 +188,7 @@ fun AuthHeroCard(icon: androidx.compose.ui.graphics.vector.ImageVector, title: S
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                imageVector = icon,
+                painter = KubaiIcons.painter(icon),
                 contentDescription = null,
                 tint = AppColors.Brand,
                 modifier = Modifier.size(22.dp)
@@ -406,7 +402,7 @@ private fun PhotoSlot(uri: Uri, onRemove: () -> Unit) {
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                Icons.Filled.Close,
+                KubaiIcons.painter("x"),
                 contentDescription = "删除",
                 tint = Color.White,
                 modifier = Modifier.size(14.dp)
@@ -427,7 +423,7 @@ private fun AddPhotoSlot(onAdd: () -> Unit) {
         verticalArrangement = Arrangement.Center
     ) {
         Icon(
-            Icons.Filled.Add,
+            KubaiIcons.painter("plus"),
             contentDescription = "添加照片",
             tint = AppColors.Sub,
             modifier = Modifier.size(28.dp)

@@ -827,7 +827,7 @@ final class StudioOrderDetailViewController: BaseViewController {
                 iv.contentMode = .scaleAspectFill
                 iv.clipsToBounds = true
                 iv.layer.cornerRadius = 4
-                iv.kf.setImage(with: URL(string: url), placeholder: UIImage(systemName: "photo"))
+                iv.kf.setImage(with: URL(string: url), placeholder: KubaiIcon.image(.image))
                 iv.tag = idx
                 iv.isUserInteractionEnabled = true
                 let tap = UITapGestureRecognizer(target: self, action: #selector(previewVoucher(_:)))

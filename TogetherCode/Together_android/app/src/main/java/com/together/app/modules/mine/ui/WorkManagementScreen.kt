@@ -25,9 +25,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -57,6 +54,7 @@ import com.together.app.core.component.TogetherTopBar
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.PostItem
 import com.together.app.services.PostService
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -253,7 +251,7 @@ fun WorkManagementScreen(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Filled.Add,
+                painter = KubaiIcons.painter("plus"),
                 contentDescription = "发布",
                 tint = Color.White,
                 modifier = Modifier.size(28.dp)
@@ -367,7 +365,7 @@ private fun WorksManageCard(item: PostItem, onClick: () -> Unit) {
                     modifier = Modifier.weight(1f)
                 )
                 Icon(
-                    imageVector = Icons.Filled.Favorite,
+                    painter = KubaiIcons.painter("heart"),
                     contentDescription = null,
                     tint = AppColors.Muted,
                     modifier = Modifier.size(11.dp)

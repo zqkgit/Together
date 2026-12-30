@@ -29,7 +29,7 @@ final class StudioPlaceholderViewController: BaseViewController {
             $0.leading.trailing.equalToSuperview().inset(Theme.Spacing.xl)
         }
 
-        let iconView = UIImageView(image: UIImage(systemName: icon))
+        let iconView = UIImageView(image: KubaiIcon.image(named: icon))
         iconView.tintColor = Theme.Color.brand
         iconView.contentMode = .scaleAspectFit
         card.addSubview(iconView)

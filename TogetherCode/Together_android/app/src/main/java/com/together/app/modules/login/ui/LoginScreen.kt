@@ -15,10 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -42,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.login.LoginViewModel
 
 /**
@@ -109,7 +106,7 @@ fun LoginScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    Icons.Default.Palette,
+                    KubaiIcons.painter("palette"),
                     contentDescription = "艺启",
                     tint = Color.White,
                     modifier = Modifier.size(40.dp)
@@ -222,7 +219,7 @@ fun LoginScreen(
                 modifier = Modifier.padding(bottom = 32.dp)
             ) {
                 Icon(
-                    imageVector = if (agreed) Icons.Default.CheckCircle else Icons.Outlined.Circle,
+                    imageVector = if (agreed) KubaiIcons.painter("circle-check") else KubaiIcons.painter("circle"),
                     contentDescription = "同意协议",
                     tint = AppColors.Brand,
                     modifier = Modifier

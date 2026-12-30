@@ -82,7 +82,7 @@ final class ImagePreviewViewController: UIViewController, UIScrollViewDelegate {
             $0.bottom.equalToSuperview().inset(48)
         }
 
-        closeButton.setImage(UIImage(systemName: "xmark"), for: .normal)
+        closeButton.setImage(KubaiIcon.image(.x), for: .normal)
         closeButton.tintColor = .white
         closeButton.backgroundColor = UIColor.white.withAlphaComponent(0.22)
         closeButton.layer.cornerRadius = 18

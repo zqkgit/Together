@@ -20,8 +20,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import com.together.app.core.component.AppPullRefreshBox
@@ -51,6 +49,7 @@ import com.together.app.core.model.StudioItem
 import com.together.app.core.model.TeacherItem
 import com.together.app.services.SearchService
 import androidx.compose.runtime.collectAsState
+import com.together.app.core.design.KubaiIcons
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -171,7 +170,7 @@ fun StudiosScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
+                    KubaiIcons.painter("arrow-left"),
                     contentDescription = "返回",
                     tint = Color.White,
                     modifier = Modifier

@@ -20,17 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalanceWallet
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,7 +37,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
@@ -60,6 +48,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.mine.MineViewModel
 import com.together.app.modules.mine.ui.RoleSwitchSheet
 import com.together.app.services.TeacherService
@@ -185,22 +174,22 @@ fun TeacherMineScreen(
 
 // MARK: - 菜单数据
 
-private data class TeacherMenuItem(val icon: ImageVector, val title: String)
+private data class TeacherMenuItem(val icon: String, val title: String)
 
 /** 第一组：教学与教务 */
 private val teachingItems = listOf(
-    TeacherMenuItem(Icons.Filled.MenuBook, "我教的课程"),
-    TeacherMenuItem(Icons.Filled.Groups, "我的学生"),
-    TeacherMenuItem(Icons.Filled.CheckCircle, "请假审批"),
-    TeacherMenuItem(Icons.Filled.CalendarMonth, "课表与排课")
+    TeacherMenuItem("book-open", "我教的课程"),
+    TeacherMenuItem("users", "我的学生"),
+    TeacherMenuItem("circle-check", "请假审批"),
+    TeacherMenuItem("calendar", "课表与排课")
 )
 
 /** 第二组：作品与财务 */
 private val serviceItems = listOf(
-    TeacherMenuItem(Icons.Filled.PhotoLibrary, "作品管理"),
-    TeacherMenuItem(Icons.Filled.AccountBalanceWallet, "收益中心"),
-    TeacherMenuItem(Icons.Filled.Star, "评价与口碑"),
-    TeacherMenuItem(Icons.Filled.Settings, "设置")
+    TeacherMenuItem("image", "作品管理"),
+    TeacherMenuItem("wallet", "收益中心"),
+    TeacherMenuItem("star", "评价与口碑"),
+    TeacherMenuItem("settings", "设置")
 )
 
 // MARK: - 头部
@@ -269,14 +258,14 @@ private fun TeacherMineHeader(
                         fontWeight = FontWeight.Medium
                     )
                     Icon(
-                        Icons.Filled.ArrowDropDown,
+                        KubaiIcons.painter("chevron-down"),
                         contentDescription = "切换身份",
                         tint = Color.White.copy(alpha = 0.8f),
                         modifier = Modifier.size(16.dp)
                     )
                 }
                 Icon(
-                    Icons.Filled.Settings,
+                    KubaiIcons.painter("settings"),
                     contentDescription = "设置",
                     tint = Color.White.copy(alpha = 0.85f),
                     modifier = Modifier
@@ -422,7 +411,7 @@ private fun TeacherMenuRow(item: TeacherMenuItem, showDivider: Boolean, onClick:
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                item.icon,
+                KubaiIcons.painter(item.icon),
                 contentDescription = item.title,
                 tint = AppColors.Brand,
                 modifier = Modifier.size(22.dp)
@@ -436,7 +425,7 @@ private fun TeacherMenuRow(item: TeacherMenuItem, showDivider: Boolean, onClick:
                 modifier = Modifier.weight(1f)
             )
             Icon(
-                Icons.Filled.ChevronRight,
+                KubaiIcons.painter("chevron-right"),
                 contentDescription = null,
                 tint = AppColors.Muted,
                 modifier = Modifier.size(18.dp)

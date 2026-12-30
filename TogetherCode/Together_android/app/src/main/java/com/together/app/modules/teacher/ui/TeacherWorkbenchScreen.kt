@@ -19,10 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -55,6 +51,7 @@ import com.together.app.core.design.AppDimens
 import com.together.app.modules.teacher.TeacherViewModel
 import com.together.app.services.TeacherService
 import androidx.compose.runtime.collectAsState
+import com.together.app.core.design.KubaiIcons
 
 /**
  * 老师工作台（对齐 iOS TeacherWorkbenchViewController）
@@ -210,7 +207,7 @@ fun TeacherWorkbenchScreen(
                                         fontWeight = FontWeight.Medium
                                     )
                                     Icon(
-                                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                        KubaiIcons.painter("chevron-right"),
                                         contentDescription = "课表",
                                         tint = AppColors.Brand,
                                         modifier = Modifier.size(16.dp)
@@ -506,7 +503,7 @@ private fun StudentRow(
                 student.isLeave -> { /* 请假不显示勾选 */ }
                 student.isConsumed -> {
                     Icon(
-                        Icons.Filled.CheckCircle,
+                        KubaiIcons.painter("circle-check"),
                         contentDescription = "已消课",
                         tint = AppColors.SuccessTint,
                         modifier = Modifier.size(22.dp)
@@ -514,7 +511,7 @@ private fun StudentRow(
                 }
                 else -> {
                     Icon(
-                        if (selected) Icons.Filled.CheckCircle else Icons.Outlined.Circle,
+                        if (selected) KubaiIcons.painter("circle-check") else KubaiIcons.painter("circle"),
                         contentDescription = if (selected) "已选" else "未选",
                         tint = if (selected) AppColors.Brand else AppColors.Line,
                         modifier = Modifier.size(22.dp)

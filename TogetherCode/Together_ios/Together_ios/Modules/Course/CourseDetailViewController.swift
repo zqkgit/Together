@@ -368,9 +368,9 @@ final class CourseCoverCell: UITableViewCell {
 
     func configure(course: CourseDetail?) {
         if let cover = course?.cover, let url = URL(string: cover) {
-            coverView.kf.setImage(with: url, placeholder: UIImage(systemName: "photo.fill"))
+            coverView.kf.setImage(with: url, placeholder: KubaiIcon.image(.image))
         } else {
-            coverView.image = UIImage(systemName: "photo.fill")
+            coverView.image = KubaiIcon.image(.image)
             coverView.tintColor = Theme.Color.muted
         }
     }
@@ -675,9 +675,9 @@ final class CourseReviewCell: UITableViewCell {
         teacherReplyView.isHidden = (review.teacher_reply_content ?? "").isEmpty
         teacherReplyView.set(text: review.teacher_reply_content)
         if let avatar = review.avatar, let url = URL(string: avatar) {
-            avatarView.kf.setImage(with: url, placeholder: UIImage(systemName: "person.fill"))
+            avatarView.kf.setImage(with: url, placeholder: KubaiIcon.image(.user))
         } else {
-            avatarView.image = UIImage(systemName: "person.fill")
+            avatarView.image = KubaiIcon.image(.user)
             avatarView.tintColor = Theme.Color.muted
         }
     }
@@ -766,7 +766,7 @@ final class CourseDetailCardCell: UITableViewCell {
             if let sales = course?.sales, sales > 0 { subtitleParts.append("\(sales) 人学过") }
             if let address = studio.address, !address.isEmpty { subtitleParts.append(address) }
             let row = makeRow(
-                icon: "building.2.fill",
+                icon: "ki_building",
                 title: studio.name ?? "未知机构",
                 subtitle: subtitleParts.isEmpty ? nil : subtitleParts.joined(separator: " · ")
             )
@@ -775,7 +775,7 @@ final class CourseDetailCardCell: UITableViewCell {
         if let teacher = course?.teacher, let name = teacher.real_name, !name.isEmpty {
             let subtitle = teacher.intro?.isEmpty == false ? teacher.intro : (teacher.rating ?? 0 > 0 ? String(format: "评分 %.1f", teacher.rating!) : nil)
             let row = makeRow(
-                icon: "person.fill",
+                icon: "ki_user",
                 title: name,
                 subtitle: subtitle
             )
@@ -794,7 +794,7 @@ final class CourseDetailCardCell: UITableViewCell {
         let row = UIView()
 
         let iconView = UIImageView()
-        iconView.image = icon.flatMap { UIImage(systemName: $0) }
+        iconView.image = icon.flatMap { KubaiIcon.image(named: $0) }
         iconView.tintColor = Theme.Color.brand
         iconView.contentMode = .scaleAspectFit
         row.addSubview(iconView)

@@ -17,11 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Payments
-import androidx.compose.material.icons.filled.Undo
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
@@ -44,11 +38,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.together.app.core.component.TogetherTopBar
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.studio.StudioViewModel
 
 /** 待办行数据 */
 private data class TodoRow(
-    val icon: ImageVector,
+    val icon: String,
     val tint: Color,
     val soft: Color,
     val title: String,
@@ -91,8 +86,7 @@ fun StudioTodoScreen(
     val pendingSettleOrders = todos?.pendingSettleOrderCount ?: 0
 
     val rows = listOf(
-        TodoRow(
-            icon = Icons.Filled.Undo,
+        TodoRow(icon = "undo",
             tint = AppColors.Danger,
             soft = AppColors.DangerTint,
             title = "退款审核",
@@ -100,8 +94,7 @@ fun StudioTodoScreen(
             badge = pendingRefunds,
             onClick = onRefundReview
         ),
-        TodoRow(
-            icon = Icons.Filled.Payments,
+        TodoRow(icon = "banknote",
             tint = AppColors.Warn,
             soft = AppColors.WarnTint,
             title = "待打款确认",
@@ -109,8 +102,7 @@ fun StudioTodoScreen(
             badge = pendingPayouts,
             onClick = onRefundPayout
         ),
-        TodoRow(
-            icon = Icons.Filled.Description,
+        TodoRow(icon = "file-text",
             tint = AppColors.Brand,
             soft = AppColors.BrandSoft,
             title = "订单结算",
@@ -162,7 +154,7 @@ private fun TodoCard(row: TodoRow) {
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = row.icon,
+                painter = KubaiIcons.painter(row.icon),
                 contentDescription = null,
                 tint = row.tint,
                 modifier = Modifier.size(20.dp)
@@ -199,7 +191,7 @@ private fun TodoCard(row: TodoRow) {
         }
         // 箭头
         Icon(
-            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            painter = KubaiIcons.painter("chevron-right"),
             contentDescription = null,
             tint = AppColors.Muted,
             modifier = Modifier.size(16.dp)

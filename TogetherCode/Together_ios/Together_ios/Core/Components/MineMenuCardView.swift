@@ -98,8 +98,7 @@ final class MineMenuRow: UIControl {
             $0.width.height.equalTo(34)
         }
 
-        iconView.image = UIImage(systemName: icon)?
-            .withConfiguration(UIImage.SymbolConfiguration(pointSize: 17, weight: .regular))
+        iconView.image = KubaiIcon.image(named: icon)
         iconView.tintColor = Theme.Color.brand
         iconView.contentMode = .scaleAspectFit
         iconTile.addSubview(iconView)
@@ -110,8 +109,7 @@ final class MineMenuRow: UIControl {
 
         // 先入层 chevron：titleLabel 的 trailing 会引用它的 leading，
         // 否则约束激活时二者无共同祖先 → NSGenericException 崩溃
-        chevron.image = UIImage(systemName: "chevron.right")?
-            .withConfiguration(UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold))
+        chevron.image = KubaiIcon.image(.chevronRight)
         chevron.tintColor = Theme.Color.muted
         chevron.contentMode = .scaleAspectFit
         chevron.isUserInteractionEnabled = false

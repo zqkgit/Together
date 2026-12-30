@@ -9,18 +9,18 @@ final class TeacherMineViewController: BaseViewController {
 
     /// 第一组：教学与教务
     private static let teachingItems: [MineMenuItem] = [
-        MineMenuItem(icon: "book.closed.fill", title: "我教的课程"),
-        MineMenuItem(icon: "person.3.fill", title: "我的学生"),
-        MineMenuItem(icon: "checkmark.seal.fill", title: "请假审批"),
-        MineMenuItem(icon: "calendar", title: "课表与排课")
+        MineMenuItem(icon: "ki_book", title: "我教的课程"),
+        MineMenuItem(icon: "ki_users", title: "我的学生"),
+        MineMenuItem(icon: "ki_circle_check", title: "请假审批"),
+        MineMenuItem(icon: "ki_calendar", title: "课表与排课")
     ]
 
     /// 第二组：作品与财务
     private static let serviceItems: [MineMenuItem] = [
-        MineMenuItem(icon: "photo.on.rectangle.angled", title: "作品管理"),
-        MineMenuItem(icon: "yensign.circle", title: "收益中心"),
-        MineMenuItem(icon: "star.fill", title: "评价与口碑"),
-        MineMenuItem(icon: "gearshape", title: "设置")
+        MineMenuItem(icon: "ki_image", title: "作品管理"),
+        MineMenuItem(icon: "ki_wallet", title: "收益中心"),
+        MineMenuItem(icon: "ki_star", title: "评价与口碑"),
+        MineMenuItem(icon: "ki_settings", title: "设置")
     ]
 
     private let headerView = TeacherMineHeaderView()

@@ -22,9 +22,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -55,6 +52,7 @@ import com.together.app.core.component.LoadingView
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.CourseItem
 import com.together.app.modules.course.CourseViewModel
 import com.together.app.modules.course.CourseViewModel.ListState
@@ -192,12 +190,12 @@ private fun SearchBarRow(text: String, onTextChange: (String) -> Unit, onSearch:
             onValueChange = onTextChange,
             placeholder = { Text("搜索课程", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp) },
             leadingIcon = {
-                Icon(Icons.Default.Search, contentDescription = null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
+                Icon(KubaiIcons.painter("search"), contentDescription = null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
             },
             trailingIcon = {
                 if (text.isNotEmpty()) {
                     Icon(
-                        Icons.Default.Close,
+                        KubaiIcons.painter("x"),
                         contentDescription = "清除",
                         tint = Color.White.copy(alpha = 0.6f),
                         modifier = Modifier.size(18.dp).clickable {

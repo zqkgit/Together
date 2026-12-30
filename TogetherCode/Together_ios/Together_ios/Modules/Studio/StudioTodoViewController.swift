@@ -95,7 +95,7 @@ final class StudioTodoViewController: BaseViewController {
         let todos = data.todos ?? .empty
         rows = [
             Row(
-                icon: "arrow.uturn.backward.circle.fill",
+                icon: "ki_undo",
                 tint: Theme.Color.danger,
                 soft: Theme.Color.dangerTint,
                 title: "退款审核",
@@ -104,7 +104,7 @@ final class StudioTodoViewController: BaseViewController {
                 type: .refundReview
             ),
             Row(
-                icon: "banknote.fill",
+                icon: "ki_banknote",
                 tint: Theme.Color.warn,
                 soft: Theme.Color.warnTint,
                 title: "待打款确认",
@@ -113,7 +113,7 @@ final class StudioTodoViewController: BaseViewController {
                 type: .refundPayout
             ),
             Row(
-                icon: "doc.text.fill",
+                icon: "ki_file_text",
                 tint: Theme.Color.brand,
                 soft: Theme.Color.brandSoft,
                 title: "订单结算",
@@ -163,7 +163,7 @@ private final class StudioTodoCell: UITableViewCell {
     private let titleLabel = UILabel()
     private let detailLabel = UILabel()
     private let badgeLabel = PaddingLabel()
-    private let chevron = UIImageView(image: UIImage(systemName: "chevron.right"))
+    private let chevron = UIImageView(image: KubaiIcon.image(.chevronRight))
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -240,7 +240,7 @@ private final class StudioTodoCell: UITableViewCell {
 
     func configure(_ row: StudioTodoViewController.Row) {
         iconBox.backgroundColor = row.soft
-        iconView.image = UIImage(systemName: row.icon)
+        iconView.image = KubaiIcon.image(named: row.icon)
         iconView.tintColor = row.tint
         titleLabel.text = row.title
         detailLabel.text = row.detail

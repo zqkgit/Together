@@ -86,7 +86,7 @@ final class StudioCourseListViewController: BaseViewController {
         // 新建课程 FAB
         fab.backgroundColor = Theme.Color.brand
         fab.layer.cornerRadius = 28
-        fab.setImage(UIImage(systemName: "plus", withConfiguration: UIImage.SymbolConfiguration(pointSize: 24, weight: .semibold)), for: .normal)
+        fab.setImage(KubaiIcon.image(.plus), for: .normal)
         fab.tintColor = .white
         fab.layer.shadowColor = Theme.Color.brand.cgColor
         fab.layer.shadowOpacity = 0.35
@@ -252,7 +252,7 @@ private final class StudioCourseCell: UITableViewCell {
         coverView.addSubview(coverImage)
         coverImage.snp.makeConstraints { $0.edges.equalToSuperview() }
         coverIcon.contentMode = .center
-        coverIcon.image = UIImage(systemName: "paintpalette.fill")
+        coverIcon.image = KubaiIcon.image(.palette)
         coverIcon.tintColor = .white
         coverView.addSubview(coverIcon)
         coverIcon.snp.makeConstraints { $0.center.equalToSuperview(); $0.width.height.equalTo(30) }

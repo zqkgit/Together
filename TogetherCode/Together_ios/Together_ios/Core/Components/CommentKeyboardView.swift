@@ -21,7 +21,7 @@ final class CommentKeyboardView: UIView, UITextFieldDelegate {
         layer.borderColor = Theme.Color.line.cgColor
 
         // 键盘收起按钮
-        dismissButton.setImage(UIImage(systemName: "keyboard.chevron.compact.down"), for: .normal)
+        dismissButton.setImage(KubaiIcon.image(.chevronDown), for: .normal)
         dismissButton.tintColor = Theme.Color.sub
         dismissButton.addTarget(self, action: #selector(didTapDismiss), for: .touchUpInside)
         addSubview(dismissButton)

@@ -66,15 +66,15 @@ enum PayMethod: String, CaseIterable {
         }
     }
 
-    /// SF Symbol 图标
+    /// Kubai 图标 raw value
     var icon: String {
         switch self {
-        case .cash: return "banknote"
-        case .wechat: return "message.fill"
-        case .alipay: return "a.circle.fill"
-        case .bank: return "building.columns.fill"
-        case .qrcode: return "qrcode"
-        case .other: return "ellipsis.circle"
+        case .cash: return "ki_banknote"
+        case .wechat: return "ki_message_circle"
+        case .alipay: return "ki_credit_card"
+        case .bank: return "ki_landmark"
+        case .qrcode: return "ki_qr_code"
+        case .other: return "ki_more_horizontal"
         }
     }
 

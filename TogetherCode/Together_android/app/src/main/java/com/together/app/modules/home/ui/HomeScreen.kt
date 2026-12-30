@@ -20,10 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import com.together.app.core.component.AppPullRefreshBox
@@ -47,6 +43,7 @@ import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.ChildItem
 import com.together.app.core.model.CourseItem
 import com.together.app.core.model.PostItem
@@ -178,7 +175,7 @@ private fun HomeHeroSection(
                 .padding(horizontal = AppDimens.M, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Default.Search, contentDescription = null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(16.dp))
+            Icon(KubaiIcons.painter("search"), contentDescription = null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(AppDimens.S))
             Text("搜索课程、工作室、作品", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp)
         }
@@ -225,7 +222,7 @@ private fun HomeHeroSection(
                     fontSize = 14.sp,
                     modifier = Modifier.weight(1f)
                 )
-                Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
+                Icon(KubaiIcons.painter("chevron-right"), contentDescription = null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
             }
         } else {
             Row(
@@ -249,7 +246,7 @@ private fun HomeHeroSection(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+                    Icon(KubaiIcons.painter("plus"), contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                     Spacer(modifier = Modifier.height(4.dp))
                     Text("管理孩子", color = Color.White.copy(alpha = 0.8f), fontSize = 11.sp)
                 }
@@ -332,7 +329,7 @@ private fun HomeNoticeBar(title: String) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
-        Icon(Icons.Default.ChevronRight, contentDescription = null, tint = AppColors.Muted, modifier = Modifier.size(14.dp))
+        Icon(KubaiIcons.painter("chevron-right"), contentDescription = null, tint = AppColors.Muted, modifier = Modifier.size(14.dp))
     }
 }
 

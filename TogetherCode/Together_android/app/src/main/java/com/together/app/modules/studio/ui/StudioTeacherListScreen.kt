@@ -21,10 +21,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -60,6 +56,7 @@ import com.together.app.core.component.LoadingView
 import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.studio.StudioViewModel
 import com.together.app.services.StudioService
 
@@ -125,7 +122,7 @@ fun StudioTeacherListScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            Icons.Default.PersonAdd,
+                            KubaiIcons.painter("user-plus"),
                             contentDescription = "合作申请",
                             tint = AppColors.Ink,
                             modifier = Modifier.size(18.dp)
@@ -198,7 +195,7 @@ fun StudioTeacherListScreen(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                Icons.Default.Add,
+                KubaiIcons.painter("plus"),
                 contentDescription = "邀请老师",
                 tint = Color.White,
                 modifier = Modifier.size(24.dp)

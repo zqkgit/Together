@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.School
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -268,8 +266,7 @@ private fun TeacherAuthForm(
         Spacer(Modifier.height(AppDimens.L))
 
         // 说明卡
-        AuthHeroCard(
-            icon = Icons.Filled.School,
+        AuthHeroCard(icon = "school",
             title = "老师身份需认证",
             desc = "提交教学资料后，由艺启平台审核（1–2 个工作日）。审核通过即可使用老师端：发作品、消课，并可申请与工作室合作。"
         )

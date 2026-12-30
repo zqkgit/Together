@@ -522,7 +522,7 @@ final class PostCardView: UIView {
         }
 
         // 底部：点赞 / 评论 / 关联
-        let likeIcon = UIImageView(image: UIImage(systemName: "heart"))
+        let likeIcon = UIImageView(image: KubaiIcon.image(.heart))
         likeIcon.tintColor = Theme.Color.muted
         likeIcon.contentMode = .scaleAspectFit
         addSubview(likeIcon)
@@ -533,7 +533,7 @@ final class PostCardView: UIView {
         addSubview(likeLabel)
         likeLabel.snp.makeConstraints { $0.leading.equalTo(likeIcon.snp.trailing).offset(4); $0.centerY.equalTo(likeIcon) }
 
-        let commentIcon = UIImageView(image: UIImage(systemName: "bubble.right"))
+        let commentIcon = UIImageView(image: KubaiIcon.image(.messageCircle))
         commentIcon.tintColor = Theme.Color.muted
         commentIcon.contentMode = .scaleAspectFit
         addSubview(commentIcon)

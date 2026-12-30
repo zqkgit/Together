@@ -18,9 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,6 +42,7 @@ import com.together.app.core.component.EmptyStateView
 import com.together.app.core.component.LoadingView
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.ChildItem
 import com.together.app.modules.child.ChildViewModel
 import com.together.app.services.ChildService.ChildGrowthEvent
@@ -157,7 +155,7 @@ private fun ChildHeader(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
+                    KubaiIcons.painter("arrow-left"),
                     contentDescription = "返回",
                     tint = Color.White,
                     modifier = Modifier.size(20.dp)
@@ -295,7 +293,7 @@ private fun BalanceEntryCard(onClick: () -> Unit) {
             color = AppColors.Muted
         )
         Icon(
-            Icons.Filled.ChevronRight,
+            KubaiIcons.painter("chevron-right"),
             contentDescription = null,
             tint = AppColors.Muted,
             modifier = Modifier.size(18.dp)

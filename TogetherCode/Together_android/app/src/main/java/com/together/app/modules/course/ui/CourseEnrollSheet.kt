@@ -16,9 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -39,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.CourseDetail
 import com.together.app.modules.course.CourseDetailViewModel
 
@@ -201,7 +199,7 @@ private fun ChildSelectRow(name: String, avatar: String?, selected: Boolean, onC
         Spacer(modifier = Modifier.width(AppDimens.S))
         Text(name, color = AppColors.Ink, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
         Icon(
-            if (selected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+            if (selected) KubaiIcons.painter("circle-check") else KubaiIcons.painter("circle"),
             contentDescription = null,
             tint = if (selected) AppColors.Brand else AppColors.Muted,
             modifier = Modifier.size(20.dp)
@@ -244,7 +242,7 @@ private fun ClassSelectRow(title: String, subtitle: String, selected: Boolean, e
             Text("已满", color = AppColors.Muted, fontSize = 12.sp)
         } else {
             Icon(
-                if (selected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+                if (selected) KubaiIcons.painter("circle-check") else KubaiIcons.painter("circle"),
                 contentDescription = null,
                 tint = if (selected) AppColors.Brand else AppColors.Muted,
                 modifier = Modifier.size(20.dp)

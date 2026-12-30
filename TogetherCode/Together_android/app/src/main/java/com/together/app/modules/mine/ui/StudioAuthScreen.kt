@@ -15,9 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Store
-import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +33,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.together.app.core.component.TogetherTopBar
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.network.ApiService
 import com.together.app.core.network.JsonHelper.str
 import com.together.app.core.network.JsonHelper.strList
@@ -330,7 +328,7 @@ private fun TagRetryView(empty: Boolean, onRetry: () -> Unit) {
         verticalArrangement = Arrangement.Center
     ) {
         Icon(
-            imageVector = if (empty) Icons.Filled.Store else Icons.Filled.WifiOff,
+            imageVector = if (empty) KubaiIcons.painter("store") else KubaiIcons.painter("wifi-off"),
             contentDescription = null,
             tint = AppColors.Muted,
             modifier = Modifier.size(46.dp)
@@ -381,8 +379,7 @@ private fun StudioAuthForm(
         Spacer(Modifier.height(AppDimens.L))
 
         // 说明卡
-        AuthHeroCard(
-            icon = Icons.Filled.Store,
+        AuthHeroCard(icon = "store",
             title = "工作室需资质审核",
             desc = "提交营业执照与办学资质，由艺启平台审核（1–3 个工作日）。通过后开启经营后台：课程管理、学员、订单与结算。"
         )

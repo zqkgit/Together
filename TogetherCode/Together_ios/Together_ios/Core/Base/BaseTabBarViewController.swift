@@ -41,8 +41,8 @@ class BaseTabBarViewController: UITabBarController {
     func makeTab(_ vc: UIViewController, title: String, icon: String, tag: Int? = nil) -> BaseNavigationController {
         vc.tabBarItem = UITabBarItem(
             title: title,
-            image: UIImage(systemName: icon),
-            selectedImage: UIImage(systemName: icon)
+            image: KubaiIcon.image(named: icon),
+            selectedImage: KubaiIcon.image(named: icon)
         )
         if let tag {
             vc.tabBarItem.tag = tag
@@ -52,8 +52,7 @@ class BaseTabBarViewController: UITabBarController {
 
     /// 中间发布 tab：大号加号图标（无标题），视觉上比普通 tab 更突出
     func makeCenterTab(_ vc: UIViewController, tag: Int? = nil) -> BaseNavigationController {
-        let config = UIImage.SymbolConfiguration(pointSize: 32, weight: .medium)
-        let image = UIImage(systemName: "plus.circle.fill", withConfiguration: config)
+        let image = KubaiIcon.image(.circlePlus)
         vc.tabBarItem = UITabBarItem(title: nil, image: image, selectedImage: image)
         // 大图标在 49pt 的 tabbar 里会偏下，微调上移保持视觉居中
         vc.tabBarItem.imageInsets = UIEdgeInsets(top: -5, left: 0, bottom: 5, right: 0)

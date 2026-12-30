@@ -147,7 +147,7 @@ final class ChatViewController: BaseViewController, UITableViewDataSource, UITab
         }
 
         // 三个控件先全部加入 inputBar（交叉约束需要共同祖先，否则 anchor 激活崩溃）
-        photoButton.setImage(UIImage(systemName: "photo"), for: .normal)
+        photoButton.setImage(KubaiIcon.image(.image), for: .normal)
         photoButton.tintColor = Theme.Color.brand
         photoButton.addTarget(self, action: #selector(didTapPhoto), for: .touchUpInside)
         inputBar.addSubview(photoButton)
@@ -622,9 +622,9 @@ final class ChatTextCell: UITableViewCell {
     func configure(message: ChatMessage, isMine: Bool, peerAvatar: String?) {
         // 头像
         if let avatar = isMine ? TokenManager.shared.avatar : peerAvatar, let url = URL(string: avatar) {
-            avatarView.kf.setImage(with: url, placeholder: UIImage(systemName: "person.crop.circle.fill"))
+            avatarView.kf.setImage(with: url, placeholder: KubaiIcon.image(.userRound))
         } else {
-            avatarView.image = UIImage(systemName: "person.crop.circle.fill")
+            avatarView.image = KubaiIcon.image(.userRound)
             avatarView.tintColor = Theme.Color.line
         }
 
@@ -714,9 +714,9 @@ final class ChatImageCell: UITableViewCell {
         imageURLString = message.content
 
         if let avatar = isMine ? TokenManager.shared.avatar : peerAvatar, let url = URL(string: avatar) {
-            avatarView.kf.setImage(with: url, placeholder: UIImage(systemName: "person.crop.circle.fill"))
+            avatarView.kf.setImage(with: url, placeholder: KubaiIcon.image(.userRound))
         } else {
-            avatarView.image = UIImage(systemName: "person.crop.circle.fill")
+            avatarView.image = KubaiIcon.image(.userRound)
             avatarView.tintColor = Theme.Color.line
         }
 
@@ -740,7 +740,7 @@ final class ChatImageCell: UITableViewCell {
         }
 
         if let url = URL(string: message.content) {
-            imageContentView.kf.setImage(with: url, placeholder: UIImage(systemName: "photo"))
+            imageContentView.kf.setImage(with: url, placeholder: KubaiIcon.image(.image))
         }
     }
 

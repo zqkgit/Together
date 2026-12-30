@@ -199,7 +199,7 @@ final class TeacherProfileViewController: BaseViewController {
         let myUserId = TokenManager.shared.userId
         guard let userId = data?.user?.user_id, !userId.isEmpty, userId != myUserId else { return }
         let btn = UIButton(type: .system)
-        let img = UIImage(systemName: "bubble.left")?.withConfiguration(UIImage.SymbolConfiguration(pointSize: 16, weight: .medium))
+        let img = KubaiIcon.image(.messageSquare)
         btn.setImage(img, for: .normal)
         btn.tintColor = .white
         btn.backgroundColor = Theme.Color.brand.withAlphaComponent(0.6)
@@ -702,7 +702,7 @@ final class TeacherWorkListCell: UITableViewCell {
         if let img = work.firstImage, let url = URL(string: img) {
             coverView.kf.setImage(with: url)
         } else {
-            coverView.image = UIImage(systemName: "photo.on.rectangle")
+            coverView.image = KubaiIcon.image(.image)
             coverView.tintColor = Theme.Color.muted
         }
     }

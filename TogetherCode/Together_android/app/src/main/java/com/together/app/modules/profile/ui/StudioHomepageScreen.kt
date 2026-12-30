@@ -27,14 +27,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Business
-import androidx.compose.material.icons.filled.ChatBubble
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Phone
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,7 +41,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -65,6 +56,7 @@ import com.together.app.core.component.LoadingView
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.ConversationItem
 import com.together.app.services.MessageService
 import com.together.app.services.ProfileService
@@ -385,7 +377,7 @@ private fun StudioHomepageHeader(
                         .clickable { onBack() },
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回", tint = Color.White, modifier = Modifier.size(18.dp))
+                    Icon(KubaiIcons.painter("arrow-left"), contentDescription = "返回", tint = Color.White, modifier = Modifier.size(18.dp))
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 if (showNavButtons) {
@@ -401,7 +393,7 @@ private fun StudioHomepageHeader(
                         if (chatCreating) {
                             androidx.compose.material3.CircularProgressIndicator(color = Color.White, modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                         } else {
-                            Icon(Icons.Default.ChatBubble, contentDescription = "咨询", tint = Color.White, modifier = Modifier.size(16.dp))
+                            Icon(KubaiIcons.painter("message-square"), contentDescription = "咨询", tint = Color.White, modifier = Modifier.size(16.dp))
                         }
                     }
                     Spacer(modifier = Modifier.width(AppDimens.S))
@@ -414,7 +406,7 @@ private fun StudioHomepageHeader(
                             .clickable { onCall() },
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Default.Phone, contentDescription = "电话", tint = Color.White, modifier = Modifier.size(16.dp))
+                        Icon(KubaiIcons.painter("phone"), contentDescription = "电话", tint = Color.White, modifier = Modifier.size(16.dp))
                     }
                 }
             }
@@ -621,19 +613,19 @@ private fun StudioIntroTab(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         s.address?.takeIf { it.isNotEmpty() }?.let {
-                            IntroIconRow(Icons.Default.LocationOn, it)
+                            IntroIconRow("map-pin", it)
                         }
                         s.hours?.takeIf { it.isNotEmpty() }?.let {
-                            IntroIconRow(Icons.Default.Schedule, it)
+                            IntroIconRow("clock", it)
                         }
                         s.city?.takeIf { it.isNotEmpty() }?.let {
-                            IntroIconRow(Icons.Default.Business, it)
+                            IntroIconRow("building", it)
                         }
                         s.businessType?.takeIf { it.isNotEmpty() }?.let {
-                            IntroIconRow(Icons.Default.Tag, it)
+                            IntroIconRow("sparkles", it)
                         }
                         s.phone?.takeIf { it.isNotEmpty() }?.let {
-                            IntroIconRow(Icons.Default.Phone, it)
+                            IntroIconRow("phone", it)
                         }
                     }
                 }
@@ -685,9 +677,9 @@ private fun StudioIntroTab(
 
 /** 详情信息图标行（对齐 iOS makeRow：图标 + 文本） */
 @Composable
-private fun IntroIconRow(icon: ImageVector, text: String) {
+private fun IntroIconRow(icon: String, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, contentDescription = null, tint = AppColors.Brand, modifier = Modifier.size(16.dp))
+        Icon(KubaiIcons.painter(icon), contentDescription = null, tint = AppColors.Brand, modifier = Modifier.size(16.dp))
         Spacer(modifier = Modifier.width(8.dp))
         Text(text, fontSize = 14.sp, color = AppColors.Ink, maxLines = 2, modifier = Modifier.weight(1f))
     }

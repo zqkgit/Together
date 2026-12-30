@@ -21,8 +21,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import com.together.app.core.component.AppRefreshLoadMoreBox
@@ -50,6 +48,7 @@ import com.together.app.core.component.LoadingView
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.CourseItem
 import com.together.app.services.SearchService
 import kotlinx.coroutines.launch
@@ -133,7 +132,7 @@ fun CourseBrowseScreen(
                     .height(44.dp)
             ) {
                 Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
+                    KubaiIcons.painter("arrow-left"),
                     contentDescription = "返回",
                     tint = Color.White,
                     modifier = Modifier

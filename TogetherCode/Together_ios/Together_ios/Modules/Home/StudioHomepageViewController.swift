@@ -215,7 +215,7 @@ final class StudioHomepageViewController: BaseViewController {
 
         // 咨询按钮
         let chatBtn = UIButton(type: .system)
-        let chatImg = UIImage(systemName: "bubble.left")?.withConfiguration(UIImage.SymbolConfiguration(pointSize: 16, weight: .medium))
+        let chatImg = KubaiIcon.image(.messageSquare)
         chatBtn.setImage(chatImg, for: .normal)
         chatBtn.tintColor = .white
         chatBtn.backgroundColor = Theme.Color.brand.withAlphaComponent(0.6)
@@ -227,7 +227,7 @@ final class StudioHomepageViewController: BaseViewController {
 
         // 电话按钮
         let callBtn = UIButton(type: .system)
-        let callImg = UIImage(systemName: "phone")?.withConfiguration(UIImage.SymbolConfiguration(pointSize: 16, weight: .medium))
+        let callImg = KubaiIcon.image(.phone)
         callBtn.setImage(callImg, for: .normal)
         callBtn.tintColor = .white
         callBtn.backgroundColor = UIColor.black.withAlphaComponent(0.3)
@@ -658,7 +658,7 @@ final class StudioHeaderView: UIView {
         if let cover = studio.cover, !cover.isEmpty, let url = URL(string: cover) {
             coverImageView.kf.setImage(with: url)
         } else {
-            coverImageView.image = UIImage(systemName: "building.2.crop.circle")
+            coverImageView.image = KubaiIcon.image(.building)
             coverImageView.tintColor = Theme.Color.brand.withAlphaComponent(0.5)
         }
 
@@ -753,7 +753,7 @@ final class StudioCourseCardCell: UITableViewCell {
         if let cover = course.cover, let url = URL(string: cover) {
             coverView.kf.setImage(with: url)
         } else {
-            coverView.image = UIImage(systemName: "book")
+            coverView.image = KubaiIcon.image(.book)
             coverView.tintColor = Theme.Color.muted
         }
     }
@@ -833,7 +833,7 @@ final class StudioTeacherCardCell: UITableViewCell {
         if let avatar = teacher.avatar, !avatar.isEmpty, let url = URL(string: avatar) {
             avatarView.kf.setImage(with: url)
         } else {
-            avatarView.image = UIImage(systemName: "person.crop.circle")
+            avatarView.image = KubaiIcon.image(.userRound)
             avatarView.tintColor = Theme.Color.muted
         }
     }
@@ -923,7 +923,7 @@ final class StudioStudentWorkCell: UITableViewCell {
         if let img = work.firstImage, let url = URL(string: img) {
             coverView.kf.setImage(with: url)
         } else {
-            coverView.image = UIImage(systemName: "photo.on.rectangle")
+            coverView.image = KubaiIcon.image(.image)
             coverView.tintColor = Theme.Color.muted
         }
     }
@@ -1019,30 +1019,30 @@ final class StudioDetailInfoCell: UITableViewCell {
 
         // 地址
         if let address = studio.address, !address.isEmpty {
-            stackView.addArrangedSubview(makeRow(icon: "location.fill", text: address))
+            stackView.addArrangedSubview(makeRow(icon: "ki_map_pin", text: address))
         }
         // 营业时间
         if let hours = studio.hours, !hours.isEmpty {
-            stackView.addArrangedSubview(makeRow(icon: "clock.fill", text: hours))
+            stackView.addArrangedSubview(makeRow(icon: "ki_clock", text: hours))
         }
         // 城市
         if let city = studio.city, !city.isEmpty {
-            stackView.addArrangedSubview(makeRow(icon: "building.2", text: city))
+            stackView.addArrangedSubview(makeRow(icon: "ki_building", text: city))
         }
         // 经营类型
         if let bt = studio.business_type, !bt.isEmpty {
-            stackView.addArrangedSubview(makeRow(icon: "tag.fill", text: bt))
+            stackView.addArrangedSubview(makeRow(icon: "ki_sparkles", text: bt))
         }
         // 联系电话
         if let phone = studio.phone, !phone.isEmpty {
-            stackView.addArrangedSubview(makeRow(icon: "phone.fill", text: phone))
+            stackView.addArrangedSubview(makeRow(icon: "ki_phone", text: phone))
         }
     }
 
     private func makeRow(icon: String, text: String) -> UIView {
         let row = UIView()
         let iconView = UIImageView()
-        iconView.image = UIImage(systemName: icon)
+        iconView.image = KubaiIcon.image(named: icon)
         iconView.tintColor = Theme.Color.brand
         iconView.snp.makeConstraints { $0.width.height.equalTo(16) }
         row.addSubview(iconView)

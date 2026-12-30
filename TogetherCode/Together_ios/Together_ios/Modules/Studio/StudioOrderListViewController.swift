@@ -204,9 +204,7 @@ private final class StudioOrderSearchBar: UIView, UITextFieldDelegate {
         fieldCard.layer.cornerRadius = 14
         addSubview(fieldCard)
 
-        icon.image = UIImage(systemName: "magnifyingglass")?.withConfiguration(
-            UIImage.SymbolConfiguration(pointSize: 14, weight: .regular)
-        )
+        icon.image = KubaiIcon.image(.search)
         icon.tintColor = Theme.Color.muted
         icon.contentMode = .center
         fieldCard.addSubview(icon)

@@ -118,3 +118,11 @@ Together/
 - 沙箱 Bash 里 `grep` 常返回空 → 改用 Grep 工具；查 MySQL 中文需 `--default-character-set=utf8mb4`
 - 后端入口在 `Together_api/src/server.js`（不是根目录 `routes/`）
 - 仍存缺陷：`uploadPhotosIfNeeded` 失败静默返回空数组 → 提交被"请至少上传1张照片"拦截却无真实原因
+
+## 十、统一图标资源层（Kubai Icons，2026-12-30 落地）
+
+- 唯一真源 `TogetherCode/Together-icons/kubai-line-manifest.json` + 零依赖生成器 `generate.js` + 114 个源 SVG（`svg-line/`，`kubai-icons-static@0.39.1/svg-line`，MIT，`LICENSE`/`THIRD-PARTY-NOTICES.txt` 已入库）。重生成：`cd TogetherCode/Together-icons && node generate.js`；换源加 `--src <svg-line 目录>`。
+- 产物：iOS `Assets.xcassets/KubaiIcons/ki_*.imageset` + `Core/Design/KubaiIcon.swift`；Android `res/drawable/ki_*.xml` + `core/design/KubaiIcon.kt`。**两端资源名恒为 `ki_<name>`（`-`→`_`）**，114/114 一致；`iosSymbols`(51) / `materialIcons`(60) 是旧图标语义到 Kubai 名的迁移映射。
+- 渲染铁律：24×24、stroke `1.5`、圆头圆角；剥离 `defs/mask/g`（Xcode SVG 与 VectorDrawable 都不支持）；`currentColor` → iOS `#000000` + `template-rendering-intent: template`（`tintColor` 上色）、Android `#FF2B2621`（Compose `Icon(tint=)` 覆盖）；填充型小圆点保留 fill。
+- **iOS 工程是 `PBXFileSystemSynchronizedRootGroup`**：新增 .swift / xcassets 子目录自动进 target，不要手工改 pbxproj。
+- 本轮只建资源层，现有 SF Symbols / Material 调用**未替换**；替换时用 `KubaiIcon.name(forSymbol:)` / `KubaiIcons.resIdForMaterial()` 逐处迁移。

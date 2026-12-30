@@ -26,10 +26,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChatBubble
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -63,6 +59,7 @@ import com.together.app.core.component.TogetherTopBar
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.PostItem
 import com.together.app.modules.plaza.ui.topicPalette
 import com.together.app.services.PostService
@@ -482,14 +479,14 @@ private fun FeedCard(item: PostItem, onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = if (item.isLiked == true) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                imageVector = if (item.isLiked == true) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
                 contentDescription = null,
                 tint = AppColors.Muted,
                 modifier = Modifier.size(14.dp)
             )
             Text(text = " ${item.likeText}", fontSize = 11.sp, color = AppColors.Muted)
             Spacer(Modifier.width(AppDimens.L))
-            Icon(Icons.Filled.ChatBubble, contentDescription = null, tint = AppColors.Muted, modifier = Modifier.size(14.dp))
+            Icon(KubaiIcons.painter("message-square"), contentDescription = null, tint = AppColors.Muted, modifier = Modifier.size(14.dp))
             Text(text = " ${item.commentText}", fontSize = 11.sp, color = AppColors.Muted)
             Spacer(Modifier.weight(1f))
             item.relationText?.let { relation ->

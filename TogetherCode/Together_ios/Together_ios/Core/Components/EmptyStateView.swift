@@ -75,10 +75,10 @@ final class EmptyStateView: UIView {
             }
             spinner = spin
         case .empty(let text):
-            iconView.image = UIImage(systemName: "tray")
+            iconView.image = KubaiIcon.image(.inbox)
             messageLabel.text = text
         case .error(let text, let retry):
-            iconView.image = UIImage(systemName: "wifi.exclamationmark")
+            iconView.image = KubaiIcon.image(.wifiOff)
             messageLabel.text = text
             retryAction = retry
             if retry != nil {

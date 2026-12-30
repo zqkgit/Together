@@ -123,7 +123,7 @@ final class WorkManagementViewController: BaseViewController {
     }
 
     private func setupFAB() {
-        fabButton.setImage(UIImage(systemName: "plus"), for: .normal)
+        fabButton.setImage(KubaiIcon.image(.plus), for: .normal)
         fabButton.tintColor = .white
         fabButton.backgroundColor = Theme.Color.brand
         fabButton.layer.cornerRadius = 28

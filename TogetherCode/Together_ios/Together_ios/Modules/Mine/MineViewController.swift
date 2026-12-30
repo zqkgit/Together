@@ -9,18 +9,18 @@ final class MineViewController: BaseViewController {
 
     /// 第一组：我的内容
     private static let contentItems: [MineMenuItem] = [
-        MineMenuItem(icon: "figure.2.and.child.holdinghands", title: "我的孩子"),
-        MineMenuItem(icon: "book.closed", title: "我的课程"),
-        MineMenuItem(icon: "list.clipboard", title: "我的订单"),
-        MineMenuItem(icon: "star", title: "我的评价"),
-        MineMenuItem(icon: "photo.on.rectangle.angled", title: "作品管理")
+        MineMenuItem(icon: "ki_baby", title: "我的孩子"),
+        MineMenuItem(icon: "ki_book", title: "我的课程"),
+        MineMenuItem(icon: "ki_receipt", title: "我的订单"),
+        MineMenuItem(icon: "ki_star", title: "我的评价"),
+        MineMenuItem(icon: "ki_image", title: "作品管理")
     ]
 
     /// 第二组：资产与服务
     private static let serviceItems: [MineMenuItem] = [
-        MineMenuItem(icon: "heart", title: "收藏与动态"),
-        MineMenuItem(icon: "yensign.circle", title: "收益中心"),
-        MineMenuItem(icon: "gearshape", title: "设置")
+        MineMenuItem(icon: "ki_heart", title: "收藏与动态"),
+        MineMenuItem(icon: "ki_wallet", title: "收益中心"),
+        MineMenuItem(icon: "ki_settings", title: "设置")
     ]
 
     private let headerView = MineHeaderView()
@@ -350,7 +350,7 @@ final class MineAuthFooterView: UIView {
         container.layer.borderWidth = 1
         container.layer.borderColor = Theme.Color.line.cgColor
 
-        let icon = UIImageView(image: UIImage(systemName: "person.badge.key"))
+        let icon = UIImageView(image: KubaiIcon.image(.keyRound))
         icon.tintColor = Theme.Color.brand
         container.addSubview(icon)
         icon.snp.makeConstraints {

@@ -345,7 +345,7 @@ final class EnrollOptionCell: UITableViewCell {
             $0.bottom.equalToSuperview().inset(14)
         }
 
-        checkView.image = UIImage(systemName: "checkmark.circle.fill")
+        checkView.image = KubaiIcon.image(.circleCheck)
         checkView.tintColor = Theme.Color.brand
         checkView.isHidden = true
         contentView.addSubview(checkView)

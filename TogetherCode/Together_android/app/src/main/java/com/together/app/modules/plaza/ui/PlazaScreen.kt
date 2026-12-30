@@ -25,9 +25,6 @@ import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -58,6 +55,7 @@ import com.together.app.core.component.LoadingView
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.PostItem
 import com.together.app.modules.plaza.PlazaViewModel
 
@@ -285,7 +283,7 @@ fun WorkCard(item: PostItem, onClick: () -> Unit) {
                 )
                 Spacer(Modifier.width(AppDimens.Xs))
                 Icon(
-                    imageVector = if (item.isLiked == true) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                    imageVector = if (item.isLiked == true) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
                     contentDescription = null,
                     tint = if (item.isLiked == true) AppColors.Clay else AppColors.Muted,
                     modifier = Modifier.size(12.dp)

@@ -16,10 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalance
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -49,6 +45,7 @@ import com.together.app.core.component.TogetherTopBar
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.mine.CommissionNavCache
 import com.together.app.modules.mine.StudioCommissionDetailViewModel
 import com.together.app.services.CommissionService
@@ -235,7 +232,7 @@ private fun StudioSummaryCard(group: CommissionService.StudioGroup) {
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        Icons.Filled.Storefront,
+                        KubaiIcons.painter("store"),
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(18.dp)
@@ -296,7 +293,7 @@ private fun CourseCommissionCard(cg: StudioCommissionDetailViewModel.CourseGroup
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        Icons.Filled.Book,
+                        KubaiIcons.painter("book"),
                         contentDescription = null,
                         tint = AppColors.Brand,
                         modifier = Modifier.size(20.dp)
@@ -415,7 +412,7 @@ private fun StudioPayMethodSheet(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        Icons.Filled.AccountBalance,
+                        KubaiIcons.painter("landmark"),
                         contentDescription = null,
                         tint = AppColors.Muted,
                         modifier = Modifier.size(20.dp)

@@ -13,10 +13,10 @@ final class AccountSecurityViewController: BaseViewController {
     }
 
     private var rows: [Row] = [
-        Row(icon: "iphone", title: "绑定手机号", value: nil, danger: false),
-        Row(icon: "lock", title: "修改登录密码", value: nil, danger: false),
+        Row(icon: "ki_phone", title: "绑定手机号", value: nil, danger: false),
+        Row(icon: "ki_lock", title: "修改登录密码", value: nil, danger: false),
         // Row(icon: "number", title: "设置支付密码", value: nil, danger: false), // 暂时隐藏，不涉及支付
-        Row(icon: "person.crop.circle.badge.minus", title: "注销账号", value: nil, danger: true)
+        Row(icon: "ki_user_x", title: "注销账号", value: nil, danger: true)
     ]
 
     private let tableView = UITableView(frame: .zero, style: .grouped)
@@ -57,7 +57,7 @@ final class AccountSecurityViewController: BaseViewController {
         AuthService.fetchMe { [weak self] profile, _ in
             guard let self else { return }
             if let phone = profile?.phone, !phone.isEmpty {
-                self.rows[0] = Row(icon: "iphone", title: "绑定手机号", value: maskedPhone(phone), danger: false)
+                self.rows[0] = Row(icon: "ki_phone", title: "绑定手机号", value: maskedPhone(phone), danger: false)
                 self.tableView.reloadData()
             }
         }
@@ -159,7 +159,7 @@ final class AccountSecurityCell: UITableViewCell {
             $0.centerY.equalToSuperview()
         }
 
-        chevron.image = UIImage(systemName: "chevron.right")
+        chevron.image = KubaiIcon.image(.chevronRight)
         chevron.tintColor = Theme.Color.line
         chevron.contentMode = .scaleAspectFit
         contentView.addSubview(chevron)
@@ -182,7 +182,7 @@ final class AccountSecurityCell: UITableViewCell {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     func configure(icon: String, title: String, value: String?, danger: Bool) {
-        iconView.image = UIImage(systemName: icon)
+        iconView.image = KubaiIcon.image(named: icon)
         iconView.tintColor = danger ? UIColor(hex: 0xE5484D) : Theme.Color.brand
         titleLabel.text = title
         titleLabel.textColor = danger ? UIColor(hex: 0xE5484D) : Theme.Color.ink

@@ -85,8 +85,7 @@ final class StudioMineHeaderView: UIView {
         identityLabel.text = "当前身份：工作室"
         identityLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
 
-        identityChevron.image = UIImage(systemName: "chevron.down")?
-            .withConfiguration(UIImage.SymbolConfiguration(pointSize: 9, weight: .semibold))
+        identityChevron.image = KubaiIcon.image(.chevronDown)
         identityChevron.tintColor = UIColor.white.withAlphaComponent(0.85)
         identityChevron.contentMode = .scaleAspectFit
         identityChevron.setContentHuggingPriority(.required, for: .horizontal)
@@ -102,7 +101,7 @@ final class StudioMineHeaderView: UIView {
         settingsButton.backgroundColor = UIColor.white.withAlphaComponent(0.18)
         settingsButton.layer.cornerRadius = 12
         settingsButton.setImage(
-            UIImage(systemName: "gearshape")?.withConfiguration(UIImage.SymbolConfiguration(pointSize: 17, weight: .regular)),
+            KubaiIcon.image(.settings),
             for: .normal
         )
         settingsButton.tintColor = UIColor.white.withAlphaComponent(0.95)

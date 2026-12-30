@@ -21,16 +21,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalanceWallet
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ChatBubble
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.PersonAdd
-import androidx.compose.material.icons.filled.ReceiptLong
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -46,7 +36,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -59,6 +48,7 @@ import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.component.TogetherDivider
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.ConversationItem
 import com.together.app.core.model.NotificationItem
 import com.together.app.modules.message.MessageViewModel
@@ -127,7 +117,7 @@ fun MessageScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    Icons.Filled.Add,
+                    KubaiIcons.painter("plus"),
                     contentDescription = "发起聊天",
                     tint = AppColors.Sub,
                     modifier = Modifier.size(20.dp)
@@ -430,7 +420,7 @@ private fun NotificationCell(item: NotificationItem, onClick: () -> Unit) {
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = notificationIcon(item.type),
+                painter = KubaiIcons.painter(notificationIcon(item.type)),
                 contentDescription = null,
                 tint = iconColor,
                 modifier = Modifier.size(20.dp)
@@ -483,15 +473,15 @@ private fun NotificationCell(item: NotificationItem, onClick: () -> Unit) {
 
 // MARK: - 通知图标/颜色映射
 
-private fun notificationIcon(type: String): ImageVector = when (type) {
-    "order" -> Icons.Filled.ShoppingCart
-    "order_refund", "refund" -> Icons.Filled.ReceiptLong
-    "course" -> Icons.Filled.School
-    "withdraw" -> Icons.Filled.AccountBalanceWallet
-    "post_like" -> Icons.Filled.Favorite
-    "post_comment" -> Icons.Filled.ChatBubble
-    "follow" -> Icons.Filled.PersonAdd
-    else -> Icons.Filled.Notifications
+private fun notificationIcon(type: String): String = when (type) {
+    "order" -> "shopping-cart"
+    "order_refund", "refund" -> "receipt"
+    "course" -> "school"
+    "withdraw" -> "wallet"
+    "post_like" -> "heart"
+    "post_comment" -> "message-square"
+    "follow" -> "user-plus"
+    else -> "bell"
 }
 
 private fun notificationColor(type: String): Color = when (type) {

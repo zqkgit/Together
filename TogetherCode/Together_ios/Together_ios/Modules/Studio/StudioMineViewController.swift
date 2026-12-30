@@ -10,19 +10,19 @@ final class StudioMineViewController: BaseViewController {
 
     /// 第一组：经营与教务
     private static let managementItems: [MineMenuItem] = [
-        MineMenuItem(icon: "book.closed.fill", title: "课程管理"),
-        MineMenuItem(icon: "person.3.fill", title: "学员管理"),
-        MineMenuItem(icon: "person.crop.circle.badge.checkmark", title: "老师管理"),
-        MineMenuItem(icon: "doc.text.fill", title: "订单管理"),
-        MineMenuItem(icon: "arrow.uturn.backward.circle.fill", title: "退款审核")
+        MineMenuItem(icon: "ki_book", title: "课程管理"),
+        MineMenuItem(icon: "ki_users", title: "学员管理"),
+        MineMenuItem(icon: "ki_user_check", title: "老师管理"),
+        MineMenuItem(icon: "ki_file_text", title: "订单管理"),
+        MineMenuItem(icon: "ki_undo", title: "退款审核")
     ]
 
     /// 第二组：财务与分销
     private static let financeItems: [MineMenuItem] = [
-        MineMenuItem(icon: "hands.sparkles.fill", title: "分销返利设置"),
-        MineMenuItem(icon: "chart.bar.fill", title: "收益中心"),
-        MineMenuItem(icon: "checkmark.shield.fill", title: "佣金审核"),
-        MineMenuItem(icon: "gearshape.fill", title: "设置")
+        MineMenuItem(icon: "ki_coins", title: "分销返利设置"),
+        MineMenuItem(icon: "ki_chart_bar", title: "收益中心"),
+        MineMenuItem(icon: "ki_shield_check", title: "佣金审核"),
+        MineMenuItem(icon: "ki_settings", title: "设置")
     ]
 
     // MARK: - 视图

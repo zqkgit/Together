@@ -112,7 +112,7 @@ final class StudioAuthViewController: BaseViewController {
             $0.leading.trailing.bottom.equalToSuperview()
         }
 
-        let icon = UIImageView(image: UIImage(systemName: empty ? "tag" : "wifi.exclamationmark"))
+        let icon = UIImageView(image: KubaiIcon.image(empty ? .sparkles : .wifiOff))
         icon.tintColor = Theme.Color.muted
         icon.contentMode = .scaleAspectFit
         tagRetryView.addSubview(icon)
@@ -173,7 +173,7 @@ final class StudioAuthViewController: BaseViewController {
         var rejectBar: UIView?
         if initialStatus == "rejected", let reason = rejectReason, !reason.isEmpty {
             rejectBar = makeCard()
-            let icon = UIImageView(image: UIImage(systemName: "exclamationmark.triangle.fill"))
+            let icon = UIImageView(image: KubaiIcon.image(.triangleAlert))
             icon.tintColor = UIColor.systemOrange
             icon.contentMode = .scaleAspectFit
             rejectBar!.addSubview(icon)
@@ -202,7 +202,7 @@ final class StudioAuthViewController: BaseViewController {
 
         // 说明卡
         let hero = makeCard()
-        let heroIcon = UIImageView(image: UIImage(systemName: "storefront.fill"))
+        let heroIcon = UIImageView(image: KubaiIcon.image(.store))
         heroIcon.tintColor = Theme.Color.brand
         heroIcon.contentMode = .scaleAspectFit
         hero.addSubview(heroIcon)
@@ -503,7 +503,7 @@ final class StudioAuthViewController: BaseViewController {
         view.addSubview(pendingView)
         pendingView.snp.makeConstraints { $0.edges.equalToSuperview() }
 
-        let icon = UIImageView(image: UIImage(systemName: "clock.fill"))
+        let icon = UIImageView(image: KubaiIcon.image(.clock))
         icon.tintColor = Theme.Color.brand
         icon.contentMode = .scaleAspectFit
         pendingView.addSubview(icon)
@@ -756,7 +756,7 @@ private final class StudioPhotoCell: UICollectionViewCell {
         contentView.layer.cornerRadius = 12
         contentView.clipsToBounds = true
 
-        addIcon.image = UIImage(systemName: "plus")
+        addIcon.image = KubaiIcon.image(.plus)
         addIcon.tintColor = Theme.Color.sub
         addIcon.contentMode = .scaleAspectFit
         contentView.addSubview(addIcon)
@@ -783,7 +783,7 @@ private final class StudioPhotoCell: UICollectionViewCell {
         contentView.addSubview(imageView)
         imageView.snp.makeConstraints { $0.edges.equalToSuperview() }
 
-        deleteButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+        deleteButton.setImage(KubaiIcon.image(.circleX), for: .normal)
         deleteButton.tintColor = UIColor.white
         deleteButton.isHidden = true
         contentView.addSubview(deleteButton)

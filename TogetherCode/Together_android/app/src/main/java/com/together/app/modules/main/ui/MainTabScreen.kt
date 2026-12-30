@@ -14,13 +14,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Work
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -42,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
@@ -52,6 +44,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.together.app.app.TogetherApplication
 import com.together.app.core.design.AppColors
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.ChildItem
 import com.together.app.core.model.ConversationItem
 import com.together.app.core.model.NotificationItem
@@ -151,19 +144,19 @@ fun MainTabScreen(
     }
 
     // Tab 定义：第 1 个和第 5 个按角色切换
-    data class TabItem(val label: String, val icon: ImageVector)
+    data class TabItem(val label: String, val icon: String)
     val tabs = remember(role) {
         val firstTab = when (role) {
-            2 -> TabItem("工作台", Icons.Filled.Work)
-            3 -> TabItem("概览", Icons.Filled.Home)
-            else -> TabItem("首页", Icons.Filled.Home)
+            2 -> TabItem("工作台", "briefcase")
+            3 -> TabItem("概览", "home")
+            else -> TabItem("首页", "home")
         }
         listOf(
             firstTab,
-            TabItem("广场", Icons.Filled.Explore),
-            TabItem("发布", Icons.Filled.Add),  // 中间大加号
-            TabItem("消息", Icons.Filled.Email),
-            TabItem("我的", Icons.Filled.Person)
+            TabItem("广场", "compass"),
+            TabItem("发布", "plus"),  // 中间大加号
+            TabItem("消息", "mail"),
+            TabItem("我的", "user")
         )
     }
 
@@ -271,7 +264,7 @@ fun MainTabScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                Icons.Filled.Add,
+                                KubaiIcons.painter("plus"),
                                 contentDescription = "发布",
                                 tint = Color.White,
                                 modifier = Modifier.size(28.dp)
@@ -302,7 +295,7 @@ fun MainTabScreen(
                                 }
                             ) {
                                 Icon(
-                                    tab.icon,
+                                    KubaiIcons.painter(tab.icon),
                                     contentDescription = tab.label,
                                     tint = if (selected) AppColors.Brand else AppColors.Muted,
                                     modifier = Modifier.size(24.dp)
@@ -310,7 +303,7 @@ fun MainTabScreen(
                             }
                         } else {
                             Icon(
-                                tab.icon,
+                                KubaiIcons.painter(tab.icon),
                                 contentDescription = tab.label,
                                 tint = if (selected) AppColors.Brand else AppColors.Muted,
                                 modifier = Modifier.size(24.dp)

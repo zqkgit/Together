@@ -113,7 +113,7 @@ final class CourseViewController: BaseViewController {
         searchBarContainer.backgroundColor = UIColor.white.withAlphaComponent(0.2)
         searchBarContainer.layer.cornerRadius = 20
 
-        let searchIcon = UIImageView(image: UIImage(systemName: "magnifyingglass"))
+        let searchIcon = UIImageView(image: KubaiIcon.image(.search))
         searchIcon.tintColor = UIColor.white.withAlphaComponent(0.6)
         searchIcon.contentMode = .scaleAspectFit
 
@@ -126,7 +126,7 @@ final class CourseViewController: BaseViewController {
         searchTextField.returnKeyType = .search
         searchTextField.delegate = self
 
-        clearButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+        clearButton.setImage(KubaiIcon.image(.circleX), for: .normal)
         clearButton.tintColor = UIColor.white.withAlphaComponent(0.6)
         clearButton.addTarget(self, action: #selector(didTapClear), for: .touchUpInside)
         clearButton.isHidden = true

@@ -20,10 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -61,6 +57,7 @@ import com.together.app.core.component.TogetherDivider
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.studio.StudioViewModel
 import com.together.app.services.StudioService
 
@@ -107,7 +104,7 @@ fun StudioCourseListScreen(
             ) {
                 IconButton(onClick = onBack) {
                     Icon(
-                        Icons.AutoMirrored.Filled.ArrowBack,
+                        KubaiIcons.painter("arrow-left"),
                         contentDescription = "返回",
                         tint = AppColors.Ink
                     )
@@ -177,7 +174,7 @@ fun StudioCourseListScreen(
             contentColor = Color.White,
             shape = RoundedCornerShape(28.dp)
         ) {
-            Icon(Icons.Default.Add, contentDescription = "新建课程")
+            Icon(KubaiIcons.painter("plus"), contentDescription = "新建课程")
         }
     }
 
@@ -380,7 +377,7 @@ private fun CourseCover(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                Icons.Default.Palette,
+                KubaiIcons.painter("palette"),
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(30.dp)

@@ -20,19 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalanceWallet
-import androidx.compose.material.icons.filled.ChildCare
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.ReceiptLong
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,7 +32,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
@@ -60,6 +46,7 @@ import com.together.app.core.component.TogetherAvatar
 import com.together.app.modules.mine.MineViewModel
 import com.together.app.services.MineService
 import androidx.compose.runtime.collectAsState
+import com.together.app.core.design.KubaiIcons
 
 /**
  * 「我的」个人中心（对齐 iOS MineViewController）
@@ -178,20 +165,20 @@ fun MineScreen(
 
 // MARK: - 菜单数据
 
-private data class MineMenuItem(val icon: ImageVector, val title: String)
+private data class MineMenuItem(val icon: String, val title: String)
 
 private val contentMenuItems = listOf(
-    MineMenuItem(Icons.Filled.ChildCare, "我的孩子"),
-    MineMenuItem(Icons.Filled.MenuBook, "我的课程"),
-    MineMenuItem(Icons.Filled.ReceiptLong, "我的订单"),
-    MineMenuItem(Icons.Filled.Star, "我的评价"),
-    MineMenuItem(Icons.Filled.PhotoLibrary, "作品管理")
+    MineMenuItem("baby", "我的孩子"),
+    MineMenuItem("book-open", "我的课程"),
+    MineMenuItem("receipt", "我的订单"),
+    MineMenuItem("star", "我的评价"),
+    MineMenuItem("image", "作品管理")
 )
 
 private val serviceMenuItems = listOf(
-    MineMenuItem(Icons.Filled.Favorite, "收藏与动态"),
-    MineMenuItem(Icons.Filled.AccountBalanceWallet, "收益中心"),
-    MineMenuItem(Icons.Filled.Settings, "设置")
+    MineMenuItem("heart", "收藏与动态"),
+    MineMenuItem("wallet", "收益中心"),
+    MineMenuItem("settings", "设置")
 )
 
 // MARK: - 头部
@@ -265,7 +252,7 @@ private fun MineHeader(
                         fontWeight = FontWeight.Medium
                     )
                     Icon(
-                        Icons.Filled.ArrowDropDown,
+                        KubaiIcons.painter("chevron-down"),
                         contentDescription = "切换身份",
                         tint = Color.White.copy(alpha = 0.8f),
                         modifier = Modifier.size(16.dp)
@@ -273,7 +260,7 @@ private fun MineHeader(
                 }
                 // 设置按钮
                 Icon(
-                    Icons.Filled.Settings,
+                    KubaiIcons.painter("settings"),
                     contentDescription = "设置",
                     tint = Color.White.copy(alpha = 0.85f),
                     modifier = Modifier
@@ -318,7 +305,7 @@ private fun MineHeader(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                Icons.Filled.LocationOn,
+                                KubaiIcons.painter("map-pin"),
                                 contentDescription = null,
                                 tint = Color.White.copy(alpha = 0.8f),
                                 modifier = Modifier.size(11.dp)
@@ -437,7 +424,7 @@ private fun MenuRow(item: MineMenuItem, showDivider: Boolean, onClick: () -> Uni
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                item.icon,
+                KubaiIcons.painter(item.icon),
                 contentDescription = item.title,
                 tint = AppColors.Brand,
                 modifier = Modifier.size(22.dp)
@@ -451,7 +438,7 @@ private fun MenuRow(item: MineMenuItem, showDivider: Boolean, onClick: () -> Uni
                 modifier = Modifier.weight(1f)
             )
             Icon(
-                Icons.Filled.ChevronRight,
+                KubaiIcons.painter("chevron-right"),
                 contentDescription = null,
                 tint = AppColors.Muted,
                 modifier = Modifier.size(18.dp)
@@ -486,7 +473,7 @@ private fun MineAuthFooter(onAuthTapped: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            Icons.Filled.VpnKey,
+            KubaiIcons.painter("key-round"),
             contentDescription = null,
             tint = AppColors.Brand,
             modifier = Modifier.size(22.dp)

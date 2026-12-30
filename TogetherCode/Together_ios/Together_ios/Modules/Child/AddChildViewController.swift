@@ -42,7 +42,7 @@ final class AddChildViewController: BaseViewController {
         super.viewWillAppear(animated)
         navigationController?.setNavigationBarHidden(false, animated: animated)
         navigationItem.title = "添加孩子"
-        let close = UIBarButtonItem(image: UIImage(systemName: "xmark"), style: .plain, target: self, action: #selector(didTapClose))
+        let close = UIBarButtonItem(image: KubaiIcon.image(.x), style: .plain, target: self, action: #selector(didTapClose))
         close.tintColor = Theme.Color.ink
         navigationItem.leftBarButtonItem = close
         let save = UIBarButtonItem(title: "保存", style: .plain, target: self, action: #selector(didTapSave))
@@ -139,7 +139,7 @@ final class AddChildViewController: BaseViewController {
         album.backgroundColor = Theme.Color.surfaceAlt
         album.isUserInteractionEnabled = true
         album.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapAlbum)))
-        let camera = UIImageView(image: UIImage(systemName: "camera.fill"))
+        let camera = UIImageView(image: KubaiIcon.image(.camera))
         camera.tintColor = Theme.Color.sub
         camera.contentMode = .scaleAspectFit
         album.addSubview(camera)

@@ -262,10 +262,7 @@ private final class StudioSummaryCell: UITableViewCell {
             coverView.kf.setImage(with: url)
             coverView.backgroundColor = Theme.Color.woodSoft
         } else {
-            coverView.image = UIImage(
-                systemName: "building.2.fill",
-                withConfiguration: UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)
-            )
+            coverView.image = KubaiIcon.image(.building)
             coverView.tintColor = .white
             coverView.backgroundColor = Theme.Color.brand
         }
@@ -364,10 +361,7 @@ private final class CourseCommissionCell: UITableViewCell {
             coverView.kf.setImage(with: url)
             coverView.backgroundColor = Theme.Color.brandSoft
         } else {
-            coverView.image = UIImage(
-                systemName: "book.closed.fill",
-                withConfiguration: UIImage.SymbolConfiguration(pointSize: 19, weight: .medium)
-            )
+            coverView.image = KubaiIcon.image(.book)
             coverView.tintColor = Theme.Color.brand
             coverView.backgroundColor = Theme.Color.brandSoft
         }
@@ -384,10 +378,7 @@ private final class CourseCommissionCell: UITableViewCell {
         titleLabel.text = "暂无课程推广"
         countLabel.text = ""
         totalLabel.text = ""
-        coverView.image = UIImage(
-            systemName: "book.closed",
-            withConfiguration: UIImage.SymbolConfiguration(pointSize: 19, weight: .medium)
-        )
+        coverView.image = KubaiIcon.image(.book)
         coverView.tintColor = Theme.Color.muted
     }
 }

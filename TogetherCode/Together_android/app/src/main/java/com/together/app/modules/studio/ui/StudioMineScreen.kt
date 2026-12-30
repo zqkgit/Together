@@ -18,17 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Handshake
-import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,7 +31,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
@@ -53,6 +41,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.mine.MineViewModel
 import com.together.app.modules.mine.ui.RoleSwitchSheet
 import com.together.app.modules.studio.StudioViewModel
@@ -178,7 +167,7 @@ fun StudioMineScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            Icons.Default.Settings,
+                            KubaiIcons.painter("settings"),
                             contentDescription = "设置",
                             tint = Color.White.copy(alpha = 0.95f),
                             modifier = Modifier.size(17.dp)
@@ -282,11 +271,11 @@ fun StudioMineScreen(
             MenuCard(
                 title = "经营与教务",
                 items = listOf(
-                    MenuItem(Icons.Default.AutoStories, "课程管理"),
-                    MenuItem(Icons.Default.Group, "学员管理"),
-                    MenuItem(Icons.Default.School, "老师管理"),
-                    MenuItem(Icons.Default.Description, "订单管理"),
-                    MenuItem(Icons.Default.Replay, "退款审核")
+                    MenuItem("book-open", "课程管理"),
+                    MenuItem("users", "学员管理"),
+                    MenuItem("school", "老师管理"),
+                    MenuItem("file-text", "订单管理"),
+                    MenuItem("rotate-ccw", "退款审核")
                 ),
                 onSelect = { title ->
                     when (title) {
@@ -305,10 +294,10 @@ fun StudioMineScreen(
             MenuCard(
                 title = "财务与分销",
                 items = listOf(
-                    MenuItem(Icons.Default.Handshake, "分销返利设置"),
-                    MenuItem(Icons.Default.BarChart, "收益中心"),
-                    MenuItem(Icons.Default.Verified, "佣金审核"),
-                    MenuItem(Icons.Default.Settings, "设置")
+                    MenuItem("coins", "分销返利设置"),
+                    MenuItem("chart-bar", "收益中心"),
+                    MenuItem("shield-check", "佣金审核"),
+                    MenuItem("settings", "设置")
                 ),
                 onSelect = { title ->
                     when (title) {
@@ -364,7 +353,7 @@ private fun StatItem(value: Int, title: String, modifier: Modifier = Modifier) {
 
 // MARK: - 菜单组
 
-private data class MenuItem(val icon: ImageVector, val title: String)
+private data class MenuItem(val icon: String, val title: String)
 
 @Composable
 private fun MenuCard(
@@ -396,7 +385,7 @@ private fun MenuCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    item.icon,
+                    KubaiIcons.painter(item.icon),
                     contentDescription = null,
                     tint = AppColors.Brand,
                     modifier = Modifier.size(22.dp)
@@ -409,7 +398,7 @@ private fun MenuCard(
                     modifier = Modifier.weight(1f)
                 )
                 Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    KubaiIcons.painter("chevron-right"),
                     contentDescription = null,
                     tint = AppColors.Muted,
                     modifier = Modifier.size(18.dp)

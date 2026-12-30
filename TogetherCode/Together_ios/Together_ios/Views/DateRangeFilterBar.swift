@@ -53,7 +53,7 @@ final class DateRangeFilterBar: UIView {
 
         filterButton.titleLabel?.font = .appBody(13)
         filterButton.setTitleColor(Theme.Color.ink, for: .normal)
-        filterButton.setImage(UIImage(systemName: "calendar"), for: .normal)
+        filterButton.setImage(KubaiIcon.image(.calendar), for: .normal)
         filterButton.tintColor = Theme.Color.brand
         filterButton.semanticContentAttribute = .forceLeftToRight
         filterButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 4)

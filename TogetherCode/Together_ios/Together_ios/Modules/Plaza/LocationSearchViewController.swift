@@ -83,7 +83,7 @@ final class LocationSearchViewController: UIViewController {
             $0.height.equalTo(36)
         }
 
-        closeButton.setImage(UIImage(systemName: "xmark"), for: .normal)
+        closeButton.setImage(KubaiIcon.image(.x), for: .normal)
         closeButton.tintColor = Theme.Color.ink
         closeButton.backgroundColor = Theme.Color.surface
         closeButton.layer.cornerRadius = 18
@@ -110,7 +110,7 @@ final class LocationSearchViewController: UIViewController {
             $0.height.equalTo(44)
         }
 
-        searchIcon.image = UIImage(systemName: "magnifyingglass")
+        searchIcon.image = KubaiIcon.image(.search)
         searchIcon.tintColor = Theme.Color.muted
         searchIcon.contentMode = .scaleAspectFit
         searchBox.addSubview(searchIcon)
@@ -134,7 +134,7 @@ final class LocationSearchViewController: UIViewController {
             $0.trailing.equalToSuperview().offset(-Theme.Spacing.xl)
         }
 
-        clearButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+        clearButton.setImage(KubaiIcon.image(.circleX), for: .normal)
         clearButton.tintColor = Theme.Color.muted
         clearButton.isHidden = true
         clearButton.addTarget(self, action: #selector(didTapClearKeyword), for: .touchUpInside)
@@ -752,7 +752,7 @@ private final class LocationPointCell: UITableViewCell {
             $0.leading.greaterThanOrEqualTo(nameLabel.snp.trailing).offset(Theme.Spacing.s)
         }
 
-        chevron.image = UIImage(systemName: "chevron.right")
+        chevron.image = KubaiIcon.image(.chevronRight)
         chevron.tintColor = Theme.Color.muted
         chevron.contentMode = .scaleAspectFit
         chevron.isHidden = true
@@ -777,21 +777,21 @@ private final class LocationPointCell: UITableViewCell {
         case .current:
             iconBox.backgroundColor = Theme.Color.brandSoft
             iconView.tintColor = Theme.Color.brand
-            iconView.image = UIImage(systemName: "paperplane.fill")
+            iconView.image = KubaiIcon.image(.send)
             tagLabel.isHidden = false
         case .nearby:
             iconBox.backgroundColor = Theme.Color.surfaceAlt
             iconView.tintColor = Theme.Color.sub
-            iconView.image = UIImage(systemName: "paperplane.fill")
+            iconView.image = KubaiIcon.image(.send)
         case .mapPick:
             iconBox.backgroundColor = Theme.Color.brandSoft
             iconView.tintColor = Theme.Color.brand
-            iconView.image = UIImage(systemName: "map.fill")
+            iconView.image = KubaiIcon.image(.map)
             chevron.isHidden = false
         case .disabledCurrent:
             iconBox.backgroundColor = Theme.Color.surfaceAlt
             iconView.tintColor = Theme.Color.muted
-            iconView.image = UIImage(systemName: "location.slash")
+            iconView.image = KubaiIcon.image(.mapPinOff)
         }
     }
 

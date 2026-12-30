@@ -201,9 +201,7 @@ private final class StudioFinanceHeaderCell: UITableViewCell {
         // 右上角：时间筛选按钮（期间 + 下箭头）
         periodButton.titleLabel?.font = .appLabel(11)
         periodButton.setTitleColor(UIColor.white.withAlphaComponent(0.7), for: .normal)
-        periodButton.setImage(UIImage(systemName: "chevron.down")?
-            .withConfiguration(UIImage.SymbolConfiguration(pointSize: 8, weight: .semibold)),
-            for: .normal)
+        periodButton.setImage(KubaiIcon.image(.chevronDown), for: .normal)
         periodButton.tintColor = UIColor.white.withAlphaComponent(0.5)
         periodButton.semanticContentAttribute = .forceRightToLeft
         periodButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: 2, bottom: 0, right: 0)

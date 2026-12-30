@@ -17,8 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,6 +38,7 @@ import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
 import com.together.app.services.TeacherService
 import androidx.compose.runtime.collectAsState
+import com.together.app.core.design.KubaiIcons
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -123,7 +122,7 @@ private fun ClassRow(name: String, count: Int, onClick: () -> Unit) {
         )
         Spacer(modifier = Modifier.width(AppDimens.S))
         Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            KubaiIcons.painter("chevron-right"),
             contentDescription = null,
             tint = AppColors.Muted,
             modifier = Modifier.size(18.dp)

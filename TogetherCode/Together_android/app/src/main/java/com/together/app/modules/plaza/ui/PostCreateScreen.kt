@@ -31,11 +31,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cancel
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -69,6 +64,7 @@ import com.together.app.core.component.TogetherTag
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.plaza.PlazaViewModel
 import com.together.app.modules.plaza.PlazaViewModel.PostImage
 
@@ -181,7 +177,7 @@ fun PostCreateScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    Icons.Filled.Close,
+                    KubaiIcons.painter("x"),
                     contentDescription = "关闭",
                     tint = AppColors.Ink,
                     modifier = Modifier.size(16.dp)
@@ -374,7 +370,7 @@ private fun PickerRow(
             Spacer(Modifier.width(4.dp))
         }
         Icon(
-            Icons.Filled.ChevronRight,
+            KubaiIcons.painter("chevron-right"),
             contentDescription = null,
             tint = AppColors.Sub.copy(alpha = 0.5f),
             modifier = Modifier.size(14.dp)
@@ -413,7 +409,7 @@ private fun ImageRowSection(
                 )
                 // 删除角标（对齐 iOS xmark.circle.fill 24pt 黑55%）
                 Icon(
-                    Icons.Filled.Cancel,
+                    KubaiIcons.painter("x"),
                     contentDescription = "删除",
                     tint = Color.Black.copy(alpha = 0.55f),
                     modifier = Modifier
@@ -487,7 +483,7 @@ private fun ChildSelectSection(viewModel: PlazaViewModel) {
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                Icons.Filled.Check,
+                                KubaiIcons.painter("check"),
                                 contentDescription = null,
                                 tint = Color.White,
                                 modifier = Modifier.size(12.dp)

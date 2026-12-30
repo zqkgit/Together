@@ -16,9 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -50,6 +47,7 @@ import com.together.app.core.component.ErrorView
 import com.together.app.core.component.LoadingView
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.studio.StudioViewModel
 import com.together.app.services.StudioService
 import java.time.LocalDate
@@ -108,7 +106,7 @@ fun StudioRevenueScreen(
         ) {
             IconButton(onClick = onBack) {
                 Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
+                    KubaiIcons.painter("arrow-left"),
                     contentDescription = "返回",
                     tint = AppColors.Ink
                 )
@@ -277,7 +275,7 @@ private fun RevenueOverviewCard(
                 )
                 Spacer(modifier = Modifier.width(2.dp))
                 Icon(
-                    Icons.Default.KeyboardArrowDown,
+                    KubaiIcons.painter("chevron-down"),
                     contentDescription = null,
                     tint = Color.White.copy(alpha = 0.5f),
                     modifier = Modifier.height(14.dp)

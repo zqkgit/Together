@@ -83,7 +83,7 @@ class BasePostCreateViewController: BaseViewController, UITableViewDataSource, U
         navigationItem.leftBarButtonItem = nil
         navigationItem.hidesBackButton = true
         let closeButton = UIButton(type: .system)
-        closeButton.setImage(UIImage(systemName: "xmark"), for: .normal)
+        closeButton.setImage(KubaiIcon.image(.x), for: .normal)
         closeButton.tintColor = Theme.Color.ink
         closeButton.backgroundColor = Theme.Color.ink.withAlphaComponent(0.06)
         closeButton.layer.cornerRadius = 19
@@ -655,7 +655,7 @@ private final class ImageItemCell: UICollectionViewCell {
             $0.top.equalTo(addLabel.snp.bottom).offset(2)
         }
 
-        deleteButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+        deleteButton.setImage(KubaiIcon.image(.circleX), for: .normal)
         deleteButton.tintColor = UIColor.black.withAlphaComponent(0.55)
         deleteButton.addTarget(self, action: #selector(didTapDelete), for: .touchUpInside)
         contentView.addSubview(deleteButton)
@@ -783,7 +783,7 @@ final class PickerCell: UITableViewCell {
             $0.leading.equalToSuperview().offset(Theme.Spacing.l * 2)
         }
 
-        chevron.image = UIImage(systemName: "chevron.right")
+        chevron.image = KubaiIcon.image(.chevronRight)
         chevron.tintColor = Theme.Color.sub.withAlphaComponent(0.5)
         chevron.contentMode = .scaleAspectFit
         contentView.addSubview(chevron)
@@ -838,7 +838,7 @@ final class TeacherClassCell: UITableViewCell {
             $0.height.equalTo(48)
         }
 
-        chevron.image = UIImage(systemName: "chevron.right")
+        chevron.image = KubaiIcon.image(.chevronRight)
         chevron.tintColor = Theme.Color.sub.withAlphaComponent(0.5)
         chevron.contentMode = .scaleAspectFit
         contentView.addSubview(chevron)

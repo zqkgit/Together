@@ -17,11 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.PersonOff
-import androidx.compose.material.icons.filled.PhoneIphone
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,7 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -45,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import com.together.app.core.component.TogetherTopBar
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.services.AuthService
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -96,11 +91,11 @@ fun AccountSecurityScreen(
                     .clip(RoundedCornerShape(AppDimens.RadiusCard))
                     .background(AppColors.Surface)
             ) {
-                SecurityRow(Icons.Filled.PhoneIphone, "绑定手机号",
+                SecurityRow("tablet-smartphone", "绑定手机号",
                     value = phone.ifEmpty { null }?.let { maskedPhone(it) },
                     onClick = onChangePhone)
-                SecurityRow(Icons.Filled.Lock, "修改登录密码", onClick = onChangePassword)
-                SecurityRow(Icons.Filled.PersonOff, "注销账号", danger = true) {
+                SecurityRow("lock", "修改登录密码", onClick = onChangePassword)
+                SecurityRow("user-x", "注销账号", danger = true) {
                     // 注销确认弹窗在调用方处理
                     onDeactivate()
                 }
@@ -111,7 +106,7 @@ fun AccountSecurityScreen(
 
 @Composable
 private fun SecurityRow(
-    icon: ImageVector,
+    icon: String,
     title: String,
     value: String? = null,
     danger: Boolean = false,
@@ -126,7 +121,7 @@ private fun SecurityRow(
                 .padding(horizontal = AppDimens.CardInner),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(icon, contentDescription = title,
+            Icon(KubaiIcons.painter(icon), contentDescription = title,
                 tint = if (danger) DangerRed else AppColors.Brand,
                 modifier = Modifier.size(22.dp))
             Spacer(modifier = Modifier.width(AppDimens.M))
@@ -135,7 +130,7 @@ private fun SecurityRow(
             if (value != null) {
                 Text(value, color = AppColors.Sub, fontSize = 13.sp)
             } else {
-                Icon(Icons.Filled.ChevronRight, contentDescription = null,
+                Icon(KubaiIcons.painter("chevron-right"), contentDescription = null,
                     tint = AppColors.Line, modifier = Modifier.size(16.dp))
             }
         }

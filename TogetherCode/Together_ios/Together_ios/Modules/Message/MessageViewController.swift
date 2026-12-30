@@ -77,7 +77,7 @@ final class MessageViewController: BaseViewController, UITableViewDataSource, UI
 
     private func setupNavBar() {
         let addButton = UIButton(type: .system)
-        addButton.setImage(UIImage(systemName: "plus"), for: .normal)
+        addButton.setImage(KubaiIcon.image(.plus), for: .normal)
         addButton.tintColor = Theme.Color.brand
         addButton.addTarget(self, action: #selector(didTapAdd), for: .touchUpInside)
         navigationItem.rightBarButtonItem = UIBarButtonItem(customView: addButton)
@@ -707,7 +707,7 @@ final class NotificationCell: UITableViewCell {
         timeLabel.text = MessageTimeFormatter.display(item.createdAt)
 
         let iconName = Self.iconName(for: item.type)
-        iconView.image = UIImage(systemName: iconName)
+        iconView.image = KubaiIcon.image(named: iconName)
         unreadDot.isHidden = item.isRead
         // 未读：标题加粗深色；已读：次级色
         titleLabel.font = item.isRead ? .appBody(14) : .appSection(14)
@@ -715,21 +715,21 @@ final class NotificationCell: UITableViewCell {
         contentLabel.textColor = item.isRead ? Theme.Color.muted : Theme.Color.sub
     }
 
-    /// 通知类型 → SF Symbol
+    /// 通知类型 → Kubai 图标 raw value
     static func iconName(for type: String) -> String {
         switch type {
-        case "comment": return "text.bubble"
-        case "like": return "heart"
-        case "follow": return "person.badge.plus"
-        case "order": return "cart"
-        case "refund": return "arrow.uturn.backward"
-        case "course", "class": return "book"
-        case "growth", "checkin": return "chart.line.uptrend.xyaxis"
-        case "leave": return "calendar.badge.checkmark"
-        case "commission", "withdraw", "balance": return "yensign.circle"
-        case "teacher", "studio": return "person.crop.circle.badge.checkmark"
-        case "system": return "megaphone"
-        default: return "bell"
+        case "comment": return "ki_message_square"
+        case "like": return "ki_heart"
+        case "follow": return "ki_user_plus"
+        case "order": return "ki_shopping_cart"
+        case "refund": return "ki_undo"
+        case "course", "class": return "ki_book"
+        case "growth", "checkin": return "ki_chart_line"
+        case "leave": return "ki_calendar_check"
+        case "commission", "withdraw", "balance": return "ki_wallet"
+        case "teacher", "studio": return "ki_user_check"
+        case "system": return "ki_megaphone"
+        default: return "ki_bell"
         }
     }
 }

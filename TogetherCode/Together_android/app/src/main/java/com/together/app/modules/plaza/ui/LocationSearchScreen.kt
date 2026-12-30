@@ -25,10 +25,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -49,6 +45,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.together.app.core.component.TogetherTopBar
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -360,7 +357,7 @@ private fun SearchField(keyword: String, onKeywordChanged: (String) -> Unit) {
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Default.Search, contentDescription = null, tint = AppColors.Muted, modifier = Modifier.size(18.dp))
+        Icon(KubaiIcons.painter("search"), contentDescription = null, tint = AppColors.Muted, modifier = Modifier.size(18.dp))
         Spacer(modifier = Modifier.width(8.dp))
         Box(modifier = Modifier.weight(1f)) {
             BasicTextField(
@@ -380,7 +377,7 @@ private fun SearchField(keyword: String, onKeywordChanged: (String) -> Unit) {
         if (keyword.isNotEmpty()) {
             Spacer(modifier = Modifier.width(8.dp))
             Icon(
-                Icons.Default.Close,
+                KubaiIcons.painter("x"),
                 contentDescription = "清除",
                 tint = AppColors.Muted,
                 modifier = Modifier
@@ -416,7 +413,7 @@ private fun LocationPointCell(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            Icons.Default.LocationOn,
+            KubaiIcons.painter("map-pin"),
             contentDescription = null,
             tint = if (isCurrent) AppColors.Brand else AppColors.Muted,
             modifier = Modifier.size(20.dp)

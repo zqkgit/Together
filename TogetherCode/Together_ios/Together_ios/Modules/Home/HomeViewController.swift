@@ -431,7 +431,7 @@ final class HomeSearchBar: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: .zero)
-        let icon = UIImageView(image: UIImage(systemName: "magnifyingglass"))
+        let icon = UIImageView(image: KubaiIcon.image(.search))
         icon.tintColor = UIColor.white.withAlphaComponent(0.7)
         addSubview(icon)
         icon.snp.makeConstraints { $0.leading.equalToSuperview().offset(Theme.Spacing.m); $0.centerY.equalToSuperview(); $0.width.height.equalTo(16) }
@@ -585,7 +585,7 @@ final class HomeAddChildView: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: .zero)
-        let icon = UIImageView(image: UIImage(systemName: "plus"))
+        let icon = UIImageView(image: KubaiIcon.image(.plus))
         icon.tintColor = .white
         addSubview(icon)
         icon.snp.makeConstraints { $0.centerY.equalToSuperview().offset(-8); $0.centerX.equalToSuperview(); $0.width.height.equalTo(20) }
@@ -624,7 +624,7 @@ final class HomeNoChildView: UIView {
         addSubview(label)
         label.snp.makeConstraints { $0.center.equalToSuperview() }
 
-        let arrow = UIImageView(image: UIImage(systemName: "chevron.right"))
+        let arrow = UIImageView(image: KubaiIcon.image(.chevronRight))
         arrow.tintColor = UIColor.white.withAlphaComponent(0.6)
         addSubview(arrow)
         arrow.snp.makeConstraints { $0.centerY.equalToSuperview(); $0.leading.equalTo(label.snp.trailing).offset(Theme.Spacing.xs); $0.width.equalTo(8) }
@@ -662,7 +662,7 @@ final class HomeNoticeCard: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: .zero)
-        icon.image = UIImage(systemName: "megaphone.fill")
+        icon.image = KubaiIcon.image(.megaphone)
         icon.tintColor = Theme.Color.clay
         addSubview(icon)
         icon.snp.makeConstraints { $0.leading.equalToSuperview().inset(Theme.Spacing.cardInner); $0.centerY.equalToSuperview(); $0.width.height.equalTo(16) }
@@ -673,7 +673,7 @@ final class HomeNoticeCard: UIView {
         addSubview(label)
         label.snp.makeConstraints { $0.leading.equalTo(icon.snp.trailing).offset(Theme.Spacing.m); $0.trailing.equalToSuperview().inset(Theme.Spacing.xxl); $0.centerY.equalToSuperview() }
 
-        let arrow = UIImageView(image: UIImage(systemName: "chevron.right"))
+        let arrow = UIImageView(image: KubaiIcon.image(.chevronRight))
         arrow.tintColor = Theme.Color.muted
         addSubview(arrow)
         arrow.snp.makeConstraints { $0.trailing.equalToSuperview().inset(Theme.Spacing.l); $0.centerY.equalToSuperview(); $0.width.equalTo(8) }

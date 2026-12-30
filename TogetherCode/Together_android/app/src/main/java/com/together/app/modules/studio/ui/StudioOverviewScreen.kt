@@ -16,9 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +38,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.studio.StudioViewModel
 
 /**
@@ -109,7 +107,7 @@ fun StudioOverviewScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        Icons.Default.Notifications,
+                        KubaiIcons.painter("bell"),
                         contentDescription = "消息",
                         tint = AppColors.Ink,
                         modifier = Modifier.size(18.dp)
@@ -145,7 +143,7 @@ fun StudioOverviewScreen(
                         )
                         Spacer(modifier = Modifier.weight(1f))
                         Icon(
-                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            KubaiIcons.painter("chevron-right"),
                             contentDescription = null,
                             tint = Color.White.copy(alpha = 0.5f),
                             modifier = Modifier.size(16.dp)
@@ -239,7 +237,7 @@ fun StudioOverviewScreen(
                         color = AppColors.Sub
                     )
                     Icon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        KubaiIcons.painter("chevron-right"),
                         contentDescription = null,
                         tint = AppColors.Muted,
                         modifier = Modifier.size(14.dp)
@@ -408,7 +406,7 @@ private fun TodoRow(
                 color = AppColors.Brand
             )
             Icon(
-                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                KubaiIcons.painter("chevron-right"),
                 contentDescription = null,
                 tint = AppColors.Brand,
                 modifier = Modifier.size(14.dp)

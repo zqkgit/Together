@@ -147,7 +147,7 @@ final class PostDetailViewController: BaseViewController {
             return
         }
         let moreButton = UIButton(type: .system)
-        moreButton.setImage(UIImage(systemName: "ellipsis"), for: .normal)
+        moreButton.setImage(KubaiIcon.image(.moreHorizontal), for: .normal)
         moreButton.tintColor = .white
         moreButton.backgroundColor = UIColor.black.withAlphaComponent(0.28)
         moreButton.layer.cornerRadius = 19
@@ -687,8 +687,7 @@ final class CommentCell: UITableViewCell {
     func refreshLike(comment: CommentItem) {
         let liked = comment.is_liked ?? false
         let count = comment.like_count ?? 0
-        let icon = liked ? "heart.fill" : "heart"
-        likeButton.setImage(UIImage(systemName: icon), for: .normal)
+        likeButton.setImage(KubaiIcon.image(.heart), for: .normal)
         likeButton.setTitle(count > 0 ? " \(count)" : "", for: .normal)
         likeButton.setTitleColor(liked ? Theme.Color.clay : Theme.Color.muted, for: .normal)
         likeButton.tintColor = liked ? Theme.Color.clay : Theme.Color.muted
@@ -735,7 +734,7 @@ final class PostBottomBar: UIView {
 
         // 收藏按钮（最右）
         favButton.tintColor = Theme.Color.sub
-        favButton.setImage(UIImage(systemName: "bookmark"), for: .normal)
+        favButton.setImage(KubaiIcon.image(.bookmark), for: .normal)
         favButton.addTarget(self, action: #selector(didTapFavorite), for: .touchUpInside)
         favButton.snp.makeConstraints {
             $0.centerY.equalTo(inputPlaceholder)
@@ -746,7 +745,7 @@ final class PostBottomBar: UIView {
 
         // 点赞按钮（收藏左侧）
         likeButton.tintColor = Theme.Color.sub
-        likeButton.setImage(UIImage(systemName: "heart"), for: .normal)
+        likeButton.setImage(KubaiIcon.image(.heart), for: .normal)
         likeButton.addTarget(self, action: #selector(didTapLike), for: .touchUpInside)
         likeButton.snp.makeConstraints {
             $0.centerY.equalTo(inputPlaceholder)
@@ -778,13 +777,13 @@ final class PostBottomBar: UIView {
     func configure(post: PostItem?) {
         guard let post else { return }
         let liked = post.is_liked ?? false
-        likeButton.setImage(UIImage(systemName: liked ? "heart.fill" : "heart"), for: .normal)
+        likeButton.setImage(KubaiIcon.image(.heart), for: .normal)
         likeButton.tintColor = liked ? Theme.Color.clay : Theme.Color.sub
         likeButton.setTitle(" \(post.like_count ?? 0)", for: .normal)
         likeButton.setTitleColor(Theme.Color.sub, for: .normal)
 
         let fav = post.is_favorite ?? false
-        favButton.setImage(UIImage(systemName: fav ? "bookmark.fill" : "bookmark"), for: .normal)
+        favButton.setImage(KubaiIcon.image(.bookmark), for: .normal)
         favButton.tintColor = fav ? Theme.Color.brand : Theme.Color.sub
     }
 

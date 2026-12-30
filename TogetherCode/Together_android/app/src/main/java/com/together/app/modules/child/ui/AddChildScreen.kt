@@ -24,9 +24,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -56,6 +53,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.child.ChildViewModel
 
 /**
@@ -147,7 +145,7 @@ fun AddChildScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onClose) {
-                Icon(Icons.Filled.Close, contentDescription = "关闭", tint = AppColors.Ink)
+                Icon(KubaiIcons.painter("x"), contentDescription = "关闭", tint = AppColors.Ink)
             }
             Text(
                 text = "添加孩子",
@@ -401,7 +399,7 @@ private fun AvatarRow(
                 } else {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(
-                            Icons.Filled.PhotoCamera,
+                            KubaiIcons.painter("camera"),
                             contentDescription = "相册",
                             tint = AppColors.Sub,
                             modifier = Modifier.size(18.dp)

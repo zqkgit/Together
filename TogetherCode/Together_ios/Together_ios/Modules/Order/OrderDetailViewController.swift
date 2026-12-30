@@ -716,7 +716,7 @@ final class PaymentRecordCell: UITableViewCell {
                 iv.clipsToBounds = true
                 iv.layer.cornerRadius = 8
                 iv.isUserInteractionEnabled = true
-                iv.kf.setImage(with: URL(string: urlStr), placeholder: UIImage(systemName: "photo"))
+                iv.kf.setImage(with: URL(string: urlStr), placeholder: KubaiIcon.image(.image))
                 iv.tag = idx
                 let tap = UITapGestureRecognizer(target: self, action: #selector(didTapImage(_:)))
                 iv.addGestureRecognizer(tap)

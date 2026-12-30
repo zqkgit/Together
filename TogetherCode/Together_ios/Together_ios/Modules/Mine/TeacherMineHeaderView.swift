@@ -82,7 +82,7 @@ final class TeacherMineHeaderView: UIView {
         identityLabel.textColor = .white
         identityLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
 
-        identityChevron.image = UIImage(systemName: "chevron.down")?.withConfiguration(UIImage.SymbolConfiguration(pointSize: 9, weight: .semibold))
+        identityChevron.image = KubaiIcon.image(.chevronDown)
         identityChevron.tintColor = .white.withAlphaComponent(0.85)
         identityChevron.contentMode = .scaleAspectFit
         identityChevron.setContentHuggingPriority(.required, for: .horizontal)
@@ -93,7 +93,7 @@ final class TeacherMineHeaderView: UIView {
             $0.height.equalTo(30)
         }
 
-        settingsButton.setImage(UIImage(systemName: "gearshape"), for: .normal)
+        settingsButton.setImage(KubaiIcon.image(.settings), for: .normal)
         settingsButton.tintColor = UIColor.white.withAlphaComponent(0.9)
         settingsButton.addTarget(self, action: #selector(didTapSettings), for: .touchUpInside)
         addSubview(settingsButton)

@@ -24,14 +24,6 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -63,6 +55,7 @@ import com.together.app.core.component.TogetherTag
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.PostCourse
 import com.together.app.core.model.PostItem
 import com.together.app.core.model.PostLocation
@@ -235,7 +228,7 @@ fun PostDetailScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
+                    KubaiIcons.painter("arrow-left"),
                     contentDescription = "返回",
                     tint = Color.White,
                     modifier = Modifier.size(20.dp)
@@ -253,7 +246,7 @@ fun PostDetailScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            Icons.Filled.MoreVert,
+                            KubaiIcons.painter("more-vertical"),
                             contentDescription = "更多",
                             tint = Color.White,
                             modifier = Modifier.size(20.dp)
@@ -622,7 +615,7 @@ private fun CommentRowItem(
                 modifier = Modifier.clickable(onClick = onLike)
             ) {
                 Icon(
-                    imageVector = if (comment.isLiked == true) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                    imageVector = if (comment.isLiked == true) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
                     contentDescription = null,
                     tint = if (comment.isLiked == true) AppColors.Clay else AppColors.Muted,
                     modifier = Modifier.size(14.dp)
@@ -754,7 +747,7 @@ private fun PostBottomBar(
             // 发送
             if (text.trim().isNotEmpty()) {
                 Icon(
-                    Icons.Filled.Send,
+                    KubaiIcons.painter("send"),
                     contentDescription = "发送",
                     tint = AppColors.Brand,
                     modifier = Modifier.size(22.dp).clickable(onClick = onSend)
@@ -767,7 +760,7 @@ private fun PostBottomBar(
                 modifier = Modifier.clickable(onClick = onLike)
             ) {
                 Icon(
-                    imageVector = if (isLiked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                    imageVector = if (isLiked) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
                     contentDescription = "点赞",
                     tint = if (isLiked) AppColors.Clay else AppColors.Muted,
                     modifier = Modifier.size(22.dp)
@@ -783,7 +776,7 @@ private fun PostBottomBar(
             Spacer(Modifier.width(AppDimens.M))
             // 收藏
             Icon(
-                imageVector = if (isFavorite) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                imageVector = if (isFavorite) KubaiIcons.painter("bookmark") else KubaiIcons.painter("bookmark"),
                 contentDescription = "收藏",
                 tint = if (isFavorite) AppColors.Brand else AppColors.Muted,
                 modifier = Modifier.size(22.dp).clickable(onClick = onFavorite)

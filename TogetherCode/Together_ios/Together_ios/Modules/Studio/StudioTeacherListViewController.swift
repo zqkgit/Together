@@ -92,9 +92,7 @@ final class StudioTeacherListViewController: BaseViewController {
         applicationButton.layer.shadowRadius = 8
         applicationButton.layer.shadowOffset = CGSize(width: 0, height: 2)
         applicationButton.setImage(
-            UIImage(systemName: "person.badge.plus")?.withConfiguration(
-                UIImage.SymbolConfiguration(pointSize: 15, weight: .medium)
-            ),
+            KubaiIcon.image(.userPlus),
             for: .normal
         )
         applicationButton.tintColor = Theme.Color.ink
@@ -127,9 +125,7 @@ final class StudioTeacherListViewController: BaseViewController {
         fabButton.layer.shadowRadius = 12
         fabButton.layer.shadowOffset = CGSize(width: 0, height: 6)
         fabButton.setImage(
-            UIImage(systemName: "plus")?.withConfiguration(
-                UIImage.SymbolConfiguration(pointSize: 20, weight: .semibold)
-            ),
+            KubaiIcon.image(.plus),
             for: .normal
         )
         fabButton.tintColor = .white

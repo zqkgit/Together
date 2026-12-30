@@ -22,10 +22,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Business
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -41,7 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -56,6 +51,7 @@ import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.ConversationItem
 import com.together.app.core.model.CourseDetail
 import com.together.app.core.model.CourseReviewItem
@@ -205,7 +201,7 @@ private fun CourseTopBar(onBack: () -> Unit) {
                 .clickable { onBack() },
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回", tint = AppColors.Ink, modifier = Modifier.size(22.dp))
+            Icon(KubaiIcons.painter("arrow-left"), contentDescription = "返回", tint = AppColors.Ink, modifier = Modifier.size(22.dp))
         }
         Spacer(modifier = Modifier.width(AppDimens.S))
         Text("课程详情", color = AppColors.Ink, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
@@ -296,8 +292,7 @@ private fun CourseInstitutionCard(course: CourseDetail) {
             course.rating?.takeIf { it > 0 }?.let { parts.add("评分 ${String.format("%.1f", it)}") }
             course.sales?.takeIf { it > 0 }?.let { parts.add("$it 人学过") }
             studio.address?.takeIf { it.isNotEmpty() }?.let { parts.add(it) }
-            InstitutionRow(
-                icon = Icons.Default.Business,
+            InstitutionRow(icon = "building",
                 title = studio.name ?: "未知机构",
                 subtitle = parts.takeIf { it.isNotEmpty() }?.joinToString(" · ")
             )
@@ -306,8 +301,7 @@ private fun CourseInstitutionCard(course: CourseDetail) {
             if (course.studio != null) Spacer(modifier = Modifier.height(AppDimens.M))
             val subtitle = course.teacher?.intro?.takeIf { it.isNotEmpty() }
                 ?: course.teacher?.rating?.takeIf { it > 0 }?.let { "评分 ${String.format("%.1f", it)}" }
-            InstitutionRow(
-                icon = Icons.Default.Person,
+            InstitutionRow(icon = "user",
                 title = name,
                 subtitle = subtitle
             )
@@ -316,9 +310,9 @@ private fun CourseInstitutionCard(course: CourseDetail) {
 }
 
 @Composable
-private fun InstitutionRow(icon: ImageVector, title: String, subtitle: String?) {
+private fun InstitutionRow(icon: String, title: String, subtitle: String?) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, contentDescription = null, tint = AppColors.Brand, modifier = Modifier.size(20.dp))
+        Icon(KubaiIcons.painter(icon), contentDescription = null, tint = AppColors.Brand, modifier = Modifier.size(20.dp))
         Spacer(modifier = Modifier.width(AppDimens.M))
         Text(
             title,

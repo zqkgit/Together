@@ -84,7 +84,7 @@ final class MineHeaderView: UIView {
         identityLabel.textColor = .white
         identityLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
 
-        identityChevron.image = UIImage(systemName: "chevron.down")?.withConfiguration(UIImage.SymbolConfiguration(pointSize: 9, weight: .semibold))
+        identityChevron.image = KubaiIcon.image(.chevronDown)
         identityChevron.tintColor = .white.withAlphaComponent(0.85)
         identityChevron.contentMode = .scaleAspectFit
         identityChevron.setContentHuggingPriority(.required, for: .horizontal)
@@ -95,7 +95,7 @@ final class MineHeaderView: UIView {
             $0.height.equalTo(30)
         }
 
-        settingsButton.setImage(UIImage(systemName: "gearshape"), for: .normal)
+        settingsButton.setImage(KubaiIcon.image(.settings), for: .normal)
         settingsButton.tintColor = UIColor.white.withAlphaComponent(0.9)
         settingsButton.addTarget(self, action: #selector(didTapSettings), for: .touchUpInside)
         addSubview(settingsButton)
@@ -151,7 +151,7 @@ final class MineHeaderView: UIView {
             $0.height.equalTo(22)
         }
 
-        let pin = UIImageView(image: UIImage(systemName: "mappin.and.ellipse"))
+        let pin = UIImageView(image: KubaiIcon.image(.mapPin))
         pin.tintColor = UIColor.white.withAlphaComponent(0.85)
         pin.contentMode = .scaleAspectFit
         pin.snp.makeConstraints { $0.width.height.equalTo(12) }

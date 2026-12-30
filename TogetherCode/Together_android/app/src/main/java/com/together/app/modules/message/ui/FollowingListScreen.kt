@@ -19,9 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -42,6 +39,7 @@ import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.component.TogetherDivider
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.ConversationItem
 import com.together.app.modules.message.MessageViewModel
 import com.together.app.services.PostService
@@ -78,7 +76,7 @@ fun FollowingListScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                Icons.AutoMirrored.Filled.ArrowBack,
+                KubaiIcons.painter("arrow-left"),
                 contentDescription = "返回",
                 tint = AppColors.Ink,
                 modifier = Modifier
@@ -240,7 +238,7 @@ private fun FollowingUserCell(
             )
         } else {
             Icon(
-                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                KubaiIcons.painter("chevron-right"),
                 contentDescription = null,
                 tint = AppColors.Muted,
                 modifier = Modifier.size(20.dp)

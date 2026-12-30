@@ -22,9 +22,9 @@ final class RoleSwitchSheet: UIView {
         let subtitle: String
         let icon: String
         static let all = [
-            RoleRow(role: 1, title: "家长", subtitle: "报名课程·看孩子成长", icon: "person"),
-            RoleRow(role: 2, title: "老师", subtitle: "消课·发作品·带学生", icon: "graduationcap"),
-            RoleRow(role: 3, title: "工作室", subtitle: "经营数据·课程管理", icon: "storefront")
+            RoleRow(role: 1, title: "家长", subtitle: "报名课程·看孩子成长", icon: "ki_user"),
+            RoleRow(role: 2, title: "老师", subtitle: "消课·发作品·带学生", icon: "ki_graduation_cap"),
+            RoleRow(role: 3, title: "工作室", subtitle: "经营数据·课程管理", icon: "ki_store")
         ]
     }
 
@@ -140,7 +140,7 @@ final class RoleSwitchSheet: UIView {
         let tap = UITapGestureRecognizer(target: self, action: #selector(didTapRow(_:)))
         container.addGestureRecognizer(tap)
 
-        let iconView = UIImageView(image: UIImage(systemName: row.icon))
+        let iconView = UIImageView(image: KubaiIcon.image(named: row.icon))
         iconView.tintColor = Theme.Color.brand
         iconView.contentMode = .scaleAspectFit
         container.addSubview(iconView)

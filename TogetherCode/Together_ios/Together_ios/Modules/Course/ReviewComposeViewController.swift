@@ -245,7 +245,7 @@ final class ReviewComposeViewController: BaseViewController {
             let isAdd = i == allCount
             if isAdd {
                 let addButton = UIButton(type: .system)
-                addButton.setImage(UIImage(systemName: "plus"), for: .normal)
+                addButton.setImage(KubaiIcon.image(.plus), for: .normal)
                 addButton.tintColor = Theme.Color.muted
                 addButton.backgroundColor = Theme.Color.surfaceAlt
                 addButton.layer.cornerRadius = Theme.Radius.icon
@@ -264,7 +264,7 @@ final class ReviewComposeViewController: BaseViewController {
 
                 if i < originImageUrls.count {
                     if let url = URL(string: originImageUrls[i]) {
-                        imageView.kf.setImage(with: url, placeholder: UIImage(systemName: "photo"))
+                        imageView.kf.setImage(with: url, placeholder: KubaiIcon.image(.image))
                     }
                 } else {
                     imageView.image = pickedImages[i - originImageUrls.count]
@@ -272,7 +272,7 @@ final class ReviewComposeViewController: BaseViewController {
 
                 let removeButton = UIButton(type: .system)
                 removeButton.tag = i
-                removeButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+                removeButton.setImage(KubaiIcon.image(.circleX), for: .normal)
                 removeButton.tintColor = UIColor.black.withAlphaComponent(0.5)
                 removeButton.addTarget(self, action: #selector(removeImage(_:)), for: .touchUpInside)
                 container.addSubview(removeButton)

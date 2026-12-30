@@ -17,14 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.CreditCard
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
@@ -41,7 +33,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -51,6 +42,7 @@ import com.together.app.app.TogetherApplication
 import com.together.app.core.component.TogetherTopBar
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import kotlinx.coroutines.launch
 
 /**
@@ -92,27 +84,27 @@ fun SettingsScreen(
 
             // 第一组：个人资料 / 账号与安全
             SettingsGroup {
-                SettingsRow(Icons.Filled.Person, "个人资料", onClick = onEditProfile)
-                SettingsRow(Icons.Filled.Lock, "账号与安全", onClick = onAccountSecurity)
+                SettingsRow("user", "个人资料", onClick = onEditProfile)
+                SettingsRow("lock", "账号与安全", onClick = onAccountSecurity)
             }
 
             Spacer(modifier = Modifier.height(AppDimens.M))
 
             // 第二组：消息通知 / 支付与钱包
             SettingsGroup {
-                SettingsRow(Icons.Filled.Notifications, "消息通知", hasSwitch = true,
+                SettingsRow("bell", "消息通知", hasSwitch = true,
                     switchValue = notificationEnabled,
                     onSwitchChange = { notificationEnabled = it }
                 )
-                SettingsRow(Icons.Filled.CreditCard, "支付与钱包", onClick = onWallet)
+                SettingsRow("credit-card", "支付与钱包", onClick = onWallet)
             }
 
             Spacer(modifier = Modifier.height(AppDimens.M))
 
             // 第三组：关于艺启 / 联系客服
             SettingsGroup {
-                SettingsRow(Icons.Filled.Info, "关于艺启", value = "v1.0", onClick = onAbout)
-                SettingsRow(Icons.Filled.Headphones, "联系客服", onClick = { showServiceDialog = true })
+                SettingsRow("info", "关于艺启", value = "v1.0", onClick = onAbout)
+                SettingsRow("headphones", "联系客服", onClick = { showServiceDialog = true })
             }
 
             Spacer(modifier = Modifier.height(AppDimens.Xl))
@@ -197,7 +189,7 @@ private fun SettingsGroup(content: @Composable () -> Unit) {
 
 @Composable
 private fun SettingsRow(
-    icon: ImageVector,
+    icon: String,
     title: String,
     value: String? = null,
     hasSwitch: Boolean = false,
@@ -215,7 +207,7 @@ private fun SettingsRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                icon,
+                KubaiIcons.painter(icon),
                 contentDescription = title,
                 tint = AppColors.Brand,
                 modifier = Modifier.size(22.dp)
@@ -246,7 +238,7 @@ private fun SettingsRow(
                     Spacer(modifier = Modifier.width(AppDimens.S))
                 }
                 Icon(
-                    Icons.Filled.ChevronRight,
+                    KubaiIcons.painter("chevron-right"),
                     contentDescription = null,
                     tint = AppColors.Line,
                     modifier = Modifier.size(16.dp)

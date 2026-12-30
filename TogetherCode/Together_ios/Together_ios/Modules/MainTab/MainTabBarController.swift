@@ -32,11 +32,11 @@ final class MainTabBarController: BaseTabBarViewController {
         // 课程管理、学员管理、老师管理、退款审核已收进「我的」页菜单，不再单独占 tab
         if TokenManager.shared.userRole == 3 {
             viewControllers = [
-                makeTab(StudioOverviewViewController(), title: "概览", icon: "house"),
-                makeTab(PlazaViewController(), title: "广场", icon: "rectangle.grid.2x2"),
+                makeTab(StudioOverviewViewController(), title: "概览", icon: "ki_home"),
+                makeTab(PlazaViewController(), title: "广场", icon: "ki_layout_grid"),
                 makeCenterTab(PlaceholderViewController(title: "发布"), tag: 2),
-                makeTab(MessageViewController(), title: "消息", icon: "bell"),
-                makeTab(StudioMineViewController(), title: "我的", icon: "person")
+                makeTab(MessageViewController(), title: "消息", icon: "ki_bell"),
+                makeTab(StudioMineViewController(), title: "我的", icon: "ki_user")
             ]
             delegate = self
             return
@@ -52,11 +52,11 @@ final class MainTabBarController: BaseTabBarViewController {
             ? TeacherMineViewController()
             : MineViewController()
         viewControllers = [
-            makeTab(firstVC, title: isTeacher ? "工作台" : "首页", icon: isTeacher ? "briefcase" : "house"),
-            makeTab(PlazaViewController(), title: "广场", icon: "rectangle.grid.2x2"),
+            makeTab(firstVC, title: isTeacher ? "工作台" : "首页", icon: isTeacher ? "ki_briefcase" : "ki_home"),
+            makeTab(PlazaViewController(), title: "广场", icon: "ki_layout_grid"),
             makeCenterTab(PlaceholderViewController(title: "发布"), tag: 2),
-            makeTab(MessageViewController(), title: "消息", icon: "bell"),
-            makeTab(mineVC, title: "我的", icon: "person")
+            makeTab(MessageViewController(), title: "消息", icon: "ki_bell"),
+            makeTab(mineVC, title: "我的", icon: "ki_user")
         ]
         delegate = self
     }

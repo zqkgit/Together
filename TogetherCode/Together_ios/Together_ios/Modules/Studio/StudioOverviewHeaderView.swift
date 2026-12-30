@@ -72,9 +72,7 @@ final class StudioOverviewHeaderView: UIView {
         bellButton.layer.shadowRadius = 10
         bellButton.layer.shadowOffset = CGSize(width: 0, height: 3)
         bellButton.setImage(
-            UIImage(systemName: "bell")?.withConfiguration(
-                UIImage.SymbolConfiguration(pointSize: 16, weight: .regular)
-            ),
+            KubaiIcon.image(.bell),
             for: .normal
         )
         bellButton.tintColor = Theme.Color.ink
@@ -116,8 +114,7 @@ final class StudioOverviewHeaderView: UIView {
         }
 
         // 右上角箭头（点击查看收益中心）
-        chevron.image = UIImage(systemName: "chevron.right")?
-            .withConfiguration(UIImage.SymbolConfiguration(pointSize: 11, weight: .semibold))
+        chevron.image = KubaiIcon.image(.chevronRight)
         chevron.tintColor = UIColor.white.withAlphaComponent(0.5)
         chevron.contentMode = .scaleAspectFit
         revenueCard.addSubview(chevron)
@@ -200,8 +197,7 @@ final class StudioOverviewHeaderView: UIView {
         allLabel.text = "全部"
         allLabel.font = .appLabel(12)
         allLabel.textColor = Theme.Color.sub
-        let allChevron = UIImageView(image: UIImage(systemName: "chevron.right")?
-            .withConfiguration(UIImage.SymbolConfiguration(pointSize: 10, weight: .semibold)))
+        let allChevron = UIImageView(image: KubaiIcon.image(.chevronRight))
         allChevron.tintColor = Theme.Color.muted
         allChevron.contentMode = .scaleAspectFit
 

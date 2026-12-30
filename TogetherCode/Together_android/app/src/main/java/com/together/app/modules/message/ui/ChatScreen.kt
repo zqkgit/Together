@@ -26,10 +26,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -58,6 +54,7 @@ import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.message.MessageViewModel
 import com.together.app.modules.message.MessageViewModel.ChatDisplay
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -161,7 +158,7 @@ fun ChatScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                Icons.AutoMirrored.Filled.ArrowBack,
+                KubaiIcons.painter("arrow-left"),
                 contentDescription = "返回",
                 tint = AppColors.Ink,
                 modifier = Modifier
@@ -271,7 +268,7 @@ fun ChatScreen(
                     )
                 } else {
                     Icon(
-                        Icons.Filled.Image,
+                        KubaiIcons.painter("image"),
                         contentDescription = "发送图片",
                         tint = AppColors.Sub,
                         modifier = Modifier.size(20.dp)
@@ -331,7 +328,7 @@ fun ChatScreen(
                     )
                 } else {
                     Icon(
-                        Icons.Filled.Send,
+                        KubaiIcons.painter("send"),
                         contentDescription = "发送",
                         tint = if (canSend) Color.White else AppColors.Muted,
                         modifier = Modifier.size(18.dp)

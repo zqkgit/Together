@@ -303,7 +303,7 @@ private final class TipCell: UITableViewCell {
         contentView.addSubview(box)
         box.snp.makeConstraints { $0.edges.equalToSuperview() }
 
-        iconView.image = UIImage(systemName: "info.circle.fill")
+        iconView.image = KubaiIcon.image(.info)
         iconView.tintColor = Theme.Color.brand
         iconView.contentMode = .scaleAspectFit
         box.addSubview(iconView)
@@ -437,9 +437,9 @@ private final class MethodRadioCell: UITableViewCell {
     }
 
     func configure(method: PayMethod, selected: Bool) {
-        iconView.image = UIImage(systemName: method.icon)
+        iconView.image = KubaiIcon.image(named: method.icon)
         titleLabel.text = method.text
-        checkView.image = UIImage(systemName: selected ? "checkmark.circle.fill" : "circle")
+        checkView.image = KubaiIcon.image(selected ? .circleCheck : .circle)
         checkView.tintColor = selected ? Theme.Color.brand : Theme.Color.line
     }
 
@@ -507,7 +507,7 @@ private final class VoucherEditCell: UITableViewCell {
         iv.snp.makeConstraints { $0.edges.equalToSuperview() }
 
         let del = UIButton(type: .custom)
-        del.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+        del.setImage(KubaiIcon.image(.circleX), for: .normal)
         del.tintColor = .white
         del.backgroundColor = UIColor.black.withAlphaComponent(0.35)
         del.layer.cornerRadius = 11
@@ -522,7 +522,7 @@ private final class VoucherEditCell: UITableViewCell {
 
     private func configureAddSlot(_ slot: UIView) {
         let btn = UIButton(type: .custom)
-        btn.setImage(UIImage(systemName: "camera"), for: .normal)
+        btn.setImage(KubaiIcon.image(.camera), for: .normal)
         btn.tintColor = Theme.Color.muted
         btn.backgroundColor = Theme.Color.surfaceAlt
         btn.layer.cornerRadius = 8

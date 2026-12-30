@@ -126,7 +126,7 @@ final class StudioOverviewViewController: BaseViewController {
     }
 
     private func openSettleList() {
-        openPlaceholder(title: "结算明细", icon: "doc.text.fill",
+        openPlaceholder(title: "结算明细", icon: "ki_file_text",
                         tip: "结算周期、打款进度与账单明细将在下一阶段开放。")
     }
 
@@ -243,13 +243,13 @@ private final class OverviewTodoCell: UITableViewCell {
 
     /// 退款行
     static func refund() -> OverviewTodoCell {
-        OverviewTodoCell(icon: "arrow.uturn.backward", tint: Theme.Color.brand,
+        OverviewTodoCell(icon: "ki_undo", tint: Theme.Color.brand,
                          action: "处理", reuseId: refundId)
     }
 
     /// 结算行
     static func settle() -> OverviewTodoCell {
-        OverviewTodoCell(icon: "doc.text", tint: Theme.Color.wood,
+        OverviewTodoCell(icon: "ki_file_text", tint: Theme.Color.wood,
                          action: "查看", reuseId: settleId)
     }
 
@@ -328,8 +328,7 @@ private final class OverviewTodoRow: UIControl {
             $0.width.height.equalTo(46)
         }
 
-        iconView.image = UIImage(systemName: icon)?
-            .withConfiguration(UIImage.SymbolConfiguration(pointSize: 19, weight: .semibold))
+        iconView.image = KubaiIcon.image(named: icon)
         iconView.tintColor = .white
         iconView.contentMode = .scaleAspectFit
         iconView.isUserInteractionEnabled = false
@@ -346,8 +345,7 @@ private final class OverviewTodoRow: UIControl {
         actionLabel.isUserInteractionEnabled = false
         addSubview(actionLabel)
 
-        actionChevron.image = UIImage(systemName: "chevron.right")?
-            .withConfiguration(UIImage.SymbolConfiguration(pointSize: 10, weight: .semibold))
+        actionChevron.image = KubaiIcon.image(.chevronRight)
         actionChevron.tintColor = Theme.Color.brand
         actionChevron.contentMode = .scaleAspectFit
         actionChevron.isUserInteractionEnabled = false
@@ -437,8 +435,7 @@ private final class OverviewDynamicCard: UIControl {
             $0.width.height.equalTo(46)
         }
 
-        iconView.image = UIImage(systemName: "building.2")?
-            .withConfiguration(UIImage.SymbolConfiguration(pointSize: 18, weight: .semibold))
+        iconView.image = KubaiIcon.image(.building)
         iconView.tintColor = .white
         iconView.contentMode = .scaleAspectFit
         iconTile.addSubview(iconView)
@@ -495,7 +492,7 @@ private final class OverviewDynamicCard: UIControl {
         }
 
         // 底部指标：本周报名 / 营收
-        let enrolledIcon = makeMetricIcon("person.badge.plus", color: Theme.Color.muted)
+        let enrolledIcon = makeMetricIcon(.userPlus, color: Theme.Color.muted)
         addSubview(enrolledIcon)
         enrolledIcon.snp.makeConstraints {
             $0.leading.equalToSuperview().offset(14)
@@ -511,7 +508,7 @@ private final class OverviewDynamicCard: UIControl {
             $0.centerY.equalTo(enrolledIcon)
         }
 
-        let incomeIcon = makeMetricIcon("arrow.up.right", color: Theme.Color.brand)
+        let incomeIcon = makeMetricIcon(.arrowUp, color: Theme.Color.brand)
         addSubview(incomeIcon)
         incomeIcon.snp.makeConstraints {
             $0.leading.equalTo(enrolledLabel.snp.trailing).offset(18)
@@ -531,9 +528,8 @@ private final class OverviewDynamicCard: UIControl {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    private func makeMetricIcon(_ name: String, color: UIColor) -> UIImageView {
-        let view = UIImageView(image: UIImage(systemName: name)?
-            .withConfiguration(UIImage.SymbolConfiguration(pointSize: 11, weight: .semibold)))
+    private func makeMetricIcon(_ name: KubaiIcon.Name, color: UIColor) -> UIImageView {
+        let view = UIImageView(image: KubaiIcon.image(name))
         view.tintColor = color
         view.contentMode = .scaleAspectFit
         return view

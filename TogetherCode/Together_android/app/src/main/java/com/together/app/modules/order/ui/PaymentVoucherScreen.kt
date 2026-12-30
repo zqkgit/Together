@@ -24,18 +24,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalance
-import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.MoreHoriz
-import androidx.compose.material.icons.filled.Payment
-import androidx.compose.material.icons.filled.Payments
-import androidx.compose.material.icons.filled.PhotoCamera
-import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -51,7 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -63,6 +50,7 @@ import com.together.app.core.component.TogetherDivider
 import com.together.app.core.component.TogetherTopBar
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.OrderItem
 import com.together.app.core.model.PayMethod
 import com.together.app.modules.order.OrderViewModel
@@ -220,7 +208,7 @@ private fun TipCard(rejectReason: String?) {
             .background(bgColor)
             .padding(AppDimens.L)
     ) {
-        Icon(Icons.Filled.Info, contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp))
+        Icon(KubaiIcons.painter("info"), contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(AppDimens.S))
         Column(modifier = Modifier.weight(1f)) {
             Text(title, color = titleColor, fontSize = 14.sp, fontWeight = FontWeight.Medium)
@@ -252,13 +240,13 @@ private fun CourseInfoCard(order: OrderItem) {
 
 // MARK: - 付款方式图标映射（iOS SF Symbol → Material Icon）
 
-private fun payMethodIcon(method: PayMethod): ImageVector = when (method) {
-    PayMethod.CASH -> Icons.Filled.Payments
-    PayMethod.WECHAT -> Icons.Filled.Chat
-    PayMethod.ALIPAY -> Icons.Filled.Payment
-    PayMethod.BANK -> Icons.Filled.AccountBalance
-    PayMethod.QRCODE -> Icons.Filled.QrCodeScanner
-    PayMethod.OTHER -> Icons.Filled.MoreHoriz
+private fun payMethodIcon(method: PayMethod): String = when (method) {
+    PayMethod.CASH -> "banknote"
+    PayMethod.WECHAT -> "message-circle"
+    PayMethod.ALIPAY -> "credit-card"
+    PayMethod.BANK -> "landmark"
+    PayMethod.QRCODE -> "scan-line"
+    PayMethod.OTHER -> "more-horizontal"
 }
 
 // MARK: - 付款方式单选卡（6 行）
@@ -281,11 +269,11 @@ private fun MethodCard(selectedMethod: PayMethod, onSelect: (PayMethod) -> Unit)
                     .padding(horizontal = AppDimens.L, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(payMethodIcon(method), contentDescription = null, tint = AppColors.Brand, modifier = Modifier.size(22.dp))
+                Icon(KubaiIcons.painter(payMethodIcon(method)), contentDescription = null, tint = AppColors.Brand, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(AppDimens.M))
                 Text(method.text, color = AppColors.Ink, fontSize = 15.sp, modifier = Modifier.weight(1f))
                 Icon(
-                    if (method == selectedMethod) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked,
+                    if (method == selectedMethod) KubaiIcons.painter("circle-check") else KubaiIcons.painter("circle"),
                     contentDescription = null,
                     tint = if (method == selectedMethod) AppColors.Brand else AppColors.Line,
                     modifier = Modifier.size(22.dp)
@@ -345,7 +333,7 @@ private fun ImageSlot(uri: Uri, onRemove: () -> Unit) {
                 .clickable(onClick = onRemove),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Filled.Close, contentDescription = "删除", tint = Color.White, modifier = Modifier.size(14.dp))
+            Icon(KubaiIcons.painter("x"), contentDescription = "删除", tint = Color.White, modifier = Modifier.size(14.dp))
         }
     }
 }
@@ -361,7 +349,7 @@ private fun AddSlot(onAdd: () -> Unit) {
             .clickable(onClick = onAdd),
         contentAlignment = Alignment.Center
     ) {
-        Icon(Icons.Filled.PhotoCamera, contentDescription = "添加凭证", tint = AppColors.Muted)
+        Icon(KubaiIcons.painter("camera"), contentDescription = "添加凭证", tint = AppColors.Muted)
     }
 }
 

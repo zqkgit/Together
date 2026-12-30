@@ -49,7 +49,7 @@ final class LoginViewController: BaseViewController {
         logoView.layer.cornerRadius = 22
         logoView.clipsToBounds = true
 
-        let logoIcon = UIImageView(image: UIImage(systemName: "paintbrush.pointed.fill"))
+        let logoIcon = UIImageView(image: KubaiIcon.image(.brush))
         logoIcon.tintColor = .white
         logoIcon.contentMode = .scaleAspectFit
 
@@ -117,8 +117,8 @@ final class LoginViewController: BaseViewController {
         }
 
         // 协议行
-        agreeButton.setImage(UIImage(systemName: "circle"), for: .normal)
-        agreeButton.setImage(UIImage(systemName: "checkmark.circle"), for: .selected)
+        agreeButton.setImage(KubaiIcon.image(.circle), for: .normal)
+        agreeButton.setImage(KubaiIcon.image(.circleCheck), for: .selected)
         agreeButton.tintColor = Theme.Color.brand
         agreeButton.addTarget(self, action: #selector(didTapAgree), for: .touchUpInside)
 

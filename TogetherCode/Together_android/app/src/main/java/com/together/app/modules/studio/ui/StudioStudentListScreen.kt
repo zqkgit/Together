@@ -18,8 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -52,6 +50,7 @@ import com.together.app.core.component.LoadingView
 import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.modules.studio.StudioViewModel
 import com.together.app.services.StudioService
 import kotlinx.coroutines.delay
@@ -117,7 +116,7 @@ fun StudioStudentListScreen(
             Spacer(modifier = Modifier.weight(1f))
             IconButton(onClick = { showSearch = !showSearch }) {
                 Icon(
-                    Icons.Default.Search,
+                    KubaiIcons.painter("search"),
                     contentDescription = "搜索",
                     tint = AppColors.Ink
                 )

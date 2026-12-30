@@ -114,9 +114,7 @@ final class StudioStudentListViewController: BaseViewController {
         button.layer.shadowRadius = 8
         button.layer.shadowOffset = CGSize(width: 0, height: 2)
         button.setImage(
-            UIImage(systemName: "magnifyingglass")?.withConfiguration(
-                UIImage.SymbolConfiguration(pointSize: 15, weight: .medium)
-            ),
+            KubaiIcon.image(.search),
             for: .normal
         )
         button.tintColor = Theme.Color.ink
@@ -325,9 +323,7 @@ private final class StudioStudentSearchBar: UIView, UITextFieldDelegate {
         fieldCard.layer.cornerRadius = 14
         addSubview(fieldCard)
 
-        icon.image = UIImage(systemName: "magnifyingglass")?.withConfiguration(
-            UIImage.SymbolConfiguration(pointSize: 14, weight: .regular)
-        )
+        icon.image = KubaiIcon.image(.search)
         icon.tintColor = Theme.Color.muted
         icon.contentMode = .center
         fieldCard.addSubview(icon)

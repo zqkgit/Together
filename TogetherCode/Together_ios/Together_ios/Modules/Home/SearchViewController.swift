@@ -137,7 +137,7 @@ final class SearchViewController: BaseViewController {
         searchBarContainer.backgroundColor = UIColor.white.withAlphaComponent(0.2)
         searchBarContainer.layer.cornerRadius = 20
 
-        let searchIcon = UIImageView(image: UIImage(systemName: "magnifyingglass"))
+        let searchIcon = UIImageView(image: KubaiIcon.image(.search))
         searchIcon.tintColor = UIColor.white.withAlphaComponent(0.6)
         searchIcon.contentMode = .scaleAspectFit
 
@@ -150,7 +150,7 @@ final class SearchViewController: BaseViewController {
         searchTextField.returnKeyType = .search
         searchTextField.delegate = self
 
-        clearButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+        clearButton.setImage(KubaiIcon.image(.circleX), for: .normal)
         clearButton.tintColor = UIColor.white.withAlphaComponent(0.6)
         clearButton.addTarget(self, action: #selector(didTapClear), for: .touchUpInside)
         clearButton.isHidden = true
@@ -801,9 +801,9 @@ final class SearchCourseCell: UITableViewCell {
     func configure(with item: CourseItem) {
         // 封面
         if let cover = item.cover, let url = URL(string: cover) {
-            coverView.kf.setImage(with: url, placeholder: UIImage(systemName: "photo"))
+            coverView.kf.setImage(with: url, placeholder: KubaiIcon.image(.image))
         } else {
-            coverView.image = UIImage(systemName: "photo")
+            coverView.image = KubaiIcon.image(.image)
         }
 
         // 标题
@@ -948,9 +948,9 @@ final class SearchStudioCell: UITableViewCell {
 
     func configure(with item: StudioItem) {
         if let cover = item.cover, let url = URL(string: cover) {
-            coverView.kf.setImage(with: url, placeholder: UIImage(systemName: "photo"))
+            coverView.kf.setImage(with: url, placeholder: KubaiIcon.image(.image))
         } else {
-            coverView.image = UIImage(systemName: "photo")
+            coverView.image = KubaiIcon.image(.image)
         }
 
         titleLabel.text = item.name
@@ -1072,9 +1072,9 @@ final class SearchTeacherCell: UITableViewCell {
 
     func configure(with item: TeacherItem) {
         if let avatar = item.avatar, let url = URL(string: avatar) {
-            avatarView.kf.setImage(with: url, placeholder: UIImage(systemName: "person.circle"))
+            avatarView.kf.setImage(with: url, placeholder: KubaiIcon.image(.userRound))
         } else {
-            avatarView.image = UIImage(systemName: "person.circle")
+            avatarView.image = KubaiIcon.image(.userRound)
         }
 
         nameLabel.text = item.displayName

@@ -13,16 +13,16 @@ final class SettingsViewController: BaseViewController {
 
     private let sections: [[Row]] = [
         [
-            Row(icon: "person.crop.circle", title: "个人资料", value: nil, hasSwitch: false),
-            Row(icon: "lock.shield", title: "账号与安全", value: nil, hasSwitch: false)
+            Row(icon: "ki_user_round", title: "个人资料", value: nil, hasSwitch: false),
+            Row(icon: "ki_shield_check", title: "账号与安全", value: nil, hasSwitch: false)
         ],
         [
-            Row(icon: "bell.badge", title: "消息通知", value: nil, hasSwitch: true),
-            Row(icon: "creditcard", title: "支付与钱包", value: nil, hasSwitch: false)
+            Row(icon: "ki_bell_dot", title: "消息通知", value: nil, hasSwitch: true),
+            Row(icon: "ki_credit_card", title: "支付与钱包", value: nil, hasSwitch: false)
         ],
         [
-            Row(icon: "info.circle", title: "关于艺启", value: "v1.0", hasSwitch: false),
-            Row(icon: "headphones", title: "联系客服", value: nil, hasSwitch: false)
+            Row(icon: "ki_info", title: "关于艺启", value: "v1.0", hasSwitch: false),
+            Row(icon: "ki_headphones", title: "联系客服", value: nil, hasSwitch: false)
         ]
     ]
 
@@ -199,7 +199,7 @@ final class SettingsCell: UITableViewCell {
             $0.centerY.equalToSuperview()
         }
 
-        chevron.image = UIImage(systemName: "chevron.right")
+        chevron.image = KubaiIcon.image(.chevronRight)
         chevron.tintColor = Theme.Color.line
         chevron.contentMode = .scaleAspectFit
         contentView.addSubview(chevron)
@@ -231,7 +231,7 @@ final class SettingsCell: UITableViewCell {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     fileprivate func configure(row: SettingsViewController.Row) {
-        iconView.image = UIImage(systemName: row.icon)
+        iconView.image = KubaiIcon.image(named: row.icon)
         titleLabel.text = row.title
         if let value = row.value {
             valueLabel.text = value

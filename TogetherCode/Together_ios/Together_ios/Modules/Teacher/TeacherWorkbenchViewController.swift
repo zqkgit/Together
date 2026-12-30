@@ -48,10 +48,7 @@ final class TeacherWorkbenchViewController: BaseViewController {
         timetableButton.titleLabel?.font = .appBody(13)
         timetableButton.setTitle("课表", for: .normal)
         timetableButton.setTitleColor(Theme.Color.brand, for: .normal)
-        let chevron = UIImage(
-            systemName: "chevron.right",
-            withConfiguration: UIImage.SymbolConfiguration(pointSize: 11, weight: .semibold)
-        )
+        let chevron = KubaiIcon.image(.chevronRight)
         timetableButton.setImage(chevron, for: .normal)
         timetableButton.tintColor = Theme.Color.brand
         timetableButton.semanticContentAttribute = .forceRightToLeft
@@ -507,7 +504,7 @@ final class WorkbenchStudentRowView: UIView {
             $0.centerY.equalToSuperview()
         }
 
-        checkView.image = UIImage(systemName: "checkmark.circle.fill")
+        checkView.image = KubaiIcon.image(.circleCheck)
         checkView.tintColor = Theme.Color.brand
         checkView.isHidden = true
         addSubview(checkView)
@@ -549,16 +546,14 @@ final class WorkbenchStudentRowView: UIView {
             nameLabel.textColor = Theme.Color.muted
             stateLabel.text = "已消课"
             stateLabel.textColor = Theme.Color.muted
-            checkView.image = UIImage(systemName: "checkmark.circle.fill")
+            checkView.image = KubaiIcon.image(.circleCheck)
             checkView.tintColor = Theme.Color.successTint
             checkView.isHidden = false
         } else {
             nameLabel.textColor = Theme.Color.ink
             stateLabel.text = "剩余 \(student.remaining) 节"
             stateLabel.textColor = Theme.Color.muted
-            checkView.image = selected
-                ? UIImage(systemName: "checkmark.circle.fill")
-                : UIImage(systemName: "circle")
+            checkView.image = KubaiIcon.image(selected ? .circleCheck : .circle)
             checkView.tintColor = selected ? Theme.Color.brand : Theme.Color.line
             checkView.isHidden = false
         }

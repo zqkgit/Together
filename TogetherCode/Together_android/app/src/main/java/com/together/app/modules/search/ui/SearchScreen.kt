@@ -24,10 +24,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -59,6 +55,7 @@ import com.together.app.core.component.LoadingView
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
 import com.together.app.core.design.AppDimens
+import com.together.app.core.design.KubaiIcons
 import com.together.app.core.model.CourseItem
 import com.together.app.core.model.StudioItem
 import com.together.app.core.model.TeacherItem
@@ -97,7 +94,7 @@ fun SearchScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    Icons.Default.ArrowBack,
+                    KubaiIcons.painter("arrow-left"),
                     contentDescription = "返回",
                     tint = Color.White,
                     modifier = Modifier.size(24.dp).clickable { onBack() }
@@ -109,10 +106,10 @@ fun SearchScreen(
                     value = inputText,
                     onValueChange = { inputText = it },
                     placeholder = { Text("搜索课程、工作室、老师", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp) },
-                    leadingIcon = { Icon(Icons.Default.Search, null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(16.dp)) },
+                    leadingIcon = { Icon(KubaiIcons.painter("search"), null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(16.dp)) },
                     trailingIcon = {
                         if (inputText.isNotEmpty()) {
-                            Icon(Icons.Default.Close, "清除", tint = Color.White.copy(alpha = 0.6f),
+                            Icon(KubaiIcons.painter("x"), "清除", tint = Color.White.copy(alpha = 0.6f),
                                 modifier = Modifier.size(18.dp).clickable {
                                     inputText = ""
                                     viewModel.clearKeyword()
