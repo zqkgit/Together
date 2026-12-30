@@ -20,27 +20,29 @@ enum Theme {
         static let sub = UIColor(hex: 0x726A60)
         /// 占位 / 禁用
         static let muted = UIColor(hex: 0x9C948A)
+        /// 深底上的文字（暖白，不用纯白）
+        static let textOnDark = UIColor(hex: 0xF5F0E6)
 
-        /// 品牌主色（明快活力绿）：主按钮 / 选中态 / Tab 选中 pill
-        static let brand = UIColor(hex: 0x14A640)
-        /// 品牌深色（按压态 / 渐变深端）
-        static let brandDark = UIColor(hex: 0x0B7E2D)
-        /// 品牌浅色（渐变中间色 / Hero 渐变过渡）
-        static let brandLight = UIColor(hex: 0x4A7A5E)
-        /// 品牌绿 tint（标签底）
-        static let brandSoft = UIColor(hex: 0xE4F7EA)
+        /// 品牌主色（深松绿 #2F5D45）：主按钮 / 选中态 / Tab 选中 pill
+        static let brand = UIColor(hex: 0x2F5D45)
+        /// 品牌深色 #22422F（按压态 / 深色块）
+        static let brandDark = UIColor(hex: 0x22422F)
+        /// 品牌中间调（仅 Hero 渐变过渡用，v2 双主绿之间的派生色）
+        static let brandLight = UIColor(hex: 0x3F7357)
+        /// 品牌绿 tint #E8F0EA（标签底 / 图标容器）
+        static let brandSoft = UIColor(hex: 0xE8F0EA)
 
         /// 木色（第二主色）：头像占位、功能图标
         static let wood = UIColor(hex: 0xA87A3E)
-        /// 木色 tint
-        static let woodSoft = UIColor(hex: 0xF4EFE6)
+        /// 木色 tint #F5EBDC（图标容器底，成对出现做视觉签名）
+        static let woodSoft = UIColor(hex: 0xF5EBDC)
 
         /// 陶土橙（强调色）：Hero 数字、待办
         static let clay = UIColor(hex: 0xC15F2C)
 
         /// 语义色（一律颜色 + 文字双编码）
-        static let success = UIColor(hex: 0x12963F)
-        static let successTint = UIColor(hex: 0xE4F7EA)
+        static let success = UIColor(hex: 0x3D8B5F)
+        static let successTint = UIColor(hex: 0xE9F1EA)
         static let warn = UIColor(hex: 0xC77B2A)
         static let warnTint = UIColor(hex: 0xFBEEDC)
         static let danger = UIColor(hex: 0xB03A2B)
@@ -59,11 +61,11 @@ enum Theme {
 
         /// 柔和预设色板（主色 + 浅色成对）
         private static let palette: [(main: UIColor, soft: UIColor)] = [
-            (UIColor(hex: 0x14A640), UIColor(hex: 0xE4F7EA)), // 品牌绿
+            (UIColor(hex: 0x2F5D45), UIColor(hex: 0xE8F0EA)), // 品牌深松绿
             (UIColor(hex: 0x3A6B96), UIColor(hex: 0xE7EFF7)), // 蓝
             (UIColor(hex: 0x7C3AED), UIColor(hex: 0xF5F3FF)), // 紫
             (UIColor(hex: 0xC15F2C), UIColor(hex: 0xFAEDE5)), // 陶橙
-            (UIColor(hex: 0xA87A3E), UIColor(hex: 0xF6EEDF)), // 木色
+            (UIColor(hex: 0xA87A3E), UIColor(hex: 0xF5EBDC)), // 木色
             (UIColor(hex: 0xB03A2B), UIColor(hex: 0xFAE8E4)), // 砖红
             (UIColor(hex: 0x3D8B5F), UIColor(hex: 0xE9F1EA)), // 草绿
             (UIColor(hex: 0x9B59B6), UIColor(hex: 0xF3ECF9)), // 紫罗兰
@@ -142,12 +144,14 @@ extension UIColor {
     }
 }
 
-// MARK: - 字体阶梯（PingFang 映射，后续可按需内嵌 Noto Serif/Sans SC）
+// MARK: - 字体阶梯（系统字体映射：标题位走中文衬线，其余走无衬线）
 
 extension UIFont {
-    /// 屏幕标题 / 品牌名（衬线感粗体）
+    /// 屏幕标题 / 品牌名（v2 铁律：衬线只在标题位；iOS 系统 serif 设计 = 中文宋体系）
     static func appTitle(_ size: CGFloat = 28) -> UIFont {
-        .systemFont(ofSize: size, weight: .bold)
+        let base = UIFont.systemFont(ofSize: size, weight: .bold)
+        let descriptor = base.fontDescriptor.withDesign(.serif) ?? base.fontDescriptor
+        return UIFont(descriptor: descriptor, size: size)
     }
 
     /// Hero 数字（等宽数字防跳变）

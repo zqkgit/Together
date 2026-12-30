@@ -8,8 +8,9 @@ import androidx.compose.runtime.Composable
 
 private val LightColors = lightColorScheme(
     primary = AppColors.Brand,
-    onPrimary = AppColors.Surface,
+    onPrimary = AppColors.TextOnDark,
     secondary = AppColors.Wood,
+    tertiary = AppColors.Clay,
     background = AppColors.Bg,
     onBackground = AppColors.Ink,
     surface = AppColors.Surface,
@@ -22,8 +23,9 @@ private val LightColors = lightColorScheme(
 
 private val DarkColors = darkColorScheme(
     primary = AppColors.BrandLight,
-    onPrimary = AppColors.Surface,
+    onPrimary = AppColors.TextOnDark,
     secondary = AppColors.Wood,
+    tertiary = AppColors.Clay,
     background = AppColors.Ink,
     onBackground = AppColors.Surface,
     surface = AppColors.Ink,
