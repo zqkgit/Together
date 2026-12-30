@@ -8,7 +8,7 @@ const _isDevTools = Taro.getSystemInfoSync().platform === 'devtools'
 
 const _DEV_BASE_URL = _isDevTools
   ? 'http://127.0.0.1:3001/v1'       // 开发者工具（模拟器）走本机
-  : 'http://10.6.1.89:3001/v1'       // 真机走 Mac 局域网 IP
+  : 'http://192.168.1.3:3001/v1'       // 真机走 Mac 局域网 IP
 
 export const APP_CONFIG = {
   // 后端 API 地址：开发环境自动区分模拟器/真机，上线替换为正式域名

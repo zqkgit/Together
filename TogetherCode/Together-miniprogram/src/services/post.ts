@@ -131,7 +131,7 @@ export function unlikeComment(postId: string, commentId: string): Promise<void> 
 
 /** 删除评论 */
 export function deleteComment(commentId: string): Promise<void> {
-  return request({ url: `/comments/${commentId}`, method: "DELETE" });
+  return request({ url: `/posts/comments/${commentId}`, method: "DELETE" });
 }
 
 /** 回复评论（parent_id 可选，不传为根评论） */

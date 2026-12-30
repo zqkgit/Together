@@ -4,7 +4,7 @@
 //
 //  极光推送（JPush）统一封装：
 //  1. App 启动时初始化极光 + 注册 APNs（AppKey 未配置时整体跳过，不影响开发环境）
-//  2. 拿到极光 registrationID 后，登录态存在则自动上报 /v1/message/devices
+//  2. 拿到极光 registrationID 后，登录态存在则自动上报 /v1/messages/devices
 //  3. 登录/注册成功（TokenManager.save）后再次触发上报（幂等，后端同 registration_id 复用）
 //  未配置 JPush 时 App 内消息仍走 WebSocket 实时通道 + 轮询兜底。
 //
@@ -82,7 +82,7 @@ final class PushManager: NSObject {
         guard isEnabled, let rid = registrationID, !rid.isEmpty else { return }
         // 退出登录时 token 即将被清空，先捕获再用独立请求发送
         guard let token = TokenManager.shared.accessToken else { return }
-        let url = APIConfig.baseURL + "/message/devices"
+        let url = APIConfig.baseURL + "/messages/devices"
         let headers: HTTPHeaders = [
             "Authorization": "Bearer \(token)",
             "Accept": "application/json"

@@ -53,6 +53,7 @@ function getWeekRange(week) {
  * 校验孩子归属，返回孩子（家长视角）
  */
 async function ensureChildOwnership(childId, parentUserId) {
+  if (!childId || String(childId).trim() === "") return null;
   const child = await Child.findOne({
     where: { child_id: childId, parent_user_id: parentUserId }
   });
@@ -303,6 +304,9 @@ function normalizeTimetableItem(item) {
  * 孩子已购课程（余额 status 1/2）对应课程的本周排课
  */
 async function getChildTimetable(userId, query = {}) {
+  if (!query.child_id || String(query.child_id).trim() === "") {
+    return { error: { status: 400, message: "缺少 child_id" } };
+  }
   const child = await ensureChildOwnership(query.child_id, userId);
   if (!child) {
     return { error: { status: 404, message: "孩子不存在" } };
@@ -577,6 +581,9 @@ async function getMyCourses(userId, query = {}) {
  * 需 child_id + course_id
  */
 async function getCourseSchedules(userId, query = {}) {
+  if (!query.child_id || String(query.child_id).trim() === "") {
+    return { error: { status: 400, message: "缺少 child_id" } };
+  }
   const child = await ensureChildOwnership(query.child_id, userId);
   if (!child) {
     return { error: { status: 404, message: "孩子不存在" } };

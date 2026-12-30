@@ -1,39 +1,54 @@
 # 艺启 YIQI（Together）· 项目长期记忆
 
-> 儿童艺术教育平台。四端 + 单一 Node 后端。仓库根：`/Users/shide/Desktop/qzCode/Together`
-> 最后更新：2026-09-22
+> 儿童艺术教育平台。五端 + 单一 Node 后端。仓库根：`/Users/zhouqinkai/Developer/Together`
+> 最后更新：2026-12-25
 
 ## 一、仓库布局（注意：iOS 有两套目录）
 
 ```
 Together/
-├── 配置清单.md                 # 上线前必填配置（以此为准）
+├── 配置清单.md                 # 上线前必填配置
+├── backup_*.sql / delete_seed_data_20260928.sql  # 测试数据清理备份
 ├── TogetherCode/
-│   ├── Together_api/          # 后端（唯一业务中心）★
-│   ├── Together_ios/Together_ios/   # ✅ iOS 真实源码（外层 Together/ 是旧空骨架，忽略）
+│   ├── Together_api/          # 后端（唯一业务中心）★ 源码在 src/
+│   ├── Together_ios/Together_ios/   # ✅ iOS 真实源码（外层 Together_ios/ 是工程容器）
+│   ├── Together_android/      # ✅ Android 已全量实现（Kotlin + Compose，128 kt / 143 文件）
 │   ├── Together-miniprogram/  # 小程序（Taro + React 语法）
 │   ├── Together_admin-web/    # Web 管理端（Vue3 + Vite + Element Plus）
-│   └── Together_android/、Together-harmony/  # 仅 README/docs，未启动
-├── TogetherPr/                # 设计资产（HTML 原型 + 设计系统）
-└── TogetherUI/                # 空
+│   └── 线下资金模式改造方案.md、上线配置清单.md、ios-app-规划.md、ios-app-ui-规划.md
+├── TogetherPr/                # 设计资产（HTML 原型 + 设计系统 + 8屏设计评审）
+└── .joycode/、.workbuddy/      # 项目数据，勿删
 ```
 
 | 端 | 技术栈 | 定位 |
 |---|---|---|
 | 后端 | Node 18+ / Express 5 / Sequelize / MySQL 8.4 / Redis 7 / ws | `/v1`（App+小程序）、`/admin`（平台）、`/studio`（工作室后台） |
 | iOS | Swift 6 / UIKit / CocoaPods / iOS 15+ | **全功能主端**，家长+老师+工作室三角色 |
-| 小程序 | Taro + TS | 轻量获客：课程浏览/报名支付/分享落地 |
+| Android | Kotlin / Jetpack Compose / MVVM / Retrofit / DataStore / Navigation Compose | 与 iOS 模块对齐的全功能端（`docs/android-native-plan.md`）；最新提交 2026-10-15 补 `PushManager.kt` |
+| 小程序 | Taro + TS | 轻量获客：课程浏览/报名/凭证/分享落地 |
 | Web | Vue3 + Vite + Element Plus + Pinia | B 端：工作室经营后台 + 平台治理 |
 
-- 交易闭环（浏览→支付→课时到账）iOS 与小程序共用 `/v1`；**内容社交只在 iOS，B 端经营与治理只在 Web**
-- 分销：iOS 发帖/课程 → 小程序码 → 小程序落地 → 引导下载 iOS
+- 报名闭环（浏览→报名→待收款→线下付款凭证→工作室确认→课时到账）iOS / Android / 小程序共用 `/v1`
+- 分销：发帖/课程 → 小程序码 → 小程序落地 → 引导下载 App
+
+## 一·五、线下资金模式（定稿，最高优先级）
+
+- **唯一口径**：`TogetherCode/线下资金模式改造方案.md`（2026-09-22 定稿，8 条决策锁定）。产品定位 **SaaS 课时 & 学员档案工具**，平台全程不碰学费资金：App 内不支付、不唤起付款、不展示收款码；学费/退款/佣金全线下结算，系统只做「台账 + 凭证 + 双方手动确认」
+- 八条决策：① 订单来源 A（家长自助报名）+ B（工作室 Web 手动建单，仅限联系人库孩子）并存；② 无部分收款，订单 `0待收款/1已收款/2已取消`；③ 线上转账必须传凭证图，现金免凭证；④ 佣金由工作室审核+线下打款+传凭证，推广人按工作室分别申请/确认；⑤ 待收款单不自动取消；⑥ 无任何自动确认，凭证永久保留；⑦ 旧在线支付代码**物理删除**（保留 `wxCodeService` 登录与小程序码；Wallet 仅作佣金台账）；⑧ SaaS 订阅仅预留字段/菜单
+- 表与状态：`orders.status 0/1/2`、`payments.status 0待确认/1已确认/2已驳回`（`voucher_images` JSON）、`refunds.status 0待审/1待家长确认/2驳回/3已退款`（**家长点「确认收到」才扣课时**）、`withdrawals.status 1申请/2待确认/3已到账/4驳回`、`commission_records.status 1待结算/2已到账`
+- ⚠️ 金额单位：orders / payments / refunds 用**分**；wallet / withdrawal / commission_record 用**元**
+- 红线文案：不用「立即支付/去付款/充值/收款码」，改「我要报名/线下付款/上传付款凭证/确认收款/确认收到」；协议写明仅软件工具、不代收代付
+- **实际落地进度已超前于方案文档中的进度表**：四端均已有凭证与去支付化代码（后端 `routes/order.js`、`studioOrder.js`；iOS `PaymentVoucherViewController.swift`；Android `PaymentVoucherScreen.kt`；小程序 `packageOrder/pages/payment-voucher`；Web `views/studio/orders`）。⚠️ 根目录 `配置清单.md` 与 `TogetherCode/上线配置清单.md` 仍保留微信支付条目，与定稿冲突，以改造方案为准
 
 ## 二、后端约定
 
 - 启动：`docker compose up -d --build` → `http://localhost:3001/v1/health`（容器内 3000）；源码 volume 挂载 + nodemon 自动重启；容器启动跑 migration + `db:seed:demo`
+- ⚠️ **模型与迁移漂移（2026-12-25 修复）**：全新 volume 初始化时 `db:seed:demo` 报 `Unknown column 'pay_password_hash'/'signature'`，实际缺 `course_lessons` 整表 + 14 列（多为线下资金模式改造时改了模型未补 migration）。已新增兜底迁移 `src/migrations/20261013100002-sync-models-to-schema.js`（非 production 时 `require("../models").sequelize.sync({ alter: true })`），`docker compose down -v && docker compose up -d --build` 已验证一键通过、`Demo seed completed`。后续应为这些字段补正式 migration 并物理清理废弃的 `pay_password_hash` / `POST /v1/me/pay-password` 链路
+- 注：全新 seed 后演示家长 `13800000000` 的 `roles=[1]`（仅家长，不再是旧记忆的 [1,2,3]）；工作室角色需走入驻审核或单独补数据
 - 响应统一 `ok()/fail(res, httpStatus, code, msg)`
 - 路由角色边界：`/admin/*` 平台后台令牌；`/studio/*` 工作室后台令牌；`/v1/teacher/*` 老师 App；`/v1/children|orders|leave` 家长 App；`/v1/studio/*` 工作室 App（JWT）
-- 演示账号：家长 `13800000000/123456`（兼老师+工作室 roles=[1,2,3]）、平台 `platform_admin/123456`、工作室后台 `studio_owner_1/123456`；验证码固定 `123456`
+- Docker compose MySQL：`root/123456`、库 `together`（旧记忆 `769701` 已失效）。演示账号（全新 seed 后）：家长+工作室 `13800000000/123456`（roles=[1,3]）、老师 `13800000004`、平台 `platform_admin/123456`、工作室后台 `studio_owner_1/123456` 或 `13800000000/123456`（兰亭书画）；App 验证码固定 **`1234`**（`authStore.js:145`）
+- 线下资金模式枚举 `PAY_METHODS = cash|wechat|alipay|bank|qrcode|other`（无 `transfer`）；退款 `approve` 必须同时传 `refund_method` 与线上方式凭证，家长点「确认收到」后才扣课时
 - 取 App 端 token：`POST /v1/auth/login-password` → `POST /v1/auth/role/switch {role:3}` 拿新 `access_token`
 - 接口加密：RSA-OAEP 换会话密钥 + AES-256-GCM（头 `X-Enc-Key/Nonce/Timestamp`，±5min）；GET 参数、上传、WS 豁免；四端已全接，上线只需开关置 true。密钥 `config/api_enc_*.pem` 已 gitignore，严禁提交
 - 上线前必填项见仓库根 `配置清单.md`（后端 `.env`、小程序 `src/config.ts`、iOS `App/APIConfig.swift`、Web `.env.production`、微信公众平台白名单/模板）
@@ -99,6 +114,7 @@ Together/
 
 ## 九、注意
 
-- git 提交信息统一为 "update"
+- git 提交信息统一为 "update"；截至 2026-12-25 HEAD = `97f22c4`（2026-10-15，Android `PushManager.kt`），工作区干净
 - 沙箱 Bash 里 `grep` 常返回空 → 改用 Grep 工具；查 MySQL 中文需 `--default-character-set=utf8mb4`
+- 后端入口在 `Together_api/src/server.js`（不是根目录 `routes/`）
 - 仍存缺陷：`uploadPhotosIfNeeded` 失败静默返回空数组 → 提交被"请至少上传1张照片"拦截却无真实原因

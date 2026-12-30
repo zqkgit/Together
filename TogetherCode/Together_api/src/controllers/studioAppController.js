@@ -30,6 +30,12 @@ const {
 } = require("../services/commissionService");
 
 const {
+  getStudioFinance,
+  listStudioAccounts,
+  upsertStudioAccount
+} = require("../services/studioGovernanceService");
+
+const {
   listStudioOrders,
   getStudioOrderDetail,
   confirmStudioPayment,
@@ -473,6 +479,56 @@ async function postStudioOrderCancelHandler(req, res) {
   }
 }
 
+/**
+ * GET /v1/studio/finance · 工作室 App 端收益中心（财务对账）
+ * 与 Web /studio/finance 共用同一服务，studio_id 由 App 登录用户解析，不接受客户端传入
+ */
+async function getStudioFinanceHandler(req, res) {
+  try {
+    const studioId = await resolveStudioId(req.user.userId);
+    if (!studioId) {
+      return fail(res, 404, 40480, "Studio not found");
+    }
+    return ok(res, await getStudioFinance(studioId, req.query));
+  } catch (error) {
+    return fail(res, 500, 50000, error.message || "Internal server error");
+  }
+}
+
+/**
+ * GET /v1/studio/accounts · 工作室 App 端结算账户列表
+ */
+async function getStudioAccountsHandler(req, res) {
+  try {
+    const studioId = await resolveStudioId(req.user.userId);
+    if (!studioId) {
+      return fail(res, 404, 40480, "Studio not found");
+    }
+    return ok(res, await listStudioAccounts(studioId));
+  } catch (error) {
+    return fail(res, 500, 50000, error.message || "Internal server error");
+  }
+}
+
+/**
+ * POST /v1/studio/accounts · 工作室 App 端绑定/更新结算账户
+ */
+async function postStudioAccountHandler(req, res) {
+  try {
+    const studioId = await resolveStudioId(req.user.userId);
+    if (!studioId) {
+      return fail(res, 404, 40480, "Studio not found");
+    }
+    const result = await upsertStudioAccount(studioId, req.body);
+    if (result?.error) {
+      return fail(res, result.error.status || 400, 40080, result.error.message);
+    }
+    return ok(res, result.data, result.message || "结算账户已保存");
+  } catch (error) {
+    return fail(res, 500, 50000, error.message || "Internal server error");
+  }
+}
+
 module.exports = {
   getStudioMineHandler,
   getStudioOverviewHandler,
@@ -495,5 +551,8 @@ module.exports = {
   getStudioOrderDetailHandler,
   postStudioPaymentConfirmHandler,
   postStudioPaymentRejectHandler,
-  postStudioOrderCancelHandler
+  postStudioOrderCancelHandler,
+  getStudioFinanceHandler,
+  getStudioAccountsHandler,
+  postStudioAccountHandler
 };

@@ -3,7 +3,7 @@
  *
  * 背景：演示账号（13800000000）的主理工作室是运行时注册的，bootstrap-demo 不会为它造经营数据，
  *      导致 App 的「经营概览」页全为 0，无法验证页面。本脚本按需为该工作室补齐：
- *      课程 / 入驻教师 / 学员订单 / 在读课时 / 待审核退款 / 待结算结算单 / 钱包余额 / 分销返利。
+ *      课程 / 班级与本周排课 / 入驻教师 / 学员订单 / 在读课时 / 待审核退款 / 待结算结算单 / 钱包余额 / 分销返利。
  *
  * 执行：npm run db:seed:overview（或 node src/seeders/studio-overview-demo.js）
  */
@@ -19,6 +19,8 @@ const {
   TeacherStudioBinding,
   Course,
   CoursePackage,
+  Class,
+  Schedule,
   Order,
   OrderItem,
   Payment,
@@ -314,6 +316,94 @@ async function main() {
     teachers.push(teacher);
   }
 
+  // ---------- 2.5 班级与本周排课（Web 班级/排课/考勤页 + 家长报名选班） ----------
+  const classSeed = [
+    { name: "周二创意启蒙班", weekday: 2, time: "18:30" },
+    { name: "周六水墨书法班", weekday: 6, time: "09:30" },
+    { name: "周日手作主题班", weekday: 7, time: "14:00" }
+  ];
+  const monday = now.subtract((now.day() + 6) % 7, "day").startOf("day");
+  const classes = [];
+  for (let i = 0; i < courses.length; i += 1) {
+    const course = courses[i];
+    const teacher = teachers[i % teachers.length];
+    const rule = classSeed[i] || { name: `${course.title}班`, weekday: 3, time: "18:30" };
+    const [cls] = await Class.findOrCreate({
+      where: { course_id: course.course_id, name: rule.name },
+      defaults: {
+        class_id: generateId(),
+        course_id: course.course_id,
+        teacher_id: teacher.teacher_id,
+        name: rule.name,
+        schedule_rule: { weekday: [rule.weekday], time: rule.time },
+        start_date: now.startOf("month").format("YYYY-MM-DD"),
+        end_date: now.add(3, "month").endOf("month").format("YYYY-MM-DD"),
+        capacity: course.class_size || 12,
+        enrolled: 0
+      }
+    });
+    classes.push(cls);
+
+    const lessonDate = monday.add(rule.weekday - 1, "day").format("YYYY-MM-DD");
+    const [startHour, startMin] = rule.time.split(":").map(Number);
+    const endHour = startHour + 1;
+    await Schedule.findOrCreate({
+      where: { class_id: cls.class_id, lesson_date: lessonDate, start_time: rule.time },
+      defaults: {
+        schedule_id: generateId(),
+        studio_id: studioId,
+        class_id: cls.class_id,
+        course_id: course.course_id,
+        teacher_id: teacher.teacher_id,
+        lesson_date: lessonDate,
+        start_time: rule.time,
+        end_time: `${String(endHour).padStart(2, "0")}:${String(startMin).padStart(2, "0")}`,
+        location: studio.address || "工作室教室",
+        status: 0,
+        lesson_no: 1
+      }
+    });
+  }
+
+  // 其他种子脚本创建的在售课程（如水彩进阶小班课）也补一个班，保证家长端每门在售课都可报名
+  const allOnSaleCourses = await Course.findAll({ where: { studio_id: studioId, status: 1 } });
+  const coveredCourseIds = new Set(classes.map((c) => String(c.course_id)));
+  for (const course of allOnSaleCourses) {
+    if (coveredCourseIds.has(String(course.course_id))) continue;
+    const [cls] = await Class.findOrCreate({
+      where: { course_id: course.course_id },
+      defaults: {
+        class_id: generateId(),
+        course_id: course.course_id,
+        teacher_id: teachers[0].teacher_id,
+        name: `${course.title}精品班`,
+        schedule_rule: { weekday: [4], time: "18:30" },
+        start_date: now.startOf("month").format("YYYY-MM-DD"),
+        end_date: now.add(3, "month").endOf("month").format("YYYY-MM-DD"),
+        capacity: course.class_size || 12,
+        enrolled: 0
+      }
+    });
+    classes.push(cls);
+    const lessonDate = monday.add(3, "day").format("YYYY-MM-DD");
+    await Schedule.findOrCreate({
+      where: { class_id: cls.class_id, lesson_date: lessonDate, start_time: "18:30" },
+      defaults: {
+        schedule_id: generateId(),
+        studio_id: studioId,
+        class_id: cls.class_id,
+        course_id: course.course_id,
+        teacher_id: teachers[0].teacher_id,
+        lesson_date: lessonDate,
+        start_time: "18:30",
+        end_time: "20:00",
+        location: studio.address || "工作室教室",
+        status: 0,
+        lesson_no: 1
+      }
+    });
+  }
+
   // ---------- 3. 学员与订单 ----------
   const studentSeed = [
     { phone: "13900000011", nickname: "小满妈妈", child: "小满", gender: 2 },
@@ -481,6 +571,7 @@ async function main() {
     studio: studio.name,
     courses: courses.length,
     onlineCourses: courses.filter((c) => Number(c.status) === 1).length,
+    classes: classes.length,
     teachers: teachers.length,
     students: students.length,
     orders: orders.length,

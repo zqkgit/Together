@@ -44,7 +44,10 @@ const {
   getStudioOrderDetailHandler,
   postStudioPaymentConfirmHandler,
   postStudioPaymentRejectHandler,
-  postStudioOrderCancelHandler
+  postStudioOrderCancelHandler,
+  getStudioFinanceHandler,
+  getStudioAccountsHandler,
+  postStudioAccountHandler
 } = require("../controllers/studioAppController");
 
 const router = express.Router();
@@ -54,6 +57,11 @@ router.use(requireAuth, requireRole(3));
 
 router.get("/mine", getStudioMineHandler);
 router.get("/overview", getStudioOverviewHandler);
+
+// 收益中心与结算账户（与 Web /studio/finance|accounts 共用服务，studio_id 由登录用户解析）
+router.get("/finance", getStudioFinanceHandler);
+router.get("/accounts", getStudioAccountsHandler);
+router.post("/accounts", postStudioAccountHandler);
 
 // 退款审核：列表 + 审核（通过 / 驳回留言 / 确认打款）
 router.get("/refunds", studioListRefundValidators, validateRequest, getStudioRefundsHandler);

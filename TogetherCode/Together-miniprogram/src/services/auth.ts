@@ -58,7 +58,7 @@ export function updateProfile(data: {
   city?: string | null;
   signature?: string | null;
 }): Promise<{ user: AuthUser }> {
-  return request({ url: "/auth/profile", method: "PATCH", data });
+  return request({ url: "/me/profile", method: "PUT", data });
 }
 
 /** 修改登录密码（验证码模式） */
@@ -83,5 +83,5 @@ export function deactivateAccount(code: string): Promise<void> {
 
 /** 发送安全验证码（用于换绑手机号、注销账号等场景） */
 export function sendSmsCode(phone: string): Promise<{ expires_in?: number }> {
-  return request({ url: "/auth/send-sms-code", method: "POST", data: { phone } });
+  return request({ url: "/auth/send-code", method: "POST", data: { phone } });
 }
