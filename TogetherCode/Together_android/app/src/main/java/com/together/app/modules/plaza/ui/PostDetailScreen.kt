@@ -615,7 +615,7 @@ private fun CommentRowItem(
                 modifier = Modifier.clickable(onClick = onLike)
             ) {
                 Icon(
-                    imageVector = if (comment.isLiked == true) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
+                    painter = if (comment.isLiked == true) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
                     contentDescription = null,
                     tint = if (comment.isLiked == true) AppColors.Clay else AppColors.Muted,
                     modifier = Modifier.size(14.dp)
@@ -760,7 +760,7 @@ private fun PostBottomBar(
                 modifier = Modifier.clickable(onClick = onLike)
             ) {
                 Icon(
-                    imageVector = if (isLiked) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
+                    painter = if (isLiked) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
                     contentDescription = "点赞",
                     tint = if (isLiked) AppColors.Clay else AppColors.Muted,
                     modifier = Modifier.size(22.dp)
@@ -776,7 +776,7 @@ private fun PostBottomBar(
             Spacer(Modifier.width(AppDimens.M))
             // 收藏
             Icon(
-                imageVector = if (isFavorite) KubaiIcons.painter("bookmark") else KubaiIcons.painter("bookmark"),
+                painter = if (isFavorite) KubaiIcons.painter("bookmark") else KubaiIcons.painter("bookmark"),
                 contentDescription = "收藏",
                 tint = if (isFavorite) AppColors.Brand else AppColors.Muted,
                 modifier = Modifier.size(22.dp).clickable(onClick = onFavorite)

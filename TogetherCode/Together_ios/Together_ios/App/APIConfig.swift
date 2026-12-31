@@ -18,7 +18,7 @@ enum AppEnvironment {
             return "http://127.0.0.1:3001"
             #else
             // 真机走 Mac 局域网 IP（换网络后需更新为当前 Mac IP；当前网络 192.168.1.x）
-            return "http://192.168.1.3:3001"
+            return "http://192.168.1.15:3001"
             #endif
         case .staging:
             return "https://staging-api.example.com"

@@ -29,7 +29,7 @@ object ApiConfig {
 
     // 真机走 Mac 局域网 IP（换网络后需更新；当前网络 192.168.1.x）
     val hostBaseUrl: String
-        get() = customBaseUrl ?: if (isEmulator) "http://10.0.2.2:3001" else "http://192.168.1.3:3001"
+        get() = customBaseUrl ?: if (isEmulator) "http://10.0.2.2:3001" else "http://192.168.1.15:3001"
 
     val baseUrl: String
         get() = hostBaseUrl + API_PREFIX + "/"

@@ -219,7 +219,7 @@ fun LoginScreen(
                 modifier = Modifier.padding(bottom = 32.dp)
             ) {
                 Icon(
-                    imageVector = if (agreed) KubaiIcons.painter("circle-check") else KubaiIcons.painter("circle"),
+                    painter = if (agreed) KubaiIcons.painter("circle-check") else KubaiIcons.painter("circle"),
                     contentDescription = "同意协议",
                     tint = AppColors.Brand,
                     modifier = Modifier

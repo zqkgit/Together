@@ -328,7 +328,7 @@ private fun TagRetryView(empty: Boolean, onRetry: () -> Unit) {
         verticalArrangement = Arrangement.Center
     ) {
         Icon(
-            imageVector = if (empty) KubaiIcons.painter("store") else KubaiIcons.painter("wifi-off"),
+            painter = if (empty) KubaiIcons.painter("store") else KubaiIcons.painter("wifi-off"),
             contentDescription = null,
             tint = AppColors.Muted,
             modifier = Modifier.size(46.dp)

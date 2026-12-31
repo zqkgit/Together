@@ -283,7 +283,7 @@ fun WorkCard(item: PostItem, onClick: () -> Unit) {
                 )
                 Spacer(Modifier.width(AppDimens.Xs))
                 Icon(
-                    imageVector = if (item.isLiked == true) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
+                    painter = if (item.isLiked == true) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
                     contentDescription = null,
                     tint = if (item.isLiked == true) AppColors.Clay else AppColors.Muted,
                     modifier = Modifier.size(12.dp)

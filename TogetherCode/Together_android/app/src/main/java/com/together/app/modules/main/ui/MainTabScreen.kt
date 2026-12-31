@@ -151,11 +151,12 @@ fun MainTabScreen(
             3 -> TabItem("概览", "home")
             else -> TabItem("首页", "home")
         }
+        // 图标严格对齐 iOS MainTabBarController（ki_home / ki_layout_grid / ki_circle_plus / ki_bell / ki_user）
         listOf(
             firstTab,
-            TabItem("广场", "compass"),
-            TabItem("发布", "plus"),  // 中间大加号
-            TabItem("消息", "mail"),
+            TabItem("广场", "layout-grid"),
+            TabItem("发布", "circle-plus"),
+            TabItem("消息", "bell"),
             TabItem("我的", "user")
         )
     }
@@ -234,42 +235,35 @@ fun MainTabScreen(
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .height(64.dp)
-                .background(AppColors.Surface),
+                .background(AppColors.Bg),
             verticalAlignment = Alignment.CenterVertically
         ) {
             tabs.forEachIndexed { index, tab ->
                 if (index == 2) {
-                    // 中间大加号
+                    // 中间发布：对齐 iOS makeCenterTab —— 线条 circle-plus 图标，无标签，上移 2dp
+                    val selected = selectedTab == index
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .fillMaxWidth(),
+                            .fillMaxWidth()
+                            .clickable {
+                                // 对齐 iOS：老师先选发布类型；家长/工作室直接发孩子作品
+                                if (role == 2) {
+                                    showPublishTypeDialog = true
+                                } else {
+                                    onPublish(role, 2)
+                                }
+                            },
                         contentAlignment = Alignment.Center
                     ) {
-                        Box(
+                        Icon(
+                            KubaiIcons.painter("circle-plus"),
+                            contentDescription = "发布",
+                            tint = if (selected) AppColors.Brand else AppColors.Muted,
                             modifier = Modifier
-                                .offset(y = (-14).dp)
-                                .size(48.dp)
-                                .shadow(elevation = 6.dp, shape = CircleShape)
-                                .clip(CircleShape)
-                                .background(AppColors.Brand)
-                                .clickable {
-                                    // 对齐 iOS：老师先选发布类型；家长/工作室直接发孩子作品
-                                    if (role == 2) {
-                                        showPublishTypeDialog = true
-                                    } else {
-                                        onPublish(role, 2)
-                                    }
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                KubaiIcons.painter("plus"),
-                                contentDescription = "发布",
-                                tint = Color.White,
-                                modifier = Modifier.size(28.dp)
-                            )
-                        }
+                                .offset(y = (-2).dp)
+                                .size(24.dp)
+                        )
                     }
                 } else {
                     // 普通 tab
@@ -321,15 +315,7 @@ fun MainTabScreen(
             }
         }
 
-        // TabBar 顶部分割线
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 64.dp)
-                .fillMaxWidth()
-                .height(0.5.dp)
-                .background(AppColors.Line)
-        )
+        // TabBar 顶部分割线：iOS 侧 shadowColor 为 clear，这里保持一致不画线
 
         // 老师发布类型选择（对齐 iOS ThemeActionSheet："孩子作品" / "老师作品"）
         if (showPublishTypeDialog) {

@@ -479,7 +479,7 @@ private fun FeedCard(item: PostItem, onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = if (item.isLiked == true) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
+                painter = if (item.isLiked == true) KubaiIcons.painter("heart") else KubaiIcons.painter("heart"),
                 contentDescription = null,
                 tint = AppColors.Muted,
                 modifier = Modifier.size(14.dp)

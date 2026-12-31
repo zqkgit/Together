@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -186,20 +187,26 @@ fun TogetherAvatar(
                 .clip(RoundedCornerShape(AppDimens.RadiusAvatar))
         )
     } else {
-        // 昵称首字占位头像
-        val (main, _) = AppColors.colorPairForSeed(name)
+        // 昵称首字占位头像（严格对齐 iOS AvatarPlaceholderView：
+        // 首字符 unicode 奇偶决定松绿 / 木色双色 45° 渐变，圆角 = size * 0.28）
+        val code = name.firstOrNull()?.code ?: 0
+        val colors = if (code % 2 == 0) {
+            listOf(Color(0xFFD8B97A), Color(0xFFB9913F)) // 木色
+        } else {
+            listOf(Color(0xFF9CC07B), Color(0xFF3D7A5E)) // 松绿
+        }
         Box(
             modifier = modifier
                 .size(size)
-                .clip(RoundedCornerShape(AppDimens.RadiusAvatar))
-                .background(main),
+                .clip(RoundedCornerShape((size.value * 0.28f).dp))
+                .background(Brush.linearGradient(colors)),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = name.firstOrNull()?.toString() ?: "?",
                 color = Color.White,
-                fontSize = (size.value / 2.2).sp,
-                fontWeight = FontWeight.Bold
+                fontSize = (size.value * 0.4f).sp,
+                fontWeight = FontWeight.SemiBold
             )
         }
     }

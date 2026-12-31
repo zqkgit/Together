@@ -1,43 +1,54 @@
 package com.together.app.modules.home.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import com.together.app.core.component.AppPullRefreshBox
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import com.together.app.core.component.AppPullRefreshBox
 import com.together.app.core.component.LoadingView
 import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.component.resolveImageUrl
@@ -48,13 +59,28 @@ import com.together.app.core.model.ChildItem
 import com.together.app.core.model.CourseItem
 import com.together.app.core.model.PostItem
 import com.together.app.core.model.StudioItem
+import com.together.app.core.model.shortRelativeTime
 import com.together.app.modules.home.HomeViewModel
 import java.time.LocalTime
 
 /**
- * 首页（对齐 iOS HomeViewController / PR 设计图 #parentHome）
- * 分区：顶部渐变(搜索+Hero) / 公告 / 为你推荐 / 附近热门工作室 / 老师动态
+ * 首页（严格对齐 iOS HomeViewController / HomeCardViews）
+ *
+ * 结构：
+ * - 顶部 360dp 纵向渐变（brand → brandLight → bg），渐变从屏幕顶部铺开
+ * - 搜索栏固定在渐变上（safeArea + 12），不随列表滚动
+ * - 列表：Hero(问候+孩子卡) / 公告 / 为你推荐 / 附近热门工作室 / 老师动态
  */
+
+private val HomeCardShape = RoundedCornerShape(AppDimens.RadiusCard)
+
+/** iOS 卡片统一外观：白底 + 1pt line 描边 + 暖阴影 */
+private fun Modifier.yiqiCard(): Modifier = this
+    .shadow(elevation = 4.dp, shape = HomeCardShape)
+    .clip(HomeCardShape)
+    .background(AppColors.Surface)
+    .border(1.dp, AppColors.Line, HomeCardShape)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
@@ -79,151 +105,164 @@ fun HomeScreen(
     val data = uiState.data
 
     Box(modifier = Modifier.fillMaxSize().background(AppColors.Bg)) {
-        AppPullRefreshBox(
-            isRefreshing = uiState.loading,
-            onRefresh = { viewModel.refresh() },
-            modifier = Modifier.fillMaxSize()
-        ) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 80.dp)
-        ) {
-            // Hero 区（渐变背景 + 问候 + 孩子）
-            item {
-                HomeHeroSection(
-                    nickname = uiState.nickname,
-                    children = data.children,
-                    onChildClick = onChildClick,
-                    onAddChild = onAddChild,
-                    onSearch = onSearch
+        // 顶部渐变（对齐 iOS gradientView：360pt，locations [0, 0.7, 1]）
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(360.dp)
+                .background(
+                    Brush.verticalGradient(
+                        0f to AppColors.Brand,
+                        0.7f to AppColors.BrandLight,
+                        1f to AppColors.Bg
+                    )
+                )
+        )
+
+        Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
+            // 导航栏标题（对齐 iOS：透明导航栏 + 白色「主页」17 semibold 居中）
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(44.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "主页",
+                    color = Color.White,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.SemiBold
                 )
             }
+            // 搜索栏（固定，不随列表滚动；距导航栏 12）
+            Spacer(modifier = Modifier.height(AppDimens.M))
+            HomeSearchBar(onSearch = onSearch)
 
-            // 公告条
-            if (data.announcements.isNotEmpty()) {
-                item {
-                    HomeNoticeBar(title = data.announcements.first().title)
+            AppPullRefreshBox(
+                isRefreshing = uiState.loading,
+                onRefresh = { viewModel.refresh() },
+                modifier = Modifier.fillMaxSize()
+            ) {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(bottom = 120.dp)
+                ) {
+                    item {
+                        HomeHeroSection(
+                            nickname = uiState.nickname,
+                            children = data.children,
+                            onChildClick = onChildClick,
+                            onAddChild = onAddChild
+                        )
+                    }
+
+                    if (data.announcements.isNotEmpty()) {
+                        item { HomeNoticeBar(title = data.announcements.first().title) }
+                    }
+
+                    if (data.courses.isNotEmpty()) {
+                        item { HomeSectionTitle(title = "为你推荐", moreText = "全部", onMore = onAllCourses) }
+                        item { HomeCourseRow(courses = data.courses, onCourseClick = onCourseClick) }
+                    }
+
+                    if (data.studios.isNotEmpty()) {
+                        item { HomeSectionTitle(title = "附近热门工作室", moreText = "更多", onMore = onAllStudios) }
+                        items(data.studios.size) { index ->
+                            HomeStudioRow(
+                                item = data.studios[index],
+                                onClick = { onStudioClick(data.studios[index]) }
+                            )
+                        }
+                    }
+
+                    if (data.posts.isNotEmpty()) {
+                        item { HomeSectionTitle(title = "老师动态", moreText = "更多", onMore = onAllPosts) }
+                        items(data.posts.size) { index ->
+                            HomePostCard(
+                                item = data.posts[index],
+                                onClick = { onPostClick(data.posts[index]) }
+                            )
+                        }
+                    }
                 }
             }
-
-            // 为你推荐
-            if (data.courses.isNotEmpty()) {
-                item {
-                    HomeSectionTitle(title = "为你推荐", moreText = "全部", onMore = onAllCourses)
-                }
-                item {
-                    HomeCourseRow(courses = data.courses, onCourseClick = onCourseClick)
-                }
-            }
-
-            // 附近热门工作室
-            if (data.studios.isNotEmpty()) {
-                item {
-                    HomeSectionTitle(title = "附近热门工作室", moreText = "更多", onMore = onAllStudios)
-                }
-                items(data.studios.size) { index ->
-                    HomeStudioRow(item = data.studios[index], onClick = { onStudioClick(data.studios[index]) })
-                }
-            }
-
-            // 老师动态
-            if (data.posts.isNotEmpty()) {
-                item {
-                    HomeSectionTitle(title = "老师动态", moreText = "更多", onMore = onAllPosts)
-                }
-                items(data.posts.size) { index ->
-                    HomePostCard(item = data.posts[index], onClick = { onPostClick(data.posts[index]) })
-                }
-            }
-        }
         }
     }
 }
 
-// MARK: - Hero 区
+// MARK: - 搜索栏（对齐 iOS HomeSearchBar：高 44 / 白 15% / 圆角 14）
+
+@Composable
+private fun HomeSearchBar(onSearch: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = AppDimens.M)
+            .height(44.dp)
+            .clip(RoundedCornerShape(AppDimens.RadiusInput))
+            .background(Color.White.copy(alpha = 0.15f))
+            .clickable { onSearch() }
+            .padding(horizontal = AppDimens.M),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = KubaiIcons.painter("search"),
+            contentDescription = null,
+            tint = Color.White.copy(alpha = 0.7f),
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(modifier = Modifier.width(AppDimens.S))
+        Text(
+            text = "搜索课程、工作室、作品",
+            color = Color.White.copy(alpha = 0.6f),
+            fontSize = 14.sp
+        )
+    }
+}
+
+// MARK: - Hero（问候语 + 孩子进度卡）
 
 @Composable
 private fun HomeHeroSection(
     nickname: String,
     children: List<ChildItem>,
-    onChildClick: (ChildItem) -> Unit = {},
-    onAddChild: () -> Unit,
-    onSearch: () -> Unit = {}
+    onChildClick: (ChildItem) -> Unit,
+    onAddChild: () -> Unit
 ) {
-    // 渐变背景：Brand → BrandLight → Bg
-    val gradient = Brush.verticalGradient(
-        colors = listOf(AppColors.Brand, AppColors.BrandLight, AppColors.Bg),
-        startY = 0f,
-        endY = 800f
-    )
+    val name = nickname.ifEmpty { "家长" }
+    val greeting = when (LocalTime.now().hour) {
+        in 5..11 -> "早上好"
+        in 12..17 -> "下午好"
+        else -> "晚上好"
+    }
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(gradient)
-            .statusBarsPadding()
-            .padding(horizontal = AppDimens.L)
-            .padding(top = AppDimens.S, bottom = AppDimens.L)
+            .padding(horizontal = AppDimens.M)
     ) {
-        // 搜索栏
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(AppDimens.RadiusInput))
-                .background(Color.White.copy(alpha = 0.15f))
-                .clickable { onSearch() }
-                .padding(horizontal = AppDimens.M, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(KubaiIcons.painter("search"), contentDescription = null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(16.dp))
-            Spacer(modifier = Modifier.width(AppDimens.S))
-            Text("搜索课程、工作室、作品", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp)
-        }
-
+        // 问候语（顶部 16）
         Spacer(modifier = Modifier.height(AppDimens.L))
-
-        // 问候语
-        val name = nickname.ifEmpty { "家长" }
-        val greeting = when (LocalTime.now().hour) {
-            in 5..11 -> "早上好"
-            in 12..17 -> "下午好"
-            else -> "晚上好"
-        }
         Text(
             text = "$greeting，$name",
             color = Color.White,
             fontSize = 20.sp,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
-        Spacer(modifier = Modifier.height(6.dp))
+        // 副标题（距问候语 16）
+        Spacer(modifier = Modifier.height(AppDimens.L))
         Text(
             text = "让每一次创作，都被看见",
             color = Color.White.copy(alpha = 0.75f),
-            fontSize = 13.sp
+            fontSize = 13.sp,
+            maxLines = 1
         )
-
         Spacer(modifier = Modifier.height(AppDimens.M))
 
-        // 孩子卡片横滑 / 无孩子提示
         if (children.isEmpty()) {
-            // 无孩子提示卡
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(AppDimens.RadiusCard))
-                    .background(Color.White.copy(alpha = 0.12f))
-                    .clickable { onAddChild() }
-                    .padding(horizontal = AppDimens.L, vertical = 16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "添加孩子，开始记录成长",
-                    color = Color.White.copy(alpha = 0.8f),
-                    fontSize = 14.sp,
-                    modifier = Modifier.weight(1f)
-                )
-                Icon(KubaiIcons.painter("chevron-right"), contentDescription = null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
-            }
+            NoChildCard(onClick = onAddChild)
         } else {
             Row(
                 modifier = Modifier
@@ -235,92 +274,174 @@ private fun HomeHeroSection(
                 children.forEach { child ->
                     ChildProgressCard(item = child, onClick = { onChildClick(child) })
                 }
-                // 管理孩子按钮
-                Column(
-                    modifier = Modifier
-                        .width(100.dp)
-                        .fillMaxHeight()
-                        .clip(RoundedCornerShape(AppDimens.RadiusCard))
-                        .background(Color.White.copy(alpha = 0.18f))
-                        .clickable { onAddChild() },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Icon(KubaiIcons.painter("plus"), contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text("管理孩子", color = Color.White.copy(alpha = 0.8f), fontSize = 11.sp)
-                }
+                AddChildCard(onClick = onAddChild)
+                // 末尾留白（对齐 iOS stack trailing 24）
+                Spacer(modifier = Modifier.width(AppDimens.Xl))
             }
         }
     }
 }
 
-// MARK: - 孩子进度卡
+// MARK: - 孩子进度卡（对齐 iOS ChildProgressCard：无头像，名字/课种/进度/剩余）
 
 @Composable
 private fun ChildProgressCard(item: ChildItem, onClick: () -> Unit = {}) {
     val balance = item.mainBalance
     Column(
         modifier = Modifier
-            .width(148.dp)
-            .clip(RoundedCornerShape(AppDimens.RadiusCard))
+            .widthIn(min = 140.dp)
+            .fillMaxHeight()
+            .clip(HomeCardShape)
             .background(Color.White.copy(alpha = 0.18f))
             .clickable { onClick() }
             .padding(AppDimens.M)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TogetherAvatar(url = item.avatar, name = item.nickname, size = 32.dp)
-            Spacer(modifier = Modifier.width(AppDimens.S))
-            Column {
-                Text(item.nickname, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                item.ageText?.let { Text(it, color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp) }
-            }
-        }
-        Spacer(modifier = Modifier.height(AppDimens.S))
+        Text(
+            text = item.nickname,
+            color = Color.White,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Spacer(modifier = Modifier.height(AppDimens.Xs))
+        Text(
+            text = balance?.courseText ?: "未报名课程",
+            color = Color.White.copy(alpha = 0.8f),
+            fontSize = 11.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+
         if (balance != null) {
-            Text(balance.courseText, color = Color.White.copy(alpha = 0.8f), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Spacer(modifier = Modifier.height(4.dp))
-            // 进度条
+            Spacer(modifier = Modifier.height(AppDimens.S))
+            // 进度条（高 6）
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(4.dp)
-                    .clip(RoundedCornerShape(2.dp))
+                    .height(6.dp)
+                    .clip(RoundedCornerShape(3.dp))
                     .background(Color.White.copy(alpha = 0.25f))
             ) {
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth(balance.progressPercent / 100f)
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(Color.White)
+                        .fillMaxWidth((balance.progressPercent / 100f).coerceIn(0f, 1f))
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(3.dp))
+                        .background(Color.White.copy(alpha = 0.9f))
                 )
             }
-            Spacer(modifier = Modifier.height(4.dp))
-            Text("剩${balance.remainingLessons}节", color = Color.White.copy(alpha = 0.7f), fontSize = 10.sp)
+            Spacer(modifier = Modifier.height(AppDimens.S))
+            Text(
+                text = "剩余课时 ${balance.remainingLessons} 节 · 学期 ${balance.progressPercent}%",
+                color = Color.White.copy(alpha = 0.7f),
+                fontSize = 11.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         } else {
-            Text("未报名课程", color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
+            Spacer(modifier = Modifier.height(AppDimens.S))
+            Text(
+                text = "暂无课程 · 去报名",
+                color = Color.White.copy(alpha = 0.7f),
+                fontSize = 11.sp,
+                maxLines = 1
+            )
         }
     }
 }
 
-// MARK: - 公告条
+/** 管理孩子卡（白 18% + plus + 文案，宽 100） */
+@Composable
+private fun AddChildCard(onClick: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .width(100.dp)
+            .fillMaxHeight()
+            .heightIn(min = 88.dp)
+            .clip(HomeCardShape)
+            .background(Color.White.copy(alpha = 0.18f))
+            .clickable { onClick() }
+            .padding(AppDimens.M),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Icon(
+            painter = KubaiIcons.painter("plus"),
+            contentDescription = null,
+            tint = Color.White,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(modifier = Modifier.height(AppDimens.Xs))
+        Text("管理孩子", color = Color.White.copy(alpha = 0.8f), fontSize = 11.sp)
+    }
+}
+
+/** 无孩子提示卡（白 12% + 白色 30% 虚线边框，高 52） */
+@Composable
+private fun NoChildCard(onClick: () -> Unit) {
+    val dashColor = Color.White.copy(alpha = 0.3f)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(end = AppDimens.Xxl)
+            .height(52.dp)
+            .clip(HomeCardShape)
+            .background(Color.White.copy(alpha = 0.12f))
+            .drawBehind {
+                drawRoundRect(
+                    color = dashColor,
+                    style = Stroke(
+                        width = 1.dp.toPx(),
+                        pathEffect = PathEffect.dashPathEffect(
+                            floatArrayOf(4.dp.toPx(), 4.dp.toPx()), 0f
+                        )
+                    ),
+                    cornerRadius = CornerRadius(16.dp.toPx(), 16.dp.toPx())
+                )
+            }
+            .clickable { onClick() },
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = "添加孩子，开始记录成长",
+            color = Color.White.copy(alpha = 0.8f),
+            fontSize = 14.sp
+        )
+        Spacer(modifier = Modifier.width(AppDimens.Xs))
+        Icon(
+            painter = KubaiIcons.painter("chevron-right"),
+            contentDescription = null,
+            tint = Color.White.copy(alpha = 0.6f),
+            modifier = Modifier.size(8.dp)
+        )
+    }
+}
+
+// MARK: - 公告条（对齐 iOS HomeNoticeCard：megaphone 图标 clay 色）
 
 @Composable
 private fun HomeNoticeBar(title: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = AppDimens.L)
+            .padding(horizontal = AppDimens.M)
             .padding(top = AppDimens.L)
+            .height(44.dp)
             .clip(RoundedCornerShape(AppDimens.RadiusInput))
             .background(AppColors.SurfaceAlt)
             .clickable { }
-            .padding(horizontal = AppDimens.M, vertical = 12.dp),
+            .padding(start = AppDimens.CardInner, end = AppDimens.L),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text("📢", fontSize = 14.sp)
-        Spacer(modifier = Modifier.width(AppDimens.S))
+        Icon(
+            painter = KubaiIcons.painter("megaphone"),
+            contentDescription = null,
+            tint = AppColors.Clay,
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(modifier = Modifier.width(AppDimens.M))
         Text(
             text = title,
             color = AppColors.Ink,
@@ -329,46 +450,55 @@ private fun HomeNoticeBar(title: String) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
-        Icon(KubaiIcons.painter("chevron-right"), contentDescription = null, tint = AppColors.Muted, modifier = Modifier.size(14.dp))
+        Spacer(modifier = Modifier.width(AppDimens.M))
+        Icon(
+            painter = KubaiIcons.painter("chevron-right"),
+            contentDescription = null,
+            tint = AppColors.Muted,
+            modifier = Modifier.size(8.dp)
+        )
     }
 }
 
-// MARK: - 区块标题
+// MARK: - 区块标题（对齐 iOS SectionHeaderView：17 semibold + 12「更多 ›」）
 
 @Composable
 private fun HomeSectionTitle(title: String, moreText: String, onMore: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = AppDimens.L)
-            .padding(top = AppDimens.Xl, bottom = AppDimens.S),
+            .padding(horizontal = AppDimens.M)
+            .padding(top = AppDimens.Xl)
+            .height(32.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = title,
             color = AppColors.Ink,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f)
         )
         Text(
-            text = moreText,
-            color = AppColors.Muted,
-            fontSize = 13.sp,
+            text = "$moreText ›",
+            color = AppColors.Sub,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Medium,
             modifier = Modifier.clickable { onMore() }
         )
     }
 }
 
-// MARK: - 课程横滑卡
+// MARK: - 为你推荐：课程横滑
 
 @Composable
-private fun HomeCourseRow(courses: List<CourseItem>, onCourseClick: (CourseItem) -> Unit = {}) {
+private fun HomeCourseRow(courses: List<CourseItem>, onCourseClick: (CourseItem) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(top = AppDimens.M)
             .horizontalScroll(rememberScrollState())
-            .padding(horizontal = AppDimens.L),
+            .padding(horizontal = AppDimens.M),
         horizontalArrangement = Arrangement.spacedBy(AppDimens.M)
     ) {
         courses.forEach { course ->
@@ -377,20 +507,21 @@ private fun HomeCourseRow(courses: List<CourseItem>, onCourseClick: (CourseItem)
     }
 }
 
+/** 课程卡（对齐 iOS CourseCardView：148×232，封面 96 上圆角，年龄标签 brand 底白字） */
 @Composable
 private fun CourseCard(item: CourseItem, onClick: () -> Unit = {}) {
     Column(
         modifier = Modifier
             .width(148.dp)
-            .clip(RoundedCornerShape(AppDimens.RadiusCard))
-            .background(AppColors.Surface)
+            .height(232.dp)
+            .yiqiCard()
             .clickable { onClick() }
     ) {
-        // 封面
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(110.dp)
+                .height(96.dp)
+                .clip(RoundedCornerShape(topStart = AppDimens.RadiusCard, topEnd = AppDimens.RadiusCard))
                 .background(AppColors.SurfaceAlt)
         ) {
             if (!item.cover.isNullOrBlank()) {
@@ -399,87 +530,88 @@ private fun CourseCard(item: CourseItem, onClick: () -> Unit = {}) {
                     contentDescription = item.title,
                     modifier = Modifier.fillMaxSize()
                 )
+            } else {
+                // 无封面：居中首字渐变占位（对齐 iOS AvatarPlaceholderView 48，green 风格）
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    TogetherAvatar(url = null, name = item.title, size = 48.dp)
+                }
             }
             item.ageRangeText?.let { age ->
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .padding(6.dp)
-                        .clip(RoundedCornerShape(AppDimens.RadiusTag))
-                        .background(AppColors.BrandSoft)
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                        .padding(AppDimens.S)
+                        .height(18.dp)
+                        .widthIn(min = 38.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(AppColors.Brand.copy(alpha = 0.85f))
+                        .padding(horizontal = 6.dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Text(age, color = AppColors.Brand, fontSize = 10.sp)
+                    Text(age, color = Color.White, fontSize = 10.sp, maxLines = 1)
                 }
             }
         }
-        // 信息
-        Column(modifier = Modifier.padding(AppDimens.M)) {
+
+        Spacer(modifier = Modifier.height(AppDimens.S))
+        Column(modifier = Modifier.padding(horizontal = AppDimens.M)) {
             Text(
                 text = item.title,
                 color = AppColors.Ink,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = item.studioName,
                 color = AppColors.Muted,
                 fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(AppDimens.S))
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
-                    text = item.priceText,
+                    text = item.pricePerLessonsText,
                     color = AppColors.Clay,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1
                 )
-                Spacer(modifier = Modifier.weight(1f))
-                Text(
-                    text = item.ratingText,
-                    color = AppColors.Warn,
-                    fontSize = 11.sp
-                )
+                item.originalPriceText?.let { original ->
+                    Spacer(modifier = Modifier.width(AppDimens.Xs))
+                    Text(
+                        text = original,
+                        color = AppColors.Muted,
+                        fontSize = 10.sp,
+                        textDecoration = TextDecoration.LineThrough,
+                        maxLines = 1
+                    )
+                }
             }
         }
     }
 }
 
-// MARK: - 工作室行
+// MARK: - 附近热门工作室（对齐 iOS StudioRowView：48 头像 + 名称/标签 + 「进店 ›」）
 
 @Composable
 private fun HomeStudioRow(item: StudioItem, onClick: () -> Unit = {}) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = AppDimens.L)
-            .padding(top = AppDimens.S)
-            .clip(RoundedCornerShape(AppDimens.RadiusCard))
-            .background(AppColors.Surface)
+            .padding(horizontal = AppDimens.M)
+            .padding(top = AppDimens.M)
+            .height(76.dp)
+            .yiqiCard()
             .clickable { onClick() }
-            .padding(AppDimens.M),
+            .padding(horizontal = AppDimens.M),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // 封面
-        Box(
-            modifier = Modifier
-                .size(52.dp)
-                .clip(RoundedCornerShape(AppDimens.RadiusCard))
-                .background(AppColors.SurfaceAlt)
-        ) {
-            if (!item.cover.isNullOrBlank()) {
-                AsyncImage(
-                    model = resolveImageUrl(item.cover),
-                    contentDescription = item.name,
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
-        }
+        TogetherAvatar(url = item.cover, name = item.name, size = 48.dp)
         Spacer(modifier = Modifier.width(AppDimens.M))
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -490,60 +622,85 @@ private fun HomeStudioRow(item: StudioItem, onClick: () -> Unit = {}) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = item.rowMetaText,
-                color = AppColors.Muted,
+                color = AppColors.Sub,
                 fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
         Spacer(modifier = Modifier.width(AppDimens.S))
-        // 评分
-        Column(horizontalAlignment = Alignment.End) {
-            Text(item.ratingText, color = AppColors.Warn, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            Text("${item.courseCount}门课", color = AppColors.Muted, fontSize = 10.sp)
+        // 进店按钮（brandSoft 底 + brand 字 + 圆角 12）
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(AppDimens.RadiusButton))
+                .background(AppColors.BrandSoft)
+                .clickable { onClick() }
+                .padding(horizontal = AppDimens.M, vertical = 6.dp)
+        ) {
+            Text(
+                text = "进店 ›",
+                color = AppColors.Brand,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Normal
+            )
         }
     }
 }
 
-// MARK: - 老师动态帖子卡
+// MARK: - 老师动态（对齐 iOS PostCardView）
 
 @Composable
 private fun HomePostCard(item: PostItem, onClick: () -> Unit = {}) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = AppDimens.L)
-            .padding(top = AppDimens.S)
-            .clip(RoundedCornerShape(AppDimens.RadiusCard))
-            .background(AppColors.Surface)
+            .padding(horizontal = AppDimens.M)
+            .padding(top = AppDimens.M)
+            .yiqiCard()
             .clickable { onClick() }
             .padding(AppDimens.M)
     ) {
-        // 作者行
+        // 头部：头像 + 名字 + 角色徽章 + 时间
         Row(verticalAlignment = Alignment.CenterVertically) {
-            TogetherAvatar(url = item.authorAvatar, name = item.authorName, size = 32.dp)
-            Spacer(modifier = Modifier.width(AppDimens.S))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(item.authorName, color = AppColors.Ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                Text("${item.roleText} · ${item.timeText}", color = AppColors.Muted, fontSize = 11.sp)
-            }
-            item.safeTopic?.let { topic ->
+            TogetherAvatar(url = item.authorAvatar, name = item.authorName, size = 36.dp)
+            Spacer(modifier = Modifier.width(AppDimens.M))
+            Text(
+                text = item.authorName,
+                color = AppColors.Ink,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1
+            )
+            if (item.roleText.isNotEmpty()) {
+                Spacer(modifier = Modifier.width(AppDimens.Xs))
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(AppDimens.RadiusTag))
+                        .height(16.dp)
+                        .widthIn(min = 28.dp)
+                        .clip(RoundedCornerShape(4.dp))
                         .background(AppColors.BrandSoft)
-                        .padding(horizontal = 8.dp, vertical = 3.dp)
+                        .padding(horizontal = 4.dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Text("#$topic", color = AppColors.Brand, fontSize = 11.sp)
+                    Text(item.roleText, color = AppColors.Brand, fontSize = 10.sp, maxLines = 1)
                 }
             }
+            Spacer(modifier = Modifier.weight(1f))
+            Text(
+                text = item.createdAt.shortRelativeTime(),
+                color = AppColors.Muted,
+                fontSize = 11.sp,
+                maxLines = 1
+            )
         }
-        Spacer(modifier = Modifier.height(AppDimens.S))
+
         // 正文
         if (item.bodyText.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(AppDimens.S))
             Text(
                 text = item.bodyText,
                 color = AppColors.Ink,
@@ -552,28 +709,86 @@ private fun HomePostCard(item: PostItem, onClick: () -> Unit = {}) {
                 overflow = TextOverflow.Ellipsis
             )
         }
-        // 图片
+
+        // 图片九宫格
         if (item.imageList.isNotEmpty()) {
             Spacer(modifier = Modifier.height(AppDimens.S))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                item.imageList.take(3).forEach { img ->
+            PostImageGrid(urls = item.imageList)
+        }
+
+        // 底部：点赞 / 评论 / 关联文案
+        Spacer(modifier = Modifier.height(AppDimens.M))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                painter = KubaiIcons.painter("heart"),
+                contentDescription = null,
+                tint = AppColors.Muted,
+                modifier = Modifier.size(14.dp)
+            )
+            Spacer(modifier = Modifier.width(AppDimens.Xs))
+            Text(item.likeText, color = AppColors.Muted, fontSize = 11.sp)
+            Spacer(modifier = Modifier.width(AppDimens.L))
+            Icon(
+                painter = KubaiIcons.painter("message-circle"),
+                contentDescription = null,
+                tint = AppColors.Muted,
+                modifier = Modifier.size(14.dp)
+            )
+            Spacer(modifier = Modifier.width(AppDimens.Xs))
+            Text(item.commentText, color = AppColors.Muted, fontSize = 11.sp)
+            Spacer(modifier = Modifier.weight(1f))
+            // 关联文案：宝宝优先，其次课程
+            val relation = item.child?.nickname?.takeIf { it.isNotEmpty() }?.let { "宝宝 · $it" }
+                ?: item.course?.title?.takeIf { it.isNotEmpty() }?.let { "课程 · $it" }
+            if (relation != null) {
+                Text(
+                    text = relation,
+                    color = AppColors.Brand,
+                    fontSize = 11.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+/** 微信式九宫格（对齐 iOS PostImageGridView：单张 2/3 宽 4:3，多张方图，间距 6） */
+@Composable
+private fun PostImageGrid(urls: List<String>) {
+    if (urls.isEmpty()) return
+    if (urls.size == 1) {
+        AsyncImage(
+            model = resolveImageUrl(urls.first()),
+            contentDescription = null,
+            modifier = Modifier
+                .fillMaxWidth(2f / 3f)
+                .aspectRatio(4f / 3f)
+                .clip(RoundedCornerShape(AppDimens.RadiusTag))
+        )
+        return
+    }
+    val columns = if (urls.size == 4) 2 else minOf(urls.size, 3)
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        urls.take(9).chunked(columns).forEach { rowItems ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                rowItems.forEach { img ->
                     AsyncImage(
                         model = resolveImageUrl(img),
                         contentDescription = null,
                         modifier = Modifier
                             .weight(1f)
-                            .height(80.dp)
+                            .aspectRatio(1f)
                             .clip(RoundedCornerShape(AppDimens.RadiusTag))
                     )
                 }
+                repeat(columns - rowItems.size) {
+                    Spacer(modifier = Modifier.weight(1f))
+                }
             }
-        }
-        // 互动行
-        Spacer(modifier = Modifier.height(AppDimens.S))
-        Row {
-            Text("❤️ ${item.likeText}", color = AppColors.Muted, fontSize = 12.sp)
-            Spacer(modifier = Modifier.width(AppDimens.L))
-            Text("💬 ${item.commentText}", color = AppColors.Muted, fontSize = 12.sp)
         }
     }
 }
