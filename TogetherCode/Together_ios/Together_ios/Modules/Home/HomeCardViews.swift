@@ -87,13 +87,12 @@ final class CourseCardView: UIView {
         cover.layer.masksToBounds = true
         addSubview(cover)
         cover.snp.makeConstraints { $0.top.leading.trailing.equalToSuperview().inset(0); $0.height.equalTo(96) }
+        // 默认图（双端统一）：米色底 + 居中 ki_image，有封面时被图片盖住，加载中也可见
+        let coverPlaceholder = CourseCoverPlaceholderView(icon: .image, iconSize: 26)
+        cover.addSubview(coverPlaceholder)
+        coverPlaceholder.snp.makeConstraints { $0.edges.equalToSuperview() }
         if let coverURL = item.cover, let url = URL(string: coverURL) {
-            cover.kf.setImage(with: url, placeholder: UIImage(named: "course_placeholder"))
-        } else {
-            let ph = AvatarPlaceholderView(name: item.title, size: 48, style: .green)
-            ph.center = cover.center
-            cover.addSubview(ph)
-            ph.snp.makeConstraints { $0.center.equalToSuperview(); $0.width.height.equalTo(48) }
+            cover.kf.setImage(with: url)
         }
 
         // 年龄标签（左上角盖在封面上）
@@ -115,9 +114,13 @@ final class CourseCardView: UIView {
         titleLabel.text = item.title
         titleLabel.font = .appSection(14)
         titleLabel.textColor = Theme.Color.ink
-        titleLabel.numberOfLines = 1
+        titleLabel.numberOfLines = 2   // 标题最多两行，超出省略（与安卓一致）
+        titleLabel.lineBreakMode = .byTruncatingTail
         addSubview(titleLabel)
-        titleLabel.snp.makeConstraints { $0.top.equalTo(cover.snp.bottom).offset(Theme.Spacing.s); $0.leading.trailing.equalToSuperview().inset(Theme.Spacing.m) }
+        titleLabel.snp.makeConstraints {
+            $0.top.equalTo(cover.snp.bottom).offset(Theme.Spacing.s)
+            $0.leading.trailing.equalToSuperview().inset(Theme.Spacing.m)
+        }
 
         // 工作室
         studioLabel.text = item.studioName
@@ -125,7 +128,6 @@ final class CourseCardView: UIView {
         studioLabel.textColor = Theme.Color.muted
         studioLabel.numberOfLines = 1
         addSubview(studioLabel)
-        studioLabel.snp.makeConstraints { $0.top.equalTo(titleLabel.snp.bottom).offset(2); $0.leading.trailing.equalTo(titleLabel) }
 
         // 价格（含节数）
         priceLabel.text = item.pricePerLessonsText
@@ -135,7 +137,20 @@ final class CourseCardView: UIView {
         priceLabel.adjustsFontSizeToFitWidth = true
         priceLabel.minimumScaleFactor = 0.7
         addSubview(priceLabel)
-        priceLabel.snp.makeConstraints { $0.top.equalTo(studioLabel.snp.bottom).offset(Theme.Spacing.s); $0.leading.equalTo(titleLabel); $0.bottom.equalToSuperview().offset(-Theme.Spacing.m) }
+
+        // 三个 label 全部入层级后再连约束，避免引用尚未 addSubview 的视图导致崩溃
+        // 布局：价格贴底 → 工作室在价格之上 → 标题占剩余空间顶部（固定 200 高度内不挤压）
+        priceLabel.snp.makeConstraints {
+            $0.leading.equalTo(titleLabel)
+            $0.trailing.lessThanOrEqualToSuperview().offset(-Theme.Spacing.m)
+            $0.bottom.equalToSuperview().offset(-Theme.Spacing.m)
+        }
+        studioLabel.snp.makeConstraints {
+            $0.leading.trailing.equalTo(titleLabel)
+            $0.bottom.equalTo(priceLabel.snp.top).offset(-Theme.Spacing.s)
+        }
+        // 标题与工作室之间保持 2pt 间隙，避免两行标题压到工作室名
+        titleLabel.snp.makeConstraints { $0.bottom.lessThanOrEqualTo(studioLabel.snp.top).offset(-2) }
 
         if let original = item.originalPriceText {
             originalPriceLabel.text = original

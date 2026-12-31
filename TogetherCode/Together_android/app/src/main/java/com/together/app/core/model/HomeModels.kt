@@ -130,7 +130,7 @@ data class CourseItem(
     val pricePerLessonsText: String
         get() {
             val l = totalLessons ?: 0
-            return if (l > 0) "${price.fenToYuanText()}/$l 节" else price.fenToYuanText()
+            return if (l > 0) "${price.fenToYuanText()}/${l}节" else price.fenToYuanText()
         }
 }
 

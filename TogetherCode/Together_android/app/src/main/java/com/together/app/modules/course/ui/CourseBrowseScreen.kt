@@ -36,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -44,6 +45,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.together.app.core.component.CoverImage
+import com.together.app.core.component.EmptyStateView
 import com.together.app.core.component.LoadingView
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
@@ -173,13 +176,7 @@ fun CourseBrowseScreen(
                 LoadingView()
             }
         } else if (courses.isEmpty() && !isLoading) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("🎨", fontSize = 40.sp)
-                    Spacer(modifier = Modifier.height(AppDimens.M))
-                    Text("暂无课程", color = AppColors.Muted, fontSize = 15.sp)
-                }
-            }
+            EmptyStateView(message = "暂无课程")
         } else {
             AppRefreshLoadMoreBox(
                 isRefreshing = isRefreshing,
@@ -231,17 +228,18 @@ private fun BrowseCourseCard(item: CourseItem, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = AppDimens.M, vertical = AppDimens.S)
+            // 与 iOS SearchCourseCell 一致：白卡 + 4dp 阴影
+            .shadow(4.dp, RoundedCornerShape(AppDimens.RadiusCard))
             .clip(RoundedCornerShape(AppDimens.RadiusCard))
             .background(AppColors.Surface)
             .clickable { onClick() }
             .padding(AppDimens.M),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        AsyncImage(
-            model = resolveImageUrl(item.cover),
+        CoverImage(
+            cover = item.cover,
             contentDescription = item.title,
-            modifier = Modifier.size(100.dp, 75.dp).clip(RoundedCornerShape(AppDimens.RadiusIcon)),
-            contentScale = ContentScale.Crop
+            modifier = Modifier.size(100.dp, 75.dp).clip(RoundedCornerShape(AppDimens.RadiusIcon))
         )
         Spacer(modifier = Modifier.width(AppDimens.M))
         Column(modifier = Modifier.weight(1f)) {
@@ -249,7 +247,7 @@ private fun BrowseCourseCard(item: CourseItem, onClick: () -> Unit) {
             Text(
                 text = item.title,
                 fontSize = 15.sp,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.SemiBold,
                 color = AppColors.Ink,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
@@ -295,6 +293,6 @@ private fun CourseTagPill(text: String) {
             .background(AppColors.BrandSoft)
             .padding(horizontal = 8.dp, vertical = 2.dp)
     ) {
-        Text(text = text, fontSize = 10.sp, color = AppColors.Brand)
+        Text(text = text, fontSize = 10.sp, fontWeight = FontWeight.Medium, color = AppColors.Brand)
     }
 }

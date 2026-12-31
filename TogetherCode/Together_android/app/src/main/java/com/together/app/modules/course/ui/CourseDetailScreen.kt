@@ -29,9 +29,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import com.together.app.core.component.CoverImage
 import com.together.app.core.component.LoadingView
 import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.component.resolveImageUrl
@@ -67,7 +65,7 @@ fun CourseDetailScreen(
     courseId: String,
     viewModel: CourseDetailViewModel = viewModel(),
     onBack: () -> Unit = {},
-    onEnrollSuccess: (String) -> Unit = {},
+    onEnrollClick: () -> Unit = {},
     onAllReviews: () -> Unit = {},
     onWriteReview: (String) -> Unit = {},
     onChat: (ConversationItem) -> Unit = {}
@@ -77,7 +75,6 @@ fun CourseDetailScreen(
 
     LaunchedEffect(courseId) {
         viewModel.load(courseId)
-        if (viewModel.canEnroll) viewModel.loadChildren()
     }
 
     if (uiState.loading) {
@@ -94,7 +91,6 @@ fun CourseDetailScreen(
         return
     }
 
-    var showEnrollSheet by remember { mutableStateOf(false) }
     val reviewTotal = uiState.reviewSummary?.total ?: 0
 
     Box(modifier = Modifier.fillMaxSize().background(AppColors.Bg)) {
@@ -162,24 +158,11 @@ fun CourseDetailScreen(
                         }
                     }
                 },
-                enrolling = uiState.enrolling,
-                onEnroll = { showEnrollSheet = true }
+                onEnroll = { onEnrollClick() }
             )
         }
     }
 
-    // 报名弹窗
-    if (showEnrollSheet) {
-        CourseEnrollSheet(
-            viewModel = viewModel,
-            course = course,
-            onDismiss = { showEnrollSheet = false },
-            onSuccess = { orderId ->
-                showEnrollSheet = false
-                onEnrollSuccess(orderId)
-            }
-        )
-    }
 }
 
 // MARK: - 顶栏
@@ -219,16 +202,13 @@ private fun CourseCoverCard(course: CourseDetail) {
             .padding(bottom = AppDimens.S)
             .aspectRatio(1f / 0.78f)
             .clip(RoundedCornerShape(AppDimens.RadiusCard))
-            .background(AppColors.SurfaceAlt)
     ) {
-        if (!course.cover.isNullOrBlank()) {
-            AsyncImage(
-                model = resolveImageUrl(course.cover),
-                contentDescription = course.title,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop
-            )
-        }
+        CoverImage(
+            cover = course.cover,
+            contentDescription = course.title,
+            modifier = Modifier.fillMaxSize(),
+            iconSize = 36.dp
+        )
     }
 }
 
@@ -547,7 +527,6 @@ private fun BottomEnrollBar(
     totalLessons: Int?,
     chatCreating: Boolean,
     onChat: () -> Unit,
-    enrolling: Boolean,
     onEnroll: () -> Unit
 ) {
     Column(
@@ -592,11 +571,7 @@ private fun BottomEnrollBar(
                     .clickable { onEnroll() },
                 contentAlignment = Alignment.Center
             ) {
-                if (enrolling) {
-                    CircularProgressIndicator(color = Color.White, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                } else {
-                    Text("我要报名", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                }
+                Text("我要报名", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

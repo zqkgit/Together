@@ -29,8 +29,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -224,9 +226,11 @@ fun EmptyStateView(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            text = "🍃",
-            fontSize = 40.sp
+        Icon(
+            painter = KubaiIcons.painter("inbox"),
+            contentDescription = null,
+            tint = AppColors.Muted,
+            modifier = Modifier.size(56.dp)
         )
         Spacer(modifier = Modifier.height(AppDimens.M))
         Text(
@@ -412,4 +416,50 @@ fun TogetherDivider(modifier: Modifier = Modifier) {
             .height(0.5.dp)
             .background(AppColors.Line)
     )
+}
+
+// MARK: - 封面占位（双端统一）
+
+/**
+ * 封面占位：米色底 + 居中 Kubai 线性图标。
+ * 课程用 image、工作室用 store、老师用 user-round，与 iOS CourseCoverPlaceholderView 一致。
+ */
+@Composable
+fun CoverPlaceholder(
+    modifier: Modifier = Modifier,
+    icon: String = "image",
+    iconSize: Dp = 24.dp
+) {
+    Box(modifier.background(AppColors.SurfaceAlt), contentAlignment = Alignment.Center) {
+        Icon(
+            painter = KubaiIcons.painter(icon),
+            contentDescription = null,
+            tint = AppColors.Muted.copy(alpha = 0.45f),
+            modifier = Modifier.size(iconSize)
+        )
+    }
+}
+
+/**
+ * 封面图：底层始终铺占位，有图时覆盖占位（加载过程中也能看到默认图，不会出现空白块）。
+ */
+@Composable
+fun CoverImage(
+    cover: String?,
+    modifier: Modifier = Modifier,
+    contentDescription: String? = null,
+    icon: String = "image",
+    iconSize: Dp = 24.dp
+) {
+    Box(modifier) {
+        CoverPlaceholder(modifier = Modifier.fillMaxSize(), icon = icon, iconSize = iconSize)
+        if (!cover.isNullOrBlank()) {
+            AsyncImage(
+                model = resolveImageUrl(cover),
+                contentDescription = contentDescription,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop
+            )
+        }
+    }
 }

@@ -60,9 +60,11 @@ final class CourseBrowseViewController: BaseViewController {
     private func setupBrandBackground() {
         brandBackgroundView.backgroundColor = Theme.Color.brand
         view.addSubview(brandBackgroundView)
+        // 高度必须盖住「导航栏 + 标签栏」，只给固定 100 会在导航栏与标签栏之间
+        // 露出 view 背景色（米白），看起来就是一条白线
         brandBackgroundView.snp.makeConstraints {
             $0.top.leading.trailing.equalToSuperview()
-            $0.height.equalTo(100)
+            $0.bottom.equalTo(view.safeAreaLayoutGuide.snp.top).offset(44)
         }
     }
 

@@ -111,7 +111,7 @@ data class PackageItem(
 @Serializable
 data class CourseClassItem(
     @SerialName("class_id") val classId: String = "",
-    @SerialName("title") val title: String = "",
+    @SerialName("name") val name: String? = null,
     @SerialName("course_id") val courseId: String? = null,
     @SerialName("course_title") val courseTitle: String? = null,
     @SerialName("teacher_id") val teacherId: String? = null,
@@ -120,17 +120,30 @@ data class CourseClassItem(
     @SerialName("studio_name") val studioName: String? = null,
     @SerialName("start_date") val startDate: String? = null,
     @SerialName("end_date") val endDate: String? = null,
-    @SerialName("schedule_text") val scheduleText: String? = null,
-    @SerialName("max_students") val maxStudents: Int = 0,
-    @SerialName("enrolled_students") val enrolledStudents: Int = 0,
+    @SerialName("time") val time: String? = null,
+    @SerialName("capacity") val capacity: Int = 0,
+    @SerialName("enrolled") val enrolled: Int = 0,
     @SerialName("status") val status: Int = 1
 ) {
-    val remainingSlots: Int get() = (maxStudents - enrolledStudents).coerceAtLeast(0)
-    val isFull: Boolean get() = remainingSlots <= 0
-    val enrollmentText: String
-        get() = if (maxStudents > 0) {
-            if (isFull) "已满" else "余${remainingSlots}席"
-        } else ""
+    /** 班级名（对齐 iOS `name ?? "未命名班级"`） */
+    val displayName: String get() = name?.takeIf { it.isNotEmpty() } ?: "未命名班级"
+
+    val remainingSlots: Int get() = (capacity - enrolled).coerceAtLeast(0)
+
+    /** 满员：capacity 未知（0/null）时视为未满，对齐 iOS isFull */
+    val isFull: Boolean get() = capacity > 0 && enrolled >= capacity
+
+    val seatText: String get() = if (capacity > 0) "$enrolled/$capacity" else ""
+
+    /** 副标题：老师 · 时段 · 人数（对齐 iOS CourseClassItem.subtitleText） */
+    val subtitleText: String
+        get() {
+            val parts = mutableListOf<String>()
+            teacherName?.takeIf { it.isNotEmpty() }?.let { parts.add(it) }
+            parts.add(time?.takeIf { it.isNotEmpty() } ?: "时间待定")
+            if (capacity > 0) parts.add(seatText)
+            return parts.joinToString(" · ")
+        }
 }
 
 // MARK: - 课程评价

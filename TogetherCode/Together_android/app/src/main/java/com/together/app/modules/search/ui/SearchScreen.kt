@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.together.app.core.component.EmptyStateView
+import com.together.app.core.component.CoverImage
 import com.together.app.core.component.LoadingView
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
@@ -531,7 +532,7 @@ private fun SearchStudioCard(item: StudioItem, onClick: () -> Unit) {
             .padding(AppDimens.M),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        CourseCover(item.cover)
+        CourseCover(item.cover, icon = "store")
         Spacer(modifier = Modifier.width(AppDimens.M))
         Column(
             modifier = Modifier.weight(1f).fillMaxHeight(),
@@ -620,30 +621,18 @@ private fun SearchTeacherCard(item: TeacherItem, onClick: () -> Unit) {
 // MARK: - 通用小组件
 
 @Composable
-private fun CourseCover(cover: String?, size: androidx.compose.ui.unit.Dp = 100.dp) {
-    Box(
+private fun CourseCover(
+    cover: String?,
+    size: androidx.compose.ui.unit.Dp = 100.dp,
+    icon: String = "image"
+) {
+    CoverImage(
+        cover = cover,
         modifier = Modifier
             .size(size, size * 0.75f)
-            .clip(RoundedCornerShape(AppDimens.RadiusIcon))
-            .background(AppColors.SurfaceAlt),
-        contentAlignment = Alignment.Center
-    ) {
-        if (!cover.isNullOrBlank()) {
-            AsyncImage(
-                model = resolveImageUrl(cover),
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop
-            )
-        } else {
-            Icon(
-                KubaiIcons.painter("image"),
-                contentDescription = null,
-                tint = AppColors.Muted,
-                modifier = Modifier.size(24.dp)
-            )
-        }
-    }
+            .clip(RoundedCornerShape(AppDimens.RadiusIcon)),
+        icon = icon
+    )
 }
 
 @Composable

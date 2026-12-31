@@ -105,7 +105,11 @@ final class HomeService {
         }
 
         group.notify(queue: .main) {
-            if let firstError {
+            // 任一子接口失败（如无孩子的账号 GET /children 返回 401）不应让整页空白：
+            // 只要拿到任意数据就正常渲染，仅全部为空时才回报错误
+            let isEmpty = data.children.isEmpty && data.courses.isEmpty && data.studios.isEmpty
+                && data.posts.isEmpty && data.announcements.isEmpty
+            if isEmpty, let firstError {
                 completion(.failure(firstError))
             } else {
                 completion(.success(data))

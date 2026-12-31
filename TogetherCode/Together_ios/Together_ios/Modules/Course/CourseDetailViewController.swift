@@ -354,7 +354,7 @@ final class CourseCoverCell: UITableViewCell {
         backgroundColor = .clear
         contentView.backgroundColor = .clear
 
-        coverView.backgroundColor = Theme.Color.surfaceAlt
+        coverView.backgroundColor = .clear
         coverView.contentMode = .scaleAspectFill
         coverView.clipsToBounds = true
         coverView.layer.cornerRadius = Theme.Radius.card
@@ -364,14 +364,17 @@ final class CourseCoverCell: UITableViewCell {
             $0.leading.trailing.equalToSuperview().inset(Theme.Spacing.m)
             $0.height.equalTo(coverView.snp.width).multipliedBy(0.78).priority(.high)
         }
+        // 默认图（米色底 + 居中 ki_image），有封面时被图片盖住
+        let coverPlaceholder = CourseCoverPlaceholderView(icon: .image, iconSize: 36, cornerRadius: Theme.Radius.card)
+        contentView.insertSubview(coverPlaceholder, belowSubview: coverView)
+        coverPlaceholder.snp.makeConstraints { $0.edges.equalTo(coverView) }
     }
 
     func configure(course: CourseDetail?) {
         if let cover = course?.cover, let url = URL(string: cover) {
-            coverView.kf.setImage(with: url, placeholder: KubaiIcon.image(.image))
+            coverView.kf.setImage(with: url)
         } else {
-            coverView.image = KubaiIcon.image(.image)
-            coverView.tintColor = Theme.Color.muted
+            coverView.image = nil
         }
     }
 

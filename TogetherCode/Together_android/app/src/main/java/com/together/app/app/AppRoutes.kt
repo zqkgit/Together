@@ -32,6 +32,7 @@ object AppRoutes {
 
     // 课程模块
     const val CourseDetail = "course_detail/{courseId}"
+    const val CourseEnroll = "course_enroll/{courseId}"
     const val CourseList = "course_list"
     const val CourseBrowse = "course_browse"
     const val MyCourses = "my_courses?childId={childId}&childName={childName}"
@@ -97,6 +98,7 @@ object AppRoutes {
     fun postDetail(postId: String) = "post_detail/$postId"
     fun postCreate(role: Int, postType: Int) = "post_create/$role/$postType"
     fun courseDetail(courseId: String) = "course_detail/$courseId"
+    fun courseEnroll(courseId: String) = "course_enroll/$courseId"
     fun myCourses(childId: String? = null, childName: String? = null): String {
         val cid = childId?.takeIf { it.isNotEmpty() } ?: ""
         val cname = childName?.takeIf { it.isNotEmpty() } ?: ""

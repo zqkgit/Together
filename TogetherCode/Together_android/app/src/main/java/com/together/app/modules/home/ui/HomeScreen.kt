@@ -50,6 +50,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.together.app.core.component.AppPullRefreshBox
 import com.together.app.core.component.LoadingView
+import com.together.app.core.component.CoverImage
 import com.together.app.core.component.TogetherAvatar
 import com.together.app.core.component.resolveImageUrl
 import com.together.app.core.design.AppColors
@@ -507,13 +508,13 @@ private fun HomeCourseRow(courses: List<CourseItem>, onCourseClick: (CourseItem)
     }
 }
 
-/** 课程卡（对齐 iOS CourseCardView：148×232，封面 96 上圆角，年龄标签 brand 底白字） */
+/** 课程卡（对齐 iOS CourseCardView：148×200，封面 96 上圆角，标题最多两行，年龄标签 brand 底白字） */
 @Composable
 private fun CourseCard(item: CourseItem, onClick: () -> Unit = {}) {
     Column(
         modifier = Modifier
             .width(148.dp)
-            .height(232.dp)
+            .height(200.dp)
             .yiqiCard()
             .clickable { onClick() }
     ) {
@@ -524,18 +525,13 @@ private fun CourseCard(item: CourseItem, onClick: () -> Unit = {}) {
                 .clip(RoundedCornerShape(topStart = AppDimens.RadiusCard, topEnd = AppDimens.RadiusCard))
                 .background(AppColors.SurfaceAlt)
         ) {
-            if (!item.cover.isNullOrBlank()) {
-                AsyncImage(
-                    model = resolveImageUrl(item.cover),
-                    contentDescription = item.title,
-                    modifier = Modifier.fillMaxSize()
-                )
-            } else {
-                // 无封面：居中首字渐变占位（对齐 iOS AvatarPlaceholderView 48，green 风格）
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    TogetherAvatar(url = null, name = item.title, size = 48.dp)
-                }
-            }
+            // 封面（默认图统一：米色底 + 居中 ki_image，与 iOS CourseCoverPlaceholderView 一致）
+            CoverImage(
+                cover = item.cover,
+                contentDescription = item.title,
+                modifier = Modifier.fillMaxSize(),
+                iconSize = 26.dp
+            )
             item.ageRangeText?.let { age ->
                 Box(
                     modifier = Modifier
@@ -554,16 +550,24 @@ private fun CourseCard(item: CourseItem, onClick: () -> Unit = {}) {
         }
 
         Spacer(modifier = Modifier.height(AppDimens.S))
-        Column(modifier = Modifier.padding(horizontal = AppDimens.M)) {
+        // 内容区占满剩余高度：标题最多两行贴顶，工作室 + 价格贴底（与 iOS 一致）
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .padding(horizontal = AppDimens.M)
+                .padding(bottom = AppDimens.M)
+        ) {
             Text(
                 text = item.title,
                 color = AppColors.Ink,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
+                lineHeight = 18.sp,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.weight(1f))
             Text(
                 text = item.studioName,
                 color = AppColors.Muted,

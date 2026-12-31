@@ -21,6 +21,7 @@ import com.together.app.modules.child.ui.ChildBalanceScreen
 import com.together.app.modules.child.ui.ChildHomeScreen
 import com.together.app.modules.child.ui.MyChildrenScreen
 import com.together.app.modules.course.ui.CourseDetailScreen
+import com.together.app.modules.course.ui.CourseEnrollScreen
 import com.together.app.modules.course.ui.CourseBrowseScreen
 import com.together.app.modules.course.ui.CourseListScreen
 import com.together.app.modules.course.ui.CourseStudyScreen
@@ -772,8 +773,8 @@ fun AppNavigator() {
             CourseDetailScreen(
                 courseId = courseId,
                 onBack = { navController.popBackStack() },
-                onEnrollSuccess = { orderId ->
-                    navController.navigate(AppRoutes.orderDetail(orderId))
+                onEnrollClick = {
+                    navController.navigate(AppRoutes.courseEnroll(courseId))
                 },
                 onAllReviews = {
                     navController.navigate(AppRoutes.courseReviews(courseId))
@@ -784,6 +785,23 @@ fun AppNavigator() {
                 onChat = { conversation ->
                     MessageViewModel.navConversation = conversation
                     navController.navigate(AppRoutes.chat(conversation.conversationId))
+                }
+            )
+        }
+
+        // 课程报名（对齐 iOS CourseEnrollViewController：独立页面）
+        composable(
+            route = AppRoutes.CourseEnroll,
+            arguments = listOf(navArgument("courseId") { type = NavType.StringType })
+        ) { entry ->
+            val enrollCourseId = entry.arguments?.getString("courseId") ?: ""
+            CourseEnrollScreen(
+                courseId = enrollCourseId,
+                onBack = { navController.popBackStack() },
+                onEnrollSuccess = { orderId ->
+                    // 与 iOS 一致：报名页出栈，压入订单详情（返回即回到课程详情）
+                    navController.popBackStack()
+                    navController.navigate(AppRoutes.orderDetail(orderId))
                 }
             )
         }

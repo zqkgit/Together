@@ -219,6 +219,38 @@ extension CourseEnrollViewController: UITableViewDataSource, UITableViewDelegate
 
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat { 44 }
 
+    /// 空态提示（与安卓报名页一致：白底 13pt 灰字）
+    func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
+        let emptyText: String?
+        switch Section(rawValue: section) {
+        case .children: emptyText = childList.isEmpty ? "暂无孩子，请先在「我的-孩子管理」添加" : nil
+        case .classes: emptyText = classList.isEmpty ? "暂无可报名班级" : nil
+        default: emptyText = nil
+        }
+        guard let text = emptyText else { return nil }
+        let container = UIView()
+        container.backgroundColor = Theme.Color.surface
+        let label = UILabel()
+        label.text = text
+        label.font = .appBody(13)
+        label.textColor = Theme.Color.muted
+        label.numberOfLines = 0
+        container.addSubview(label)
+        label.snp.makeConstraints {
+            $0.leading.trailing.equalToSuperview().inset(Theme.Spacing.l)
+            $0.top.bottom.equalToSuperview().inset(18)
+        }
+        return container
+    }
+
+    func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
+        switch Section(rawValue: section) {
+        case .children: return childList.isEmpty ? 54 : 0
+        case .classes: return classList.isEmpty ? 54 : 0
+        default: return 0
+        }
+    }
+
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "OptionCell", for: indexPath) as! EnrollOptionCell
         switch Section(rawValue: indexPath.section) {

@@ -782,6 +782,7 @@ final class SearchCourseCell: UITableViewCell {
         // 封面（100×75，圆角）
         coverView.contentMode = .scaleAspectFill
         coverView.clipsToBounds = true
+        coverView.backgroundColor = .clear
         coverView.layer.cornerRadius = Theme.Radius.icon
         cardView.addSubview(coverView)
         coverView.snp.makeConstraints {
@@ -790,6 +791,10 @@ final class SearchCourseCell: UITableViewCell {
             $0.width.equalTo(100)
             $0.height.equalTo(75)
         }
+        // 默认图（米色底 + 居中 ki_image），有封面时被 coverView 盖住
+        let coverPlaceholder = CourseCoverPlaceholderView(icon: .image, iconSize: 24, cornerRadius: Theme.Radius.icon)
+        cardView.insertSubview(coverPlaceholder, belowSubview: coverView)
+        coverPlaceholder.snp.makeConstraints { $0.edges.equalTo(coverView) }
 
         // 右侧信息区
         let infoView = UIView()
@@ -845,11 +850,11 @@ final class SearchCourseCell: UITableViewCell {
     }
 
     func configure(with item: CourseItem) {
-        // 封面
+        // 封面（默认图：米色底 + 居中 ki_image，有图时覆盖）
         if let cover = item.cover, let url = URL(string: cover) {
-            coverView.kf.setImage(with: url, placeholder: KubaiIcon.image(.image))
+            coverView.kf.setImage(with: url)
         } else {
-            coverView.image = KubaiIcon.image(.image)
+            coverView.image = nil
         }
 
         // 标题
@@ -942,6 +947,7 @@ final class SearchStudioCell: UITableViewCell {
         // 封面（100×75）
         coverView.contentMode = .scaleAspectFill
         coverView.clipsToBounds = true
+        coverView.backgroundColor = .clear
         coverView.layer.cornerRadius = Theme.Radius.icon
         cardView.addSubview(coverView)
         coverView.snp.makeConstraints {
@@ -950,6 +956,10 @@ final class SearchStudioCell: UITableViewCell {
             $0.width.equalTo(100)
             $0.height.equalTo(75)
         }
+        // 工作室默认图（米色底 + ki_store），有封面时被 coverView 盖住
+        let coverPlaceholder = CourseCoverPlaceholderView(icon: .store, iconSize: 24, cornerRadius: Theme.Radius.icon)
+        cardView.insertSubview(coverPlaceholder, belowSubview: coverView)
+        coverPlaceholder.snp.makeConstraints { $0.edges.equalTo(coverView) }
 
         let infoView = UIView()
         cardView.addSubview(infoView)
@@ -994,9 +1004,9 @@ final class SearchStudioCell: UITableViewCell {
 
     func configure(with item: StudioItem) {
         if let cover = item.cover, let url = URL(string: cover) {
-            coverView.kf.setImage(with: url, placeholder: KubaiIcon.image(.image))
+            coverView.kf.setImage(with: url)
         } else {
-            coverView.image = KubaiIcon.image(.image)
+            coverView.image = nil
         }
 
         titleLabel.text = item.name

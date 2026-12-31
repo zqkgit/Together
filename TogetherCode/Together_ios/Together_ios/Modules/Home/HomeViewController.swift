@@ -268,7 +268,7 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
         case .hero: return UITableView.automaticDimension
         case .notice: return 64                                 // 20 顶部间距 + 公告 44
         case .courseHeader, .studioHeader, .postHeader: return 56  // 24 顶部间距 + 标题 32
-        case .courseRow: return 244                             // 12 顶部间距 + 卡片 232
+        case .courseRow: return 212                             // 12 顶部间距 + 卡片 200
         case .studio: return 88                                  // 12 顶部间距 + 行 76
         case .post: return UITableView.automaticDimension
         }
@@ -360,7 +360,7 @@ final class HomeCourseRowCell: UITableViewCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         backgroundColor = .clear
         selectionStyle = .none
-        row = HCardRow<CourseItem>(items: [], itemSize: CGSize(width: 148, height: 232)) { [weak self] item in
+        row = HCardRow<CourseItem>(items: [], itemSize: CGSize(width: 148, height: 200)) { [weak self] item in
             let card = CourseCardView(item: item)
             card.onTap = { self?.onCourseTap?(item) }
             return card
