@@ -63,6 +63,8 @@ final class SearchViewController: BaseViewController {
     // 默认态
     private let scrollView = UIScrollView()
     private let contentView = UIView()
+    private let idleStack = UIStackView()
+    private let emptyTipView = UIView()
     private let hotCardView = UIView()
     private let hotSectionLabel = UILabel()
     private let hotTagFlow = TagFlowView()
@@ -324,6 +326,16 @@ final class SearchViewController: BaseViewController {
     // MARK: - 默认态（热词 + 历史）— 卡片样式
 
     private func setupIdleView() {
+        // 卡片容器：垂直 stack，卡片按内容有无自动显隐收缩（对齐安卓）
+        idleStack.axis = .vertical
+        idleStack.spacing = Theme.Spacing.m
+        contentView.addSubview(idleStack)
+        idleStack.snp.makeConstraints {
+            $0.top.equalToSuperview().offset(Theme.Spacing.m)
+            $0.leading.trailing.equalToSuperview().inset(Theme.Spacing.m)
+            $0.bottom.equalToSuperview().offset(-Theme.Spacing.xxl)
+        }
+
         // ---- 热词卡片 ----
         hotCardView.backgroundColor = Theme.Color.surface
         hotCardView.layer.cornerRadius = Theme.Radius.card
@@ -331,11 +343,7 @@ final class SearchViewController: BaseViewController {
         hotCardView.layer.shadowOpacity = Theme.Shadow.card.opacity
         hotCardView.layer.shadowOffset = Theme.Shadow.card.offset
         hotCardView.layer.shadowRadius = Theme.Shadow.card.radius
-        contentView.addSubview(hotCardView)
-        hotCardView.snp.makeConstraints {
-            $0.top.equalToSuperview().offset(Theme.Spacing.m)
-            $0.leading.trailing.equalToSuperview().inset(Theme.Spacing.m)
-        }
+        idleStack.addArrangedSubview(hotCardView)
 
         hotSectionLabel.text = "🔥 搜索热词"
         hotSectionLabel.font = .appSection(15)
@@ -360,12 +368,7 @@ final class SearchViewController: BaseViewController {
         historyCardView.layer.shadowOpacity = Theme.Shadow.card.opacity
         historyCardView.layer.shadowOffset = Theme.Shadow.card.offset
         historyCardView.layer.shadowRadius = Theme.Shadow.card.radius
-        contentView.addSubview(historyCardView)
-        historyCardView.snp.makeConstraints {
-            $0.top.equalTo(hotCardView.snp.bottom).offset(Theme.Spacing.m)
-            $0.leading.trailing.equalToSuperview().inset(Theme.Spacing.m)
-            $0.bottom.equalToSuperview().offset(-Theme.Spacing.xxl)
-        }
+        idleStack.addArrangedSubview(historyCardView)
 
         historySectionLabel.text = "搜索历史"
         historySectionLabel.font = .appSection(15)
@@ -392,6 +395,46 @@ final class SearchViewController: BaseViewController {
             $0.leading.trailing.equalToSuperview().inset(Theme.Spacing.cardInner)
             $0.bottom.equalToSuperview().offset(-Theme.Spacing.cardInner)
         }
+
+        // ---- 空态提示（热词与历史都为空时展示，对齐安卓）----
+        setupEmptyTip()
+    }
+
+    /// 默认态空提示：无热词且无历史时，避免整页空白
+    private func setupEmptyTip() {
+        emptyTipView.isHidden = true
+        view.addSubview(emptyTipView)
+        emptyTipView.snp.makeConstraints {
+            $0.centerX.equalToSuperview()
+            $0.top.equalTo(tabBar.snp.bottom).offset(120)
+            $0.leading.trailing.equalToSuperview().inset(Theme.Spacing.xl)
+        }
+
+        let iconView = UIImageView(image: KubaiIcon.image(.search))
+        iconView.tintColor = Theme.Color.muted
+        iconView.contentMode = .scaleAspectFit
+        iconView.snp.makeConstraints { $0.width.height.equalTo(32) }
+
+        let titleLabel = UILabel()
+        titleLabel.text = "暂无搜索记录"
+        titleLabel.font = .appSection(15)
+        titleLabel.textColor = Theme.Color.sub
+        titleLabel.textAlignment = .center
+
+        let descLabel = UILabel()
+        descLabel.text = "输入关键词，搜索课程、工作室或老师"
+        descLabel.font = .appLabel(13)
+        descLabel.textColor = Theme.Color.muted
+        descLabel.textAlignment = .center
+        descLabel.numberOfLines = 2
+
+        let stack = UIStackView(arrangedSubviews: [iconView, titleLabel, descLabel])
+        stack.axis = .vertical
+        stack.alignment = .center
+        stack.spacing = Theme.Spacing.s
+        stack.setCustomSpacing(Theme.Spacing.m, after: iconView)
+        emptyTipView.addSubview(stack)
+        stack.snp.makeConstraints { $0.edges.equalToSuperview() }
     }
 
     // MARK: - 结果态（列表）
@@ -446,8 +489,12 @@ final class SearchViewController: BaseViewController {
         historyTagFlow.configure(tags: history, style: .history) { [weak self] keyword in
             self?.doSearch(keyword)
         }
-        historySectionLabel.isHidden = history.isEmpty
-        clearHistoryButton.isHidden = history.isEmpty
+
+        // 卡片按内容有无显隐：没热词不显示热词卡，没历史不显示历史卡；
+        // 两者都空时给空态提示（对齐安卓逻辑）
+        hotCardView.isHidden = hotKeywords.isEmpty
+        historyCardView.isHidden = history.isEmpty
+        emptyTipView.isHidden = !(hotKeywords.isEmpty && history.isEmpty)
     }
 
     // MARK: - 搜索执行
@@ -575,17 +622,16 @@ final class SearchViewController: BaseViewController {
         searchTextField.text = ""
         clearButton.isHidden = true
         scrollView.isHidden = false
-        hotCardView.isHidden = false
-        historyCardView.isHidden = false
         tableView.isHidden = true
         emptyView.isHidden = true
-        reloadIdleView()
+        reloadIdleView()   // 卡片显隐由 reloadIdleView 统一控制
     }
 
     private func switchToResultUI() {
         scrollView.isHidden = true
         tableView.isHidden = true
         emptyView.isHidden = true
+        emptyTipView.isHidden = true
     }
 
     // MARK: - Actions

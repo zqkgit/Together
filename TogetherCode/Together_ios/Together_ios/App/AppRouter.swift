@@ -15,6 +15,9 @@ final class AppRouter {
 
     /// 根控制器
     func rootViewController() -> UIViewController {
+        if CommandLine.arguments.contains("--preview-search") {
+            return makeSearchPreviewRoot()
+        }
         if CommandLine.arguments.contains("--preview-teachers") {
             return makeTeacherPreviewRoot()
         }
@@ -45,6 +48,24 @@ final class AppRouter {
     }
 
     // MARK: - 临时预览钩子（验证后删除）
+
+    /// 仅用于本地截图验证搜索页（--preview-search），验证完删除
+    private func makeSearchPreviewRoot() -> UIViewController {
+        let placeholder = UIViewController()
+        placeholder.view.backgroundColor = Theme.Color.bg
+        AuthService.loginPassword(phone: "18234126896", password: "123456") { result in
+            if case .failure(let error) = result {
+                print("[preview-search] login failed: \(error.localizedDescription)")
+                return
+            }
+            DispatchQueue.main.async {
+                guard let window = self.window() else { return }
+                SearchHistoryManager.shared.add("水彩")   // TEMP-VERIFY
+                window.rootViewController = BaseNavigationController(rootViewController: SearchViewController())
+            }
+        }
+        return placeholder
+    }
 
     private func makeTeacherPreviewRoot() -> UIViewController {
         let placeholder = UIViewController()

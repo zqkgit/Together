@@ -253,9 +253,15 @@ fun SearchScreen(
         Box(modifier = Modifier.weight(1f)) {
             when (state.state) {
                 SearchViewModel.ListState.IDLE -> {
+                    // 热词与历史都为空：给空态提示，避免整页空白（对齐 iOS setupEmptyTip）
+                    if (state.hotKeywords.isEmpty() && state.history.isEmpty()) {
+                        IdleEmptyTip()
+                        return@Box
+                    }
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(horizontal = AppDimens.M, vertical = AppDimens.M)
+                        contentPadding = PaddingValues(horizontal = AppDimens.M, vertical = AppDimens.M),
+                        verticalArrangement = Arrangement.spacedBy(AppDimens.M)
                     ) {
                         // 热词卡片
                         if (state.hotKeywords.isNotEmpty()) {
@@ -285,7 +291,6 @@ fun SearchScreen(
                         // 历史卡片
                         if (state.history.isNotEmpty()) {
                             item {
-                                Spacer(modifier = Modifier.height(AppDimens.M))
                                 SearchCardContainer {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
@@ -375,6 +380,33 @@ fun SearchScreen(
                 }
             }
         }
+    }
+}
+
+// MARK: - 默认态空提示（无热词且无历史时，对齐 iOS setupEmptyTip）
+
+@Composable
+private fun IdleEmptyTip() {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 120.dp, start = AppDimens.Xl, end = AppDimens.Xl),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Icon(
+            KubaiIcons.painter("search"),
+            contentDescription = null,
+            tint = AppColors.Muted,
+            modifier = Modifier.size(32.dp)
+        )
+        Spacer(modifier = Modifier.height(AppDimens.M))
+        Text("暂无搜索记录", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Sub)
+        Spacer(modifier = Modifier.height(AppDimens.S))
+        Text(
+            "输入关键词，搜索课程、工作室或老师",
+            fontSize = 13.sp,
+            color = AppColors.Muted
+        )
     }
 }
 
