@@ -91,6 +91,18 @@ object ProfileService {
         @SerialName("created_at") val createdAt: String? = null
     ) {
         val firstImage: String? get() = images?.firstOrNull()
+        /** 展示日期（yyyy-MM-dd） */
+        val dateText: String get() = createdAt?.takeIf { it.length >= 10 }?.substring(0, 10) ?: ""
+        val likeText: String
+            get() {
+                val c = likeCount ?: 0
+                return if (c > 0) "❤️ $c" else ""
+            }
+        val commentText: String
+            get() {
+                val c = commentCount ?: 0
+                return if (c > 0) "💬 $c" else ""
+            }
     }
 
     @Serializable
@@ -260,6 +272,18 @@ object ProfileService {
         @SerialName("created_at") val createdAt: String? = null
     ) {
         val firstImage: String? get() = images?.firstOrNull()
+        /** 展示日期（yyyy-MM-dd） */
+        val dateText: String get() = createdAt?.takeIf { it.length >= 10 }?.substring(0, 10) ?: ""
+        val likeText: String
+            get() {
+                val c = likeCount ?: 0
+                return if (c > 0) "❤️ $c" else ""
+            }
+        val commentText: String
+            get() {
+                val c = commentCount ?: 0
+                return if (c > 0) "💬 $c" else ""
+            }
     }
 
     @Serializable

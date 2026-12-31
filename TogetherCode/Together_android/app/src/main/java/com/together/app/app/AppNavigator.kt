@@ -378,7 +378,11 @@ fun AppNavigator() {
             TeacherProfileScreen(
                 teacherId = teacherId,
                 onBack = { navController.popBackStack() },
-                onCourseClick = { courseId -> navController.navigate(AppRoutes.courseDetail(courseId)) }
+                onPostClick = { postId -> navController.navigate(AppRoutes.postDetail(postId)) },
+                onChat = { conversation ->
+                    MessageViewModel.navConversation = conversation
+                    navController.navigate(AppRoutes.chat(conversation.conversationId))
+                }
             )
         }
 
